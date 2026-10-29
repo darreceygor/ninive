@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NÍNIVE Desktop — Sistema de Gestión y Catalogación Patrimonial</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Phosphor Icons for authentic desktop feel -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            desktop: {
+              titlebar: '#0f172a',
+              menubar: '#1e293b',
+              sidebar: '#111827',
+              surface: '#1e293b',
+              canvas: '#0b0f19',
+              border: '#334155',
+              hover: '#2d3748',
+              active: '#3b82f6',
+              accent: '#f97316'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .tree-line::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="h-full bg-desktop-canvas text-slate-200 select-none flex flex-col font-sans overflow-hidden">
+
+  <!-- ================= TOP WINDOW CONTROLS & DESKTOP TITLEBAR ================= -->
+  <header class="bg-desktop-titlebar h-8 px-3 flex items-center justify-between border-b border-desktop-border text-xs z-50">
+    <div class="flex items-center space-x-2 text-slate-400">
+      <i class="ph-bold ph-vault text-amber-500 text-sm"></i>
+      <span class="font-semibold text-slate-200">NÍNIVE Desktop</span>
+      <span class="text-slate-500">|</span>
+      <span class="text-slate-400 truncate max-w-sm" id="window-subtext">Biblioteca: Ninguna seleccionada</span>
+    </div>
+
+    <!-- Window simulated buttons -->
+    <div class="flex items-center space-x-2">
+      <span id="badge-vault-status" class="text-[11px] px-2 py-0.5 rounded bg-desktop-menubar text-amber-400 border border-amber-500/30 flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Sin Biblioteca Raíz
+      </span>
+      <div class="flex items-center space-x-1 pl-2">
+        <button class="w-3 h-3 rounded-full bg-amber-500/80 hover:bg-amber-400" title="Minimizar"></button>
+        <button class="w-3 h-3 rounded-full bg-emerald-500/80 hover:bg-emerald-400" title="Maximizar"></button>
+        <button class="w-3 h-3 rounded-full bg-rose-500/80 hover:bg-rose-400" title="Cerrar"></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= TOP APPLICATION MENU BAR ================= -->
+  <nav class="bg-desktop-menubar h-9 px-2 flex items-center border-b border-desktop-border text-xs relative z-40">
+    <div class="flex items-center space-x-1">
+      
+      <!-- MENU: BIBLIOTECA (Siempre activo - Maneja la carpeta raíz) -->
+      <div class="relative menu-container">
+        <button id="menu-btn-biblioteca" onclick="toggleMenu('menu-dropdown-biblioteca')" 
+                class="px-2.5 py-1 rounded hover:bg-desktop-hover transition-colors font-medium flex items-center gap-1 text-amber-300">
+          <i class="ph-bold ph-books"></i> BIBLIOTECA
+          <i class="ph ph-caret-down text-[10px]"></i>
+        </button>
+        <!-- Dropdown BIBLIOTECA -->
+        <div id="menu-dropdown-biblioteca" class="hidden absolute left-0 mt-1 w-64 bg-slate-900 border border-desktop-border rounded-md shadow-xl py-1 z-50">
+          <button onclick="window.ui.accionCrearBiblioteca(); toggleMenu('menu-dropdown-biblioteca')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph-bold ph-folder-simple-plus text-amber-400"></i> Crear biblioteca (raíz)...</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+Alt+N</span>
+          </button>
+          <button onclick="window.ui.accionCargarBiblioteca(); toggleMenu('menu-dropdown-biblioteca')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph-bold ph-folder-open text-blue-400"></i> Cargar biblioteca existente...</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+Alt+O</span>
+          </button>
+          <div class="my-1 border-t border-slate-800"></div>
+          <button id="menu-item-exportar" onclick="window.ui.accionExportarBiblioteca(); toggleMenu('menu-dropdown-biblioteca')" disabled
+                  class="w-full text-left px-3 py-1.5 flex items-center justify-between text-slate-500 cursor-not-allowed">
+            <span class="flex items-center gap-2"><i class="ph-bold ph-archive text-purple-400"></i> Exportar (Comprimir .zip)...</span>
+            <span class="text-[10px] text-slate-500 font-mono">Ctrl+Alt+E</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU: INICIO (Habilitado solo si existe una BIBLIOTECA activa) -->
+      <div class="relative menu-container">
+        <button id="menu-btn-inicio" onclick="toggleMenu('menu-dropdown-inicio')" disabled
+                class="px-2.5 py-1 rounded transition-colors font-medium flex items-center gap-1 text-slate-500 cursor-not-allowed">
+          <i class="ph ph-house"></i> INICIO
+          <i class="ph ph-caret-down text-[10px]"></i>
+        </button>
+        <!-- Dropdown INICIO -->
+        <div id="menu-dropdown-inicio" class="hidden absolute left-0 mt-1 w-56 bg-slate-900 border border-desktop-border rounded-md shadow-xl py-1 z-50">
+          <button onclick="window.ui.accionNuevaCategoria(); toggleMenu('menu-dropdown-inicio')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-folder-plus text-amber-400"></i> Nueva categoría</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+Shift+N</span>
+          </button>
+          <button onclick="window.ui.iniciarNuevoFormulario(); toggleMenu('menu-dropdown-inicio')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-file-plus text-blue-400"></i> Nuevo formulario</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+N</span>
+          </button>
+          <div class="my-1 border-t border-slate-800"></div>
+          <button onclick="window.ui.recargarExploradorCategorias(); toggleMenu('menu-dropdown-inicio')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-arrows-clockwise text-emerald-400"></i> Sincronizar disco...</span>
+            <span class="text-[10px] text-slate-400 font-mono">F5</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU: FORMULARIO -->
+      <div class="relative menu-container">
+        <button id="menu-btn-formulario" onclick="toggleMenu('menu-dropdown-formulario')" disabled
+                class="px-2.5 py-1 rounded transition-colors font-medium flex items-center gap-1 text-slate-500 cursor-not-allowed">
+          <i class="ph ph-list-dashes"></i> FORMULARIO
+          <i class="ph ph-caret-down text-[10px]"></i>
+        </button>
+        <div id="menu-dropdown-formulario" class="hidden absolute left-0 mt-1 w-64 bg-slate-900 border border-desktop-border rounded-md shadow-xl py-1 z-50">
+          <button onclick="validarCamposFormulario(); toggleMenu('menu-dropdown-formulario')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-check-circle text-emerald-400"></i> Validar campos ISAD(G)</span>
+            <span class="text-[10px] text-slate-400 font-mono">F7</span>
+          </button>
+          <button onclick="cargarPlantillaDemo(); toggleMenu('menu-dropdown-formulario')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-copy text-amber-400"></i> Cargar plantilla predeterminada</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+Shift+P</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU: EDITAR -->
+      <div class="relative menu-container">
+        <button id="menu-btn-editar" onclick="toggleMenu('menu-dropdown-editar')" disabled
+                class="px-2.5 py-1 rounded transition-colors font-medium flex items-center gap-1 text-slate-500 cursor-not-allowed">
+          <i class="ph ph-note-pencil"></i> EDITAR
+          <i class="ph ph-caret-down text-[10px]"></i>
+        </button>
+        <div id="menu-dropdown-editar" class="hidden absolute left-0 mt-1 w-72 bg-slate-900 border border-desktop-border rounded-md shadow-xl py-1 z-50">
+          <div class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Formato Markdown</div>
+          <button onclick="window.ui.insertarFormatoMarkdown('**', '**', 'negrita')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph-bold ph-text-b"></i> Negrita</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+B</span>
+          </button>
+          <button onclick="window.ui.insertarFormatoMarkdown('*', '*', 'cursiva')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph-italic ph-text-italic"></i> Cursiva</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+I</span>
+          </button>
+          <button onclick="window.ui.insertarFormatoMarkdown('### ', '', 'Encabezado H3')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-text-h"></i> Encabezado (H3)</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+H</span>
+          </button>
+          <div class="my-1 border-t border-slate-800"></div>
+          <div class="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Inserciones especiales</div>
+          <button onclick="window.ui.insertarFormatoMarkdown('[[', ']]', 'AR-SBA-PI-DOC-0001')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-link text-indigo-400"></i> Insertar enlace [[WikiLink]]</span>
+            <span class="text-[10px] text-slate-400 font-mono">[[</span>
+          </button>
+          <button onclick="window.ui.insertarFormatoMarkdown('![[adjuntos/', '.jpg]]', 'imagen')" class="w-full text-left px-3 py-1.5 hover:bg-blue-600/30 hover:text-blue-200 flex items-center justify-between text-slate-200">
+            <span class="flex items-center gap-2"><i class="ph ph-image text-emerald-400"></i> Insertar ![[adjuntos/imagen]]</span>
+            <span class="text-[10px] text-slate-400 font-mono">Ctrl+Shift+I</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU: ACERCA DE -->
+      <div class="relative menu-container">
+        <button id="menu-btn-acerca" onclick="openModal('modal-acerca')" class="px-2.5 py-1 rounded hover:bg-desktop-hover transition-colors font-medium flex items-center gap-1 text-slate-200">
+          <i class="ph ph-info text-slate-400"></i> ACERCA DE
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Right mini toolbar -->
+    <div class="ml-auto flex items-center space-x-2">
+      <span id="active-mode-badge" class="px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider bg-slate-800 text-slate-400 border border-slate-700">
+        Modo: Esperando Biblioteca
+      </span>
+      <button id="btn-top-nuevo-form" onclick="window.ui.iniciarNuevoFormulario()" disabled
+              class="px-2 py-1 rounded bg-blue-600/50 text-slate-400 font-medium flex items-center gap-1 transition-all cursor-not-allowed">
+        <i class="ph-bold ph-plus"></i> Formulario
+      </button>
+    </div>
+  </nav>
+
+  <!-- ================= WORKSPACE BODY ================= -->
+  <div class="flex-1 flex overflow-hidden">
+    
+    <!-- LEFT SIDEBAR -->
+    <aside class="w-80 bg-desktop-sidebar border-r border-desktop-border flex flex-col flex-shrink-0">
+      
+      <!-- Explorer Header & Action Bar -->
+      <div class="p-3 border-b border-desktop-border bg-slate-900/60 flex items-center justify-between">
+        <div class="flex items-center space-x-2 truncate">
+          <i class="ph-bold ph-books text-amber-400 text-base"></i>
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-300 truncate" id="sidebar-root-title">
+            Sin Biblioteca
+          </span>
+        </div>
+        <div class="flex items-center space-x-1" id="sidebar-actions">
+          <button id="btn-side-nueva-cat" onclick="window.ui.accionNuevaCategoria()" disabled title="Crear nueva categoría (subcarpeta física)" 
+                  class="p-1 rounded text-slate-600 cursor-not-allowed transition-colors">
+            <i class="ph-bold ph-folder-plus text-base"></i>
+          </button>
+          <button id="btn-side-nuevo-doc" onclick="window.ui.iniciarNuevoFormulario()" disabled title="Crear nuevo formulario .md" 
+                  class="p-1 rounded text-slate-600 cursor-not-allowed transition-colors">
+            <i class="ph-bold ph-file-plus text-base"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Search inside Vault -->
+      <div class="p-2 border-b border-desktop-border bg-slate-950/40">
+        <div class="relative">
+          <i class="ph ph-magnifying-glass absolute left-2.5 top-2 text-slate-500 text-xs"></i>
+          <input type="text" id="filter-input" placeholder="Filtrar por título o ID .md..."
+                 class="w-full bg-slate-900/90 border border-desktop-border rounded pl-7 pr-2 py-1 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500">
+        </div>
+      </div>
+
+      <!-- Explorer Tree Scrollable Container -->
+      <div class="flex-1 overflow-y-auto p-2 space-y-1" id="categories-tree-container">
+        <div class="p-4 text-center text-slate-500 text-xs space-y-2 mt-4">
+          <i class="ph ph-folder-dashed text-3xl block text-slate-600 mx-auto"></i>
+          <p>No hay ninguna biblioteca abierta.</p>
+          <button onclick="window.ui.accionCrearBiblioteca()" class="px-2.5 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-amber-300 font-medium">
+            + Crear Biblioteca
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-2.5 bg-slate-950/70 border-t border-desktop-border text-[11px] text-slate-400 flex items-center justify-between">
+        <span id="stat-total-docs" class="flex items-center gap-1.5 truncate">
+          <i class="ph ph-warning-circle text-amber-500"></i> Sin biblioteca activa
+        </span>
+        <button onclick="window.ui.recargarExploradorCategorias()" title="Refrescar directorio" class="hover:text-slate-200">
+          <i class="ph ph-arrows-clockwise text-xs"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ================= MAIN VIEW CONTAINER ================= -->
+    <main class="flex-1 flex flex-col bg-desktop-canvas overflow-hidden relative">
+
+      <!-- ================= VIEW 1: WELCOME / DASHBOARD ================= -->
+<section id="view-dashboard" class="flex-1 overflow-y-auto p-8 flex flex-col justify-center items-center">
+  <div class="max-w-2xl w-full text-center space-y-6">
+    <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-indigo-600 flex items-center justify-center mx-auto shadow-lg shadow-indigo-500/20">
+      <i class="ph-bold ph-vault text-3xl text-white"></i>
+    </div>
+
+    <div>
+      <h1 class="text-2xl font-bold text-slate-100 tracking-tight">NÍNIVE — Sistema Local-First para Patrimonio Industrial</h1>
+      <p class="text-sm text-slate-400 mt-2">
+        Gestor de Bibliotecas y Bóvedas de archivo bajo la norma <span class="text-amber-400 font-semibold">ISAD(G)</span> y directrices <span class="text-indigo-400 font-semibold">ICOMOS-TICCIH</span>.
+      </p>
+    </div>
+
+    <!-- Las 3 Tarjetas de Acción Rápida (Incluyendo la Demo) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-left pt-2">
+      <div onclick="window.ui.accionCrearBiblioteca()" class="p-4 rounded-xl bg-desktop-surface border border-desktop-border hover:border-amber-500/50 hover:bg-slate-800/80 cursor-pointer transition-all group">
+        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+          <i class="ph-bold ph-folder-simple-plus text-lg"></i>
+        </div>
+        <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wide">1. Crear Biblioteca</h3>
+        <p class="text-xs text-slate-400 mt-1">Crea la carpeta raíz física de la bóveda para guardar archivos.</p>
+      </div>
+
+      <div onclick="window.ui.accionCargarBiblioteca()" class="p-4 rounded-xl bg-desktop-surface border border-desktop-border hover:border-blue-500/50 hover:bg-slate-800/80 cursor-pointer transition-all group">
+        <div class="w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+          <i class="ph-bold ph-folder-open text-lg"></i>
+        </div>
+        <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wide">2. Cargar Biblioteca</h3>
+        <p class="text-xs text-slate-400 mt-1">Abre una biblioteca ya existente y cataloga sus subcarpetas.</p>
+      </div>
+
+      <div onclick="window.ui.cargarBibliotecaDemo()" class="p-4 rounded-xl bg-desktop-surface border border-desktop-border hover:border-emerald-500/50 hover:bg-slate-800/80 cursor-pointer transition-all group">
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+          <i class="ph-bold ph-lightning text-lg"></i>
+        </div>
+        <h3 class="text-xs font-bold text-slate-200 uppercase tracking-wide">Demo: Calera 1888</h3>
+        <p class="text-xs text-slate-400 mt-1">Cargar biblioteca demostrativa con categorías y fichas .md listas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+      <!-- ================= VIEW 2: FORMULARIO ISAD(G) ================= -->
+      <section id="view-formulario" class="hidden flex-1 overflow-y-auto p-6">
+        <div class="max-w-4xl mx-auto space-y-6">
+          
+          <!-- Form Header -->
+          <div class="flex items-center justify-between pb-4 border-b border-desktop-border">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-500/20 text-blue-400 border border-blue-500/30">
+                  Formulario Activo
+                </span>
+                <span class="text-xs text-slate-400 font-mono">Modo Carga Normalizada ISAD(G)</span>
+              </div>
+              <h2 class="text-xl font-bold text-slate-100 mt-1" id="form-display-title">Nueva Ficha de Catalogación Patrimonial</h2>
+            </div>
+            <div class="flex items-center space-x-2">
+              <button onclick="cerrarFormulario()" class="px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition-colors">
+                Cancelar
+              </button>
+              <button onclick="window.ui.guardarFichaDesdeFormulario()" class="px-3.5 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white shadow flex items-center gap-1.5 transition-colors">
+                <i class="ph-bold ph-floppy-disk"></i> Guardar Ficha (.md)
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Fields Grid -->
+          <form id="active-catalog-form" onsubmit="event.preventDefault(); window.ui.guardarFichaDesdeFormulario();" class="space-y-5">
+            
+            <!-- Bloque 1: Identificación -->
+            <div class="p-4 rounded-lg bg-desktop-surface border border-desktop-border space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                <i class="ph-bold ph-identification-card"></i> 1. Área de Identificación
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Código de Referencia (Nombre .md) *</label>
+                  <input type="text" id="f-cod-ref" required value="AR-SBA-PI-REG-0001"
+                         class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 font-mono focus:border-blue-500 focus:outline-none">
+                </div>
+                <div class="md:col-span-2">
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Título del Componente *</label>
+                  <input type="text" id="f-titulo" required placeholder="Ej: [Balanza de báscula de vagonetas]"
+                         class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Fechas Extremas / Creación *</label>
+                  <input type="text" id="f-fechas" required placeholder="Ej: c. 1935 / Relevamiento 2026"
+                         class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Categoría Destino (Carpeta Física) *</label>
+                  <select id="f-categoria" class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nivel de Descripción *</label>
+                  <select id="f-nivel" class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none">
+                    <option>Unidad documental simple</option>
+                    <option>Unidad documental compuesta</option>
+                    <option>Serie documental</option>
+                    <option>Fondo / Colección</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloque 2: Contexto y Productor -->
+            <div class="p-4 rounded-lg bg-desktop-surface border border-desktop-border space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-blue-400 flex items-center gap-1.5">
+                <i class="ph-bold ph-factory"></i> 2. Área de Contexto & Productor
+              </h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Nombre del Productor / Fabricante *</label>
+                  <input type="text" id="f-productor" placeholder="Ej: Compañía Calera Sierras Bayas / Krupp"
+                         class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Forma de Ingreso / Origen</label>
+                  <input type="text" id="f-ingreso" placeholder="Ej: Relevamiento in situ / Donación comunitaria"
+                         class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloque 3: Contenido & Estructura -->
+            <div class="p-4 rounded-lg bg-desktop-surface border border-desktop-border space-y-3">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <i class="ph-bold ph-article"></i> 3. Alcance, Contenido & Archivo Adjunto
+              </h3>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-300 mb-1">Descripción Técnica / Alcance y Contenido</label>
+                <textarea id="f-alcance" rows="3" placeholder="Detalle técnico de la máquina, estado de conservación, dimensiones y rol en el circuito productivo..."
+                          class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 focus:border-blue-500 focus:outline-none"></textarea>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Archivo Multimedia Vinculado (Subcarpeta adjuntos/)</label>
+                  <input type="text" id="f-adjunto" placeholder="adjuntos/balanza_bov.jpg"
+                         class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 font-mono focus:border-blue-500 focus:outline-none">
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-slate-300 mb-1">Unidades Relacionadas ([[WikiLinks]])</label>
+                  <input type="text" id="f-relacionados" placeholder="[[AR-SBA-PI-PLN-0001]]"
+                         class="w-full bg-slate-900 border border-desktop-border rounded px-2.5 py-1.5 text-xs text-slate-200 font-mono focus:border-blue-500 focus:outline-none">
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </section>
+
+      <!-- ================= VIEW 3: MARKDOWN EDITOR / PREVIEW ================= -->
+      <section id="view-editor" class="hidden flex-1 flex flex-col overflow-hidden">
+        
+        <!-- Document Tab Bar -->
+        <div class="h-9 bg-slate-900/90 border-b border-desktop-border px-3 flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+            <span id="editor-tab-filename" class="text-xs font-mono font-medium text-slate-200">documento.md</span>
+          </div>
+
+          <!-- Editor Actions toolbar -->
+          <div class="flex items-center space-x-1">
+            <button onclick="window.ui.insertarFormatoMarkdown('**', '**', 'negrita')" title="Negrita" class="p-1 hover:bg-desktop-hover rounded text-slate-400 hover:text-slate-200">
+              <i class="ph-bold ph-text-b text-xs"></i>
+            </button>
+            <button onclick="window.ui.insertarFormatoMarkdown('*', '*', 'cursiva')" title="Cursiva" class="p-1 hover:bg-desktop-hover rounded text-slate-400 hover:text-slate-200">
+              <i class="ph-italic ph-text-italic text-xs"></i>
+            </button>
+            <button onclick="window.ui.insertarFormatoMarkdown('[[', ']]', 'AR-SBA-PI-0001')" title="Enlace [[WikiLink]]" class="p-1 hover:bg-desktop-hover rounded text-slate-400 hover:text-indigo-400">
+              <i class="ph ph-link text-xs"></i>
+            </button>
+            <div class="h-3 w-[1px] bg-slate-700 mx-1"></div>
+            <button onclick="window.ui.guardarEdicionArchivoActual()" title="Guardar cambios" class="px-2.5 py-0.5 rounded bg-blue-600 hover:bg-blue-500 text-[11px] text-white font-medium flex items-center gap-1 shadow">
+              <i class="ph-bold ph-floppy-disk"></i> Guardar
+            </button>
+          </div>
+        </div>
+
+        <!-- Split Pane -->
+        <div class="flex-1 flex overflow-hidden">
+          <div id="pane-editor" class="flex-1 flex flex-col border-r border-desktop-border bg-slate-950/40">
+            <textarea id="raw-markdown-input" oninput="window.ui.actualizarPrevisualizacionMarkdown()"
+                      class="flex-1 p-4 bg-transparent text-slate-200 font-mono text-xs leading-relaxed resize-none focus:outline-none focus:ring-0"></textarea>
+          </div>
+
+          <div id="pane-preview" class="flex-1 flex flex-col bg-desktop-canvas overflow-y-auto">
+            <div id="rendered-markdown-content" class="p-6 prose prose-invert prose-xs max-w-none space-y-4">
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ================= BOTTOM STATUS BAR ================= -->
+  <footer class="bg-desktop-titlebar h-6 px-3 flex items-center justify-between border-t border-desktop-border text-[11px] text-slate-400 z-50">
+    <div class="flex items-center space-x-3">
+      <span class="flex items-center gap-1.5" id="status-repo-indicator">
+        <i class="ph-fill ph-circle text-[8px] text-amber-500"></i> Esperando biblioteca raíz
+      </span>
+      <span class="text-slate-600">|</span>
+      <span id="status-selection" class="truncate max-w-md">Ningún archivo activo</span>
+    </div>
+
+    <div class="flex items-center space-x-3 font-mono text-[10px]">
+      <span>UTF-8</span>
+      <span>ISAD(G) / Obsidian</span>
+    </div>
+  </footer>
+
+  <!-- ================= MODAL: ACERCA DE ================= -->
+  <div id="modal-acerca" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-desktop-border rounded-xl shadow-2xl max-w-lg w-full overflow-hidden">
+      <div class="p-4 border-b border-desktop-border flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="ph-bold ph-info text-blue-400 text-lg"></i>
+          <h3 class="text-sm font-bold text-slate-200">Acerca de NÍNIVE Desktop</h3>
+        </div>
+        <button onclick="closeModal('modal-acerca')" class="text-slate-400 hover:text-slate-200">
+          <i class="ph ph-x text-base"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4 text-xs text-slate-300">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-amber-500 to-indigo-600 flex items-center justify-center shadow-lg">
+            <i class="ph-bold ph-buildings text-3xl text-white"></i>
+          </div>
+          <div>
+            <h4 class="text-base font-bold text-slate-100">Sistema de Catalogación Patrimonial</h4>
+            <p class="text-slate-400 text-xs">Laboratorio 3 — CREA | Olavarría / Sierras Bayas</p>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-[10px] font-mono">
+              Build Tauri v2 — Nativo Windows
+            </span>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-800 pt-3 space-y-2">
+          <div class="font-semibold text-slate-200">Equipo de Desarrollo e Investigación:</div>
+          <p class="text-slate-400 leading-relaxed">
+            Adaptación integral de las normas archivísticas <span class="text-slate-200 font-semibold">ISAD(G)</span> y directrices conjuntas de la Carta de Nizhny Tagil y Principios de Dublín (<span class="text-slate-200 font-semibold">ICOMOS-TICCIH</span>)[cite: 1].
+          </p>
+        </div>
+      </div>
+
+      <div class="p-3 bg-slate-950/60 border-t border-desktop-border flex justify-end">
+        <button onclick="closeModal('modal-acerca')" class="px-4 py-1.5 rounded bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white">
+          Aceptar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" class="fixed bottom-8 right-6 z-50 flex flex-col space-y-2 pointer-events-none"></div>
+
+  <!-- ================= INTERACTIVE UI SCRIPTS ================= -->
+  <script>
+    function toggleMenu(menuId) {
+      const targetMenu = document.getElementById(menuId);
+      const isAlreadyOpen = !targetMenu.classList.contains('hidden');
+      document.querySelectorAll('.menu-container > div').forEach(menu => menu.classList.add('hidden'));
+      if (!isAlreadyOpen) {
+        targetMenu.classList.remove('hidden');
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.menu-container')) {
+        document.querySelectorAll('.menu-container > div').forEach(menu => menu.classList.add('hidden'));
+      }
+    });
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function cerrarFormulario() {
+      document.getElementById('view-formulario').classList.add('hidden');
+      document.getElementById('view-editor').classList.add('hidden');
+      document.getElementById('view-dashboard').classList.remove('hidden');
+    }
+
+    function validarCamposFormulario() {
+      const cod = document.getElementById('f-cod-ref').value;
+      const tit = document.getElementById('f-titulo').value;
+      if (!cod || !tit) {
+        alert('⚠️ Faltan campos obligatorios (Código de Referencia o Título)');
+      } else {
+        alert('✅ Campos obligatorios ISAD(G) validados con éxito.');
+      }
+    }
+
+    function cargarPlantillaDemo() {
+      document.getElementById('f-titulo').value = '[Hornos continuos de calcinación tipo tonel]';
+      document.getElementById('f-fechas').value = 'c. 1910 - 1955';
+      document.getElementById('f-productor').value = 'Compañía Calera Sierras Bayas';
+      document.getElementById('f-alcance').value = 'Batería de hornos construidos en mampostería de piedra caliza con chimeneas de ventilación y rampa de tolvas superiores.';
+      document.getElementById('f-adjunto').value = 'adjuntos/hornos_tonel_1910.jpg';
+      document.getElementById('f-relacionados').value = '[[AR-SBA-PI-PLN-0001]]';
+    }
+  </script>
+
+  <!-- CARGA DEL SCRIPT DE TAURI / TYPESCRIPT -->
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
