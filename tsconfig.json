@@ -19,5 +19,7 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  /* Versión modular anterior (features/ui/lib): main.ts no la usa y depende de paquetes no instalados */
+  "exclude": ["src/features", "src/ui", "src/lib"]
 }
