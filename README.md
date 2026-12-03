@@ -1,5 +1,8 @@
 # NÍNIVE
 
+(img/capturas/01.jpg)
+
+
 **NÍNIVE** es una aplicación de escritorio para **catalogar, describir y publicar patrimonio industrial** usando fichas con la norma **ISAD(G)**. Está pensada para archivos, museos, centros de documentación y equipos que trabajan con fondos patrimoniales (documentos técnicos, maquinaria, planos, entrevistas orales, etc.) y necesitan una herramienta simple, **sin base de datos ni servidor**: las fichas se guardan como archivos **Markdown con encabezado YAML** dentro de una carpeta-biblioteca.
 
 La aplicación permite crear bibliotecas, organizarlas por categorías, cargar fichas mediante un formulario guiado, adjuntar archivos, generar una **wiki pública** navegable y jugar **juegos educativos** construidos con los datos del propio catálogo.
