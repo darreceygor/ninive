@@ -58,7 +58,7 @@ export function cargarPlantillaDemo() {
     alcance_contenido: "Batería de hornos construidos en mampostería de piedra caliza con chimeneas de ventilación y rampa de tolvas superiores.",
     condiciones_acceso: "Consulta libre",
     localizacion_originales: "In situ en Sierras Bayas",
-    unidades_relacionadas: "[[AR-SBA-PI-PLN-0001]]",
+    unidades_relacionadas: "[[AR-SBA-PI-PLA-0001]]",
     notas: "Relevamiento in situ Laboratorio 3 — CREA.",
   };
   for (const [nombre, valor] of Object.entries(valores)) {

@@ -69,70 +69,6 @@ function nivelDe(xp: number): string {
   return actual;
 }
 
-function inyectarEstilos() {
-  if (document.getElementById("ninive-tutorial-styles")) return;
-  const style = document.createElement("style");
-  style.id = "ninive-tutorial-styles";
-  style.textContent = `
-    #tut-root{position:fixed;inset:0;z-index:9998;pointer-events:none;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;}
-    #tut-root.tut-hidden{display:none;}
-    .tut-spotlight{position:fixed;border-radius:10px;pointer-events:none;z-index:9998;
-      box-shadow:0 0 0 9999px rgba(2,6,23,.82),0 0 0 2px rgba(59,130,246,.95),0 0 26px 6px rgba(59,130,246,.5);
-      transition:left .18s ease,top .18s ease,width .18s ease,height .18s ease;}
-    .tut-spotlight::after{content:"";position:absolute;inset:-6px;border:2px solid rgba(59,130,246,.55);
-      border-radius:14px;animation:tutPulse 1.6s ease-in-out infinite;}
-    @keyframes tutPulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.02);opacity:.4}}
-    .tut-card{position:fixed;z-index:9999;width:360px;max-width:calc(100vw - 24px);
-      background:linear-gradient(180deg,#0f172a,#0b1220);border:1px solid #334155;border-radius:14px;
-      box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 0 1px rgba(59,130,246,.15);
-      color:#e2e8f0;padding:16px;pointer-events:auto;animation:tutIn .18s ease;}
-    .tut-card--center{left:50%!important;top:50%!important;transform:translate(-50%,-50%);}
-    @keyframes tutIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-    .tut-row{display:flex;align-items:center;justify-content:space-between;gap:8px;}
-    .tut-kicker{font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#60a5fa;}
-    .tut-xp{font-size:10px;font-weight:700;color:#34d399;background:rgba(16,185,129,.12);
-      border:1px solid rgba(52,211,153,.35);border-radius:999px;padding:2px 8px;font-family:ui-monospace,monospace;}
-    .tut-close{border:none;background:transparent;color:#94a3b8;font-size:16px;line-height:1;cursor:pointer;padding:2px 4px;border-radius:6px;}
-    .tut-close:hover{color:#f8fafc;background:#1e293b;}
-    .tut-title{margin:8px 0 6px;font-size:15px;font-weight:800;color:#f8fafc;line-height:1.25;}
-    .tut-text{margin:0;font-size:12px;line-height:1.6;color:#cbd5e1;}
-    .tut-progress{height:6px;background:#1e293b;border-radius:999px;overflow:hidden;margin:12px 0 10px;}
-    .tut-progress > div{height:100%;background:linear-gradient(90deg,#3b82f6,#22d3ee);border-radius:999px;transition:width .25s ease;}
-    .tut-hint{display:flex;align-items:center;gap:6px;margin-top:10px;padding:7px 9px;border-radius:8px;
-      background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.3);color:#fbbf24;font-size:11px;}
-    .tut-hint.tut-hint--ok{background:rgba(16,185,129,.1);border-color:rgba(52,211,153,.35);color:#34d399;}
-    .tut-actions{display:flex;align-items:center;gap:6px;margin-top:12px;}
-    .tut-actions .tut-spacer{flex:1;}
-    .tut-btn{border:1px solid #334155;background:#1e293b;color:#e2e8f0;border-radius:8px;
-      padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;transition:all .15s ease;font-family:inherit;}
-    .tut-btn:hover{background:#334155;color:#fff;}
-    .tut-btn--primary{background:#2563eb;border-color:#3b82f6;color:#fff;}
-    .tut-btn--primary:hover{background:#3b82f6;}
-    .tut-btn--ghost{background:transparent;border-color:transparent;color:#94a3b8;font-weight:500;}
-    .tut-btn--ghost:hover{background:#1e293b;color:#e2e8f0;}
-    .tut-btn:disabled{opacity:.4;cursor:not-allowed;}
-    .tut-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
-    .tut-badge{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:#fbbf24;
-      background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:999px;padding:3px 8px;}
-    .tut-level{display:flex;align-items:center;justify-content:space-between;margin-top:10px;
-      padding:8px 10px;border-radius:8px;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);font-size:11px;}
-    .tut-level b{color:#93c5fd;}
-    .tut-confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:10000;}
-    .tut-confetti span{position:absolute;top:-24px;width:8px;height:14px;border-radius:2px;animation:tutFall linear forwards;}
-    @keyframes tutFall{to{transform:translateY(110vh) rotate(720deg);opacity:.2;}}
-    .tut-welcome-backdrop{position:fixed;inset:0;z-index:9998;background:rgba(2,6,23,.72);
-      backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;pointer-events:auto;}
-    .tut-welcome-card{width:400px;max-width:100%;background:linear-gradient(180deg,#0f172a,#0b1220);
-      border:1px solid #334155;border-radius:16px;padding:20px;color:#e2e8f0;
-      box-shadow:0 24px 70px rgba(0,0,0,.65);animation:tutIn .2s ease;}
-    .tut-welcome-card h2{margin:0 0 6px;font-size:16px;color:#f8fafc;}
-    .tut-welcome-card p{margin:0;font-size:12px;line-height:1.6;color:#cbd5e1;}
-    .tut-welcome-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-      background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;font-size:22px;margin-bottom:12px;}
-  `;
-  document.head.appendChild(style);
-}
-
 class TutorialEngine {
   private root: HTMLDivElement | null = null;
   private spotlight: HTMLDivElement | null = null;
@@ -202,7 +138,6 @@ class TutorialEngine {
   // --------------------------------------------------------------------------
   private crearEstructura() {
     if (this.root) return;
-    inyectarEstilos();
     const root = document.createElement("div");
     root.id = "tut-root";
     root.className = "tut-hidden";
@@ -517,7 +452,6 @@ class TutorialEngine {
   // Control del tutorial
   // --------------------------------------------------------------------------
   iniciar(modo: "full" | "quick" = "full") {
-    inyectarEstilos();
     document.getElementById("tut-welcome")?.remove();
     this.mode = modo;
     this.steps = modo === "quick" ? this.pasosRapidos() : this.pasosCompletos();
@@ -922,7 +856,6 @@ class TutorialEngine {
   // --------------------------------------------------------------------------
   private mostrarBienvenida() {
     if (this.activo || document.getElementById("tut-welcome")) return;
-    inyectarEstilos();
 
     const backdrop = document.createElement("div");
     backdrop.id = "tut-welcome";
@@ -958,6 +891,10 @@ class TutorialEngine {
     document.body.appendChild(backdrop);
   }
 
+  public estaActivo(): boolean {
+    return this.activo;
+  }
+
   public mostrarMenuAyuda() {
     this.iniciar("full");
   }
@@ -969,7 +906,8 @@ const engine = new TutorialEngine();
   iniciar: () => engine.iniciar("full"),
   iniciarRapido: () => engine.iniciar("quick"),
   reiniciarProgreso: () => engine.reiniciarProgreso(),
-  ayuda: () => engine.mostrarMenuAyuda()
+  ayuda: () => engine.mostrarMenuAyuda(),
+  activo: () => engine.estaActivo()
 };
 
 export {};

@@ -1,9 +1,18 @@
 // src/main.ts
 import "./app.css";
+import "./tutorial.css";
 import "@phosphor-icons/web/regular/style.css";
 import "@phosphor-icons/web/bold/style.css";
 import "@phosphor-icons/web/fill/style.css";
 import { cargarPlantillaDemo, closeModal, openModal, toggleMenu, validarCamposFormulario } from "./ui-base";
+import { CARPETA_JUEGOS, construirArticulos, construirWiki, RUTA_DESCRIPCIONES_WIKI, RUTA_PLANTILLA_WIKI, RUTA_SITIO_WIKI, type Articulo, type FichaFuente } from "./wiki";
+// Motor de juegos compartido con la wiki: define globalThis.NiniveJuegos
+import "./juegos/motor.js";
+import preguntasAsur from "../avatar/preguntas.json";
+import asurSonriendo from "../avatar/asur_01_sonriendo_cut.png";
+import asurPensando from "../avatar/asur_02_pensando_cut.png";
+import asurSenalando from "../avatar/asur_03_señalando_cut.png";
+import asurPara from "../avatar/asur_04_para_cut.png";
 
 let invoke: any = null;
 let dialogOpen: any = null;
@@ -34,6 +43,38 @@ interface CategoriaNodo {
   nombre: string;
   archivos: ElementoArchivo[];
 }
+
+type ImagenAsur = "sonriendo" | "pensando" | "senalando" | "para";
+
+interface PreguntaAsur {
+  id: string;
+  titulo: string;
+  claves: string[];
+  respuesta: string;
+  imagen: ImagenAsur;
+  sugerencias: string[];
+}
+
+interface DatosAsur {
+  asistente: string;
+  version: number;
+  saludo: string;
+  sinRespuesta: string;
+  sugerenciasIniciales: string[];
+  preguntas: PreguntaAsur[];
+}
+
+const IMAGENES_ASUR: Record<ImagenAsur, string> = {
+  sonriendo: asurSonriendo,
+  pensando: asurPensando,
+  senalando: asurSenalando,
+  para: asurPara,
+};
+
+const datosAsur = preguntasAsur as unknown as DatosAsur;
+const ASUR_POSICION_KEY = "ninive.asur.posicion";
+let asurIniciado = false;
+let asurConsultaId = 0;
 
 let rutaBibliotecaActiva: string | null = null;
 let categoriaSeleccionada: string | null = null;
@@ -115,6 +156,7 @@ export async function accionCrearBiblioteca() {
   if (invoke) {
     try {
       await invoke("crear_biblioteca", { rutaRaiz: rutaCompleta });
+      recordarUltimaBiblioteca(rutaCompleta);
     } catch (err) {
       console.warn("Error en comando Rust crear_biblioteca:", err);
     }
@@ -150,6 +192,7 @@ export async function accionCargarBiblioteca() {
   if (invoke) {
     try {
       bovedaCategorias = await invoke("leer_biblioteca_completa", { rutaRaiz: rutaBibliotecaActiva });
+      recordarUltimaBiblioteca(rutaBibliotecaActiva);
     } catch (err) {
       console.warn("No se pudo leer disco vía Rust, cargando estructura vacía:", err);
       bovedaCategorias = [];
@@ -163,12 +206,103 @@ export async function accionCargarBiblioteca() {
   mostrarToast(`Biblioteca cargada: ${rutaBibliotecaActiva}`);
 }
 
+// ----------------------------------------------------------------------------
+// Última biblioteca: se recuerda al abrirla o crearla y se vuelve a cargar
+// automáticamente al iniciar NÍNIVE.
+// ----------------------------------------------------------------------------
+const ULTIMA_BIBLIOTECA_KEY = "ninive:ultimaBiblioteca";
+
+function recordarUltimaBiblioteca(ruta: string) {
+  try { localStorage.setItem(ULTIMA_BIBLIOTECA_KEY, ruta); } catch { /* sin almacenamiento */ }
+}
+
+async function cargarUltimaBiblioteca() {
+  let ruta: string | null = null;
+  try { ruta = localStorage.getItem(ULTIMA_BIBLIOTECA_KEY); } catch { /* sin almacenamiento */ }
+  if (!ruta || !invoke || rutaBibliotecaActiva) return;
+  try {
+    const categorias = await invoke("leer_biblioteca_completa", { rutaRaiz: ruta });
+    if (rutaBibliotecaActiva) return; // el usuario abrió otra mientras tanto
+    rutaBibliotecaActiva = ruta;
+    bovedaCategorias = categorias;
+    actualizarUIBiblioteca();
+    renderizarArbol();
+    mostrarToast(`Se abrió la última biblioteca: ${ruta}`);
+  } catch (err) {
+    // La carpeta ya no existe o no se puede leer: se olvida y se arranca vacío
+    console.warn("No se pudo abrir la última biblioteca:", err);
+    try { localStorage.removeItem(ULTIMA_BIBLIOTECA_KEY); } catch { /* sin almacenamiento */ }
+    mostrarToast(`No se encontró la última biblioteca (${ruta}). Abrí una desde el menú.`);
+  }
+}
+
 export function cargarBibliotecaDemo() {
   rutaBibliotecaActiva = "C:/Patrimonio/Calera_1888_Sierras_Bayas";
   bovedaCategorias = JSON.parse(JSON.stringify(DEMO_INICIAL));
   actualizarUIBiblioteca();
   renderizarArbol();
   mostrarToast("Biblioteca demostrativa Calera 1888 cargada");
+}
+
+function modoVisible(): "dashboard" | "form" | "editor" {
+  if (!document.getElementById("view-formulario")?.classList.contains("hidden")) return "form";
+  if (!document.getElementById("view-editor")?.classList.contains("hidden")) return "editor";
+  return "dashboard";
+}
+
+function actualizarIndicadorModo() {
+  const badge = document.getElementById("active-mode-badge");
+  if (!badge) return;
+
+  const vista = modoVisible();
+  const base = "px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider";
+
+  if (vista === "form") {
+    badge.textContent = "Modo: Formulario ISAD(G)";
+    badge.className = `${base} bg-amber-500/15 text-amber-300 border border-amber-500/30`;
+    return;
+  }
+
+  if (vista === "editor") {
+    badge.textContent = "Modo: Editor Markdown";
+    badge.className = `${base} bg-blue-500/15 text-blue-300 border border-blue-500/30`;
+    return;
+  }
+
+  badge.textContent = rutaBibliotecaActiva ? "Modo: Biblioteca" : "Modo: Esperando Biblioteca";
+  badge.className = `${base} bg-slate-800 ${rutaBibliotecaActiva ? "text-slate-300" : "text-slate-400"} border border-slate-700`;
+}
+
+function actualizarBarraEstado() {
+  const repo = document.getElementById("status-repo-indicator");
+  if (repo) {
+    repo.innerHTML = rutaBibliotecaActiva
+      ? `<i class="ph-fill ph-circle text-[8px] text-emerald-500"></i> Biblioteca activa`
+      : `<i class="ph-fill ph-circle text-[8px] text-amber-500"></i> Esperando biblioteca raíz`;
+  }
+
+  const sel = document.getElementById("status-selection");
+  if (!sel) return;
+
+  const vista = modoVisible();
+  if (vista === "editor" && archivoSeleccionadoRuta) {
+    sel.textContent = archivoSeleccionadoRuta;
+    return;
+  }
+
+  if (vista === "form") {
+    sel.textContent = fichaEnEdicion
+      ? `${fichaEnEdicion.cat}/${fichaEnEdicion.archivo}`
+      : "Nueva ficha";
+    return;
+  }
+
+  sel.textContent = rutaBibliotecaActiva ? "Biblioteca activa" : "Ningún archivo activo";
+}
+
+function actualizarEstadoUI() {
+  actualizarIndicadorModo();
+  actualizarBarraEstado();
 }
 
 function actualizarUIBiblioteca() {
@@ -189,12 +323,14 @@ function actualizarUIBiblioteca() {
     rootTitle.textContent = rutaBibliotecaActiva.split(/[\\/]/).pop() || "Biblioteca";
   }
 
-  // Habilitar menú INICIO
-  const btnInicio = document.getElementById("menu-btn-inicio") as HTMLButtonElement | null;
-  if (btnInicio) {
-    btnInicio.disabled = false;
-    btnInicio.classList.remove("text-slate-500", "cursor-not-allowed");
-    btnInicio.classList.add("text-slate-200", "hover:bg-desktop-hover");
+  // Habilitar menús INICIO, WIKI y JUEGOS
+  void cargarMenuJuegos();
+  for (const id of ["menu-btn-inicio", "menu-btn-wiki", "menu-btn-juegos"]) {
+    const btn = document.getElementById(id) as HTMLButtonElement | null;
+    if (!btn) continue;
+    btn.disabled = false;
+    btn.classList.remove("text-slate-500", "cursor-not-allowed");
+    btn.classList.add("text-slate-200", "hover:bg-desktop-hover");
   }
 
   const btnExportar = document.getElementById("menu-item-exportar") as HTMLButtonElement | null;
@@ -214,10 +350,14 @@ function actualizarUIBiblioteca() {
     btnTopForm.classList.add("bg-blue-600/80", "text-white", "hover:bg-blue-600");
   }
 
+  habilitarBotonAsur();
+
   const btnSideCat = document.getElementById("btn-side-nueva-cat") as HTMLButtonElement | null;
   const btnSideDoc = document.getElementById("btn-side-nuevo-doc") as HTMLButtonElement | null;
   if (btnSideCat) { btnSideCat.disabled = false; btnSideCat.classList.remove("text-slate-600", "cursor-not-allowed"); btnSideCat.classList.add("text-slate-300", "hover:text-amber-400"); }
   if (btnSideDoc) { btnSideDoc.disabled = false; btnSideDoc.classList.remove("text-slate-600", "cursor-not-allowed"); btnSideDoc.classList.add("text-slate-300", "hover:text-blue-400"); }
+
+  actualizarEstadoUI();
 }
 
 // ============================================================================
@@ -256,6 +396,7 @@ export async function recargarExploradorCategorias() {
   }
   renderizarArbol();
   poblarSelectorCategorias();
+  void cargarMenuJuegos();
   mostrarToast("Directorio sincronizado");
 }
 
@@ -313,7 +454,10 @@ function poblarSelectorCategorias() {
     sel.innerHTML = '<option value="">(Crea primero una categoría)</option>';
     return;
   }
+  const previa = sel.value;
   sel.innerHTML = bovedaCategorias.map(c => `<option value="${c.nombre}">${c.nombre}</option>`).join('');
+  // Conservar la categoría elegida (p. ej. al refrescar con F5 mientras se completa una ficha)
+  if (previa && bovedaCategorias.some(c => c.nombre === previa)) sel.value = previa;
 }
 
 // ============================================================================
@@ -349,6 +493,7 @@ export async function abrirArchivo(catNombre: string, archNombre: string) {
   document.getElementById("view-dashboard")?.classList.add("hidden");
   document.getElementById("view-formulario")?.classList.add("hidden");
   document.getElementById("view-editor")?.classList.remove("hidden");
+  actualizarEstadoUI();
 
   const tab = document.getElementById("editor-tab-filename");
   if (tab) tab.textContent = arch.nombre;
@@ -369,6 +514,98 @@ export async function abrirArchivo(catNombre: string, archNombre: string) {
   renderizarArbol();
 }
 
+// ============================================================================
+// ELECCIÓN DE CATEGORÍA (nuevo formulario y plantilla predeterminada)
+// Antes de completar una ficha se elige la carpeta destino. Su sigla
+// (3 primeras letras, sin números, guiones, espacios ni acentos) define el
+// código de referencia: 01_Documentos_Tecnicos → DOC → AR-SBA-PI-DOC-0006.
+// ============================================================================
+const PREFIJO_CODIGO = "AR-SBA-PI";
+type ModoSelectorCategoria = "nuevo" | "plantilla";
+let modoSelectorCategoria: ModoSelectorCategoria = "nuevo";
+
+export function siglaCategoria(carpeta: string): string {
+  return carpeta.normalize("NFD").replace(/\p{Mn}/gu, "").replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase() || "REG";
+}
+
+/** Siguiente código libre para la sigla, revisando todas las fichas de la biblioteca. */
+function siguienteCodigoReferencia(sigla: string): string {
+  const re = new RegExp(`-${sigla}-(\\d+)$`, "i");
+  let max = 0;
+  for (const c of bovedaCategorias) {
+    for (const a of c.archivos) {
+      const m = a.nombre.replace(/\.md$/i, "").match(re);
+      if (m) max = Math.max(max, Number(m[1]));
+    }
+  }
+  return `${PREFIJO_CODIGO}-${sigla}-${String(max + 1).padStart(4, "0")}`;
+}
+
+/** Fija la categoría del formulario y, si hace falta, un código con su sigla. */
+function asignarCategoriaYCodigo(catNombre: string) {
+  const sigla = siglaCategoria(catNombre);
+  (document.getElementById("f-categoria") as HTMLSelectElement).value = catNombre;
+  const campoCod = document.getElementById("f-cod-ref") as HTMLInputElement;
+  // Si el código ya tiene esta sigla (p. ej. al editar una ficha de la misma categoría), se conserva
+  if (!new RegExp(`-${sigla}-\\d+$`, "i").test(campoCod.value.trim())) {
+    campoCod.value = siguienteCodigoReferencia(sigla);
+  }
+}
+
+function abrirSelectorCategoria(modo: ModoSelectorCategoria) {
+  const lista = document.getElementById("plantilla-cat-lista");
+  if (!lista) return;
+  modoSelectorCategoria = modo;
+  const titulo = document.getElementById("selector-cat-titulo");
+  if (titulo) titulo.textContent = modo === "nuevo"
+    ? "Nueva ficha: elegí la categoría"
+    : "Plantilla de ejemplo: elegí la categoría";
+  const actual = modo === "plantilla" ? (document.getElementById("f-categoria") as HTMLSelectElement | null)?.value : null;
+  lista.replaceChildren(...bovedaCategorias.map((c, i) => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.dataset.click = `window.ui.elegirCategoriaDelSelector('${i}')`;
+    btn.className = "w-full text-left px-3 py-2 rounded-md border flex items-center gap-3 text-xs transition-colors " +
+      (c.nombre === actual
+        ? "border-amber-500/60 bg-amber-500/10 text-amber-100"
+        : "border-slate-800 hover:border-blue-500/60 hover:bg-blue-600/20 text-slate-200");
+    const badge = document.createElement("span");
+    badge.className = "font-mono font-bold text-amber-400 w-10 text-center";
+    badge.textContent = siglaCategoria(c.nombre);
+    const nombre = document.createElement("span");
+    nombre.className = "flex-1 truncate";
+    nombre.textContent = c.nombre;
+    const cant = document.createElement("span");
+    cant.className = "text-[10px] text-slate-500";
+    cant.textContent = `${c.archivos.length} fichas`;
+    btn.append(badge, nombre, cant);
+    li.appendChild(btn);
+    return li;
+  }));
+  document.getElementById("modal-plantilla-categoria")?.classList.remove("hidden");
+  (lista.querySelector("button") as HTMLButtonElement | null)?.focus();
+}
+
+export function cerrarSelectorCategoriaPlantilla() {
+  document.getElementById("modal-plantilla-categoria")?.classList.add("hidden");
+}
+
+export function elegirCategoriaDelSelector(indice: string) {
+  const cat = bovedaCategorias[Number(indice)];
+  cerrarSelectorCategoriaPlantilla();
+  if (!cat) return;
+  if (modoSelectorCategoria === "nuevo") {
+    abrirFormularioNuevo(cat.nombre);
+    mostrarToast(`Nueva ficha en ${cat.nombre}`);
+  } else {
+    asignarCategoriaYCodigo(cat.nombre);
+    cargarPlantillaDemo();
+    mostrarToast(`Plantilla cargada en ${cat.nombre}`);
+  }
+}
+
+/** INICIO → Nuevo formulario: primero se elige la categoría. */
 export function iniciarNuevoFormulario() {
   if (!rutaBibliotecaActiva) {
     alert("Debés crear o cargar una biblioteca primero.");
@@ -379,22 +616,81 @@ export function iniciarNuevoFormulario() {
     accionNuevaCategoria();
     return;
   }
+  // El tutorial guía sus propios pasos y espera el formulario abierto en el acto
+  if ((window as any).tutorial?.activo?.()) {
+    abrirFormularioNuevo(null);
+    return;
+  }
+  abrirSelectorCategoria("nuevo");
+}
 
+/** Abre el formulario vacío. Sin categoría, usa la elegida antes o la primera. */
+function abrirFormularioNuevo(catNombre: string | null) {
+  cerrarSelectorCategoriaPlantilla();
   mostrarVistaFormulario(null);
 
   const form = document.getElementById("active-catalog-form") as HTMLFormElement;
-  const catPrevia = (document.getElementById("f-categoria") as HTMLSelectElement).value;
+  const selCat = document.getElementById("f-categoria") as HTMLSelectElement;
+  const categoria = catNombre || selCat.value || bovedaCategorias[0]?.nombre || "";
   form.reset();
-  if (catPrevia) (document.getElementById("f-categoria") as HTMLSelectElement).value = catPrevia;
 
-  const sufijo = Math.floor(1000 + Math.random() * 9000);
   const hoy = new Date();
-  (document.getElementById("f-cod-ref") as HTMLInputElement).value = `AR-SBA-PI-REG-${sufijo}`;
+  (document.getElementById("f-cod-ref") as HTMLInputElement).value = "";
+  if (categoria) asignarCategoriaYCodigo(categoria);
   (document.getElementById("f-fechas") as HTMLInputElement).value = String(hoy.getFullYear());
   (form.elements.namedItem("fecha_descripcion") as HTMLInputElement).value = hoy.toISOString().slice(0, 10);
   adjuntosPendientes = [];
   adjuntosExistentes = [];
   renderizarAdjuntosPendientes();
+}
+
+/**
+ * FORMULARIO → Cargar plantilla predeterminada.
+ * En una ficha nueva la categoría ya quedó fijada al crearla, así que se usa esa;
+ * al editar una ficha existente se pregunta la categoría.
+ */
+export function elegirCategoriaYCargarPlantilla() {
+  if (!vistaVisible("view-formulario")) {
+    alert("Abrí un formulario (nuevo o en edición) para usar esta opción.");
+    return;
+  }
+  if (bovedaCategorias.length === 0) {
+    alert("Creá al menos una categoría (carpeta) antes de cargar la plantilla.");
+    return;
+  }
+  if (!fichaEnEdicion) {
+    const cat = (document.getElementById("f-categoria") as HTMLSelectElement).value;
+    cargarPlantillaDemo();
+    mostrarToast(`Plantilla cargada en ${cat}`);
+    return;
+  }
+  abrirSelectorCategoria("plantilla");
+}
+
+/**
+ * En una ficha nueva, la "Categoría destino" queda fija en la categoría elegida
+ * al crear el formulario (el código de referencia depende de ella). Al editar
+ * una ficha existente se puede cambiar.
+ * Ojo: un <select> deshabilitado no viaja en FormData; ver valoresDelFormulario().
+ */
+function fijarCategoriaFormulario(fija: boolean) {
+  const sel = document.getElementById("f-categoria") as HTMLSelectElement | null;
+  if (!sel) return;
+  sel.disabled = fija;
+  sel.title = fija ? "Fijada al crear la ficha. Para otra categoría, creá un nuevo formulario." : "";
+  sel.classList.toggle("opacity-80", fija);
+  sel.classList.toggle("cursor-not-allowed", fija);
+  const nota = document.getElementById("f-categoria-nota");
+  if (nota) nota.classList.toggle("hidden", !fija);
+}
+
+/** Datos del formulario, incluida la categoría aunque el desplegable esté fijo. */
+function valoresDelFormulario(form: HTMLFormElement): Record<string, string> {
+  const datos: Record<string, string> = {};
+  new FormData(form).forEach((v, k) => { datos[k] = String(v).trim(); });
+  const sel = document.getElementById("f-categoria") as HTMLSelectElement | null;
+  if (sel && !datos.categoria) datos.categoria = sel.value;
+  return datos;
 }
 
 function habilitarMenuFormulario() {
@@ -409,9 +705,11 @@ function habilitarMenuFormulario() {
 // Muestra el formulario en modo alta (edicion = null) o en modo edición de una ficha existente
 function mostrarVistaFormulario(edicion: { cat: string; archivo: string } | null) {
   fichaEnEdicion = edicion;
+  fijarCategoriaFormulario(edicion === null);
   document.getElementById("view-dashboard")?.classList.add("hidden");
   document.getElementById("view-editor")?.classList.add("hidden");
   document.getElementById("view-formulario")?.classList.remove("hidden");
+  actualizarEstadoUI();
   const titulo = document.getElementById("form-display-title");
   if (titulo) {
     titulo.textContent = edicion
@@ -434,6 +732,7 @@ export function cerrarFormulario() {
   }
   document.getElementById("view-editor")?.classList.add("hidden");
   document.getElementById("view-dashboard")?.classList.remove("hidden");
+  actualizarEstadoUI();
 }
 
 // ============================================================================
@@ -686,8 +985,7 @@ export async function guardarFichaDesdeFormulario() {
     return;
   }
 
-  const datos: Record<string, string> = {};
-  new FormData(form).forEach((v, k) => { datos[k] = String(v).trim(); });
+  const datos = valoresDelFormulario(form);
 
   const cod = datos.cod_referencia;
   const tit = datos.titulo;
@@ -956,6 +1254,21 @@ document.getElementById("rendered-markdown-content")?.addEventListener("click", 
   const chip = (e.target as HTMLElement).closest<HTMLElement>("[data-adjunto]");
   if (chip?.dataset.adjunto) abrirVisorAdjuntos(decodeURIComponent(chip.dataset.adjunto));
 });
+// Imagen de la vista previa que no está en disco: se reemplaza por un aviso
+document.getElementById("rendered-markdown-content")?.addEventListener("error", (e) => {
+  const img = e.target as HTMLElement;
+  if (img.tagName !== "IMG") return;
+  const boton = img.closest<HTMLElement>("[data-adjunto]");
+  if (!boton) return;
+  const ruta = decodeURIComponent(boton.dataset.adjunto || "");
+  const aviso = document.createElement("button");
+  aviso.type = "button";
+  aviso.dataset.adjunto = boton.dataset.adjunto || "";
+  aviso.title = "El archivo no se encontró en la biblioteca";
+  aviso.className = CLASE_CHIP_ADJUNTO.replace("text-emerald-400", "text-rose-400");
+  aviso.textContent = `⚠️ No se encontró: ${ruta}`;
+  boton.replaceWith(aviso);
+}, true);
 document.getElementById("visor-cerrar")?.addEventListener("click", cerrarVisorAdjuntos);
 document.getElementById("visor-anterior")?.addEventListener("click", () => moverVisor(-1));
 document.getElementById("visor-siguiente")?.addEventListener("click", () => moverVisor(1));
@@ -984,15 +1297,35 @@ const CLASES_TITULO = [
   "text-xs font-semibold text-slate-400 mt-2",
 ];
 
+const CLASE_CHIP_ADJUNTO = "inline-flex items-center gap-1.5 px-2 py-1 border border-slate-700 rounded bg-slate-900 hover:bg-slate-800 hover:border-emerald-500/50 text-xs text-emerald-400 font-mono cursor-pointer";
+
+function escAttr(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+}
+
+// ![[adjuntos/...]]: las imágenes se ven en la vista previa; el resto, como botón
+function adjuntoEnVistaPrevia(ruta: string): string {
+  const url = EXT_IMAGEN.test(ruta) ? urlAdjunto(ruta) : null;
+  if (url) {
+    return `<button type="button" data-adjunto="${encodeURIComponent(ruta)}" title="Ver adjunto en grande" class="group block my-2 max-w-full text-left cursor-zoom-in">` +
+      `<img src="${escAttr(url)}" alt="${escAttr(ruta)}" class="block max-w-full max-h-96 rounded border border-slate-700 group-hover:border-emerald-500/60 bg-slate-950">` +
+      `<span class="block mt-1 text-[11px] text-slate-500 font-mono">🖼️ ${escAttr(ruta)}</span></button>`;
+  }
+  return `<button type="button" data-adjunto="${encodeURIComponent(ruta)}" title="Ver adjunto" class="${CLASE_CHIP_ADJUNTO}">${iconoAdjunto(ruta)} ${escAttr(ruta)}</button>`;
+}
+
 function markdownEnLinea(t: string): string {
+  // Los adjuntos se reemplazan por marcadores para que el formato en línea
+  // (**, *, ==, [[ ]]) no toque las rutas ni el HTML de las imágenes.
+  const adjuntos: string[] = [];
   return t
-    .replace(/\!\[\[(.*?)\]\]/g, (_, ruta: string) =>
-      `<button type="button" data-adjunto="${encodeURIComponent(ruta)}" title="Ver adjunto" class="inline-flex items-center gap-1.5 px-2 py-1 border border-slate-700 rounded bg-slate-900 hover:bg-slate-800 hover:border-emerald-500/50 text-xs text-emerald-400 font-mono cursor-pointer">${iconoAdjunto(ruta)} ${ruta.replace(/</g, "&lt;")}</button>`)
+    .replace(/\!\[\[(.*?)\]\]/g, (_, ruta: string) => `\u0000${adjuntos.push(adjuntoEnVistaPrevia(ruta.trim())) - 1}\u0000`)
     .replace(/\[\[(.*?)\]\]/g, '<span class="px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono text-xs border border-indigo-500/30">🔗 $1</span>')
     .replace(/\*\*(.+?)\*\*/g, '<strong class="font-bold text-white">$1</strong>')
     .replace(/\*(?!\s)([^*\n]+?)\*/g, '<em class="italic text-slate-300">$1</em>')
     .replace(/~~(.+?)~~/g, '<del class="line-through text-slate-400">$1</del>')
-    .replace(/==(.+?)==/g, '<mark class="bg-yellow-300 text-slate-900 rounded-sm px-0.5">$1</mark>');
+    .replace(/==(.+?)==/g, '<mark class="bg-yellow-300 text-slate-900 rounded-sm px-0.5">$1</mark>')
+    .replace(/\u0000(\d+)\u0000/g, (_, i: string) => adjuntos[Number(i)]);
 }
 
 function renderizarMarkdown(raw: string): string {
@@ -1109,6 +1442,77 @@ export function insertarFormatoMarkdown(prefix: string, suffix: string, placehol
   const e = ed.selectionEnd;
   const t = ed.value.substring(s, e) || placeholder;
   reemplazarEnEditor(ed, s, e, prefix + t + suffix, s + prefix.length, s + prefix.length + t.length);
+}
+
+/**
+ * EDITAR → Insertar adjunto/imagen: abre el explorador de archivos y escribe
+ * `![[adjuntos/...]]` en el cursor. Si el archivo ya está dentro de
+ * {biblioteca}/adjuntos se usa tal cual; si no, se copia a adjuntos/{categoría}/.
+ */
+export async function insertarAdjuntoEnEditor() {
+  const ed = editorActivo();
+  if (!ed) return;
+  if (!rutaBibliotecaActiva) {
+    mostrarToast("Abrí una biblioteca para insertar adjuntos.");
+    return;
+  }
+  if (!dialogOpen || !invoke) {
+    insertarFormatoMarkdown("![[adjuntos/", ".jpg]]", "imagen");
+    mostrarToast("El explorador de archivos requiere la aplicación de escritorio.");
+    return;
+  }
+  // El diálogo le quita el foco al editor: se guarda la posición del cursor antes
+  const ini = ed.selectionStart;
+  const fin = ed.selectionEnd;
+  const sep = rutaBibliotecaActiva.includes("\\") ? "\\" : "/";
+  const raiz = rutaBibliotecaActiva.replace(/[\\/]+$/, "");
+
+  let rutas: string[] = [];
+  try {
+    const res = await dialogOpen({
+      multiple: true,
+      title: "Insertar adjunto o imagen",
+      defaultPath: `${raiz}${sep}adjuntos`,
+      filters: [
+        { name: "Imágenes", extensions: ["jpg", "jpeg", "png", "gif", "webp", "tif", "tiff", "bmp", "svg"] },
+        { name: "Multimedia y documentos", extensions: ["jpg", "jpeg", "png", "gif", "webp", "tif", "tiff", "pdf", "mp3", "wav", "ogg", "m4a", "mp4", "mov", "webm"] },
+        { name: "Todos los archivos", extensions: ["*"] }
+      ]
+    });
+    if (!res) return;
+    rutas = Array.isArray(res) ? res : [res];
+  } catch (e) {
+    console.error(e);
+    mostrarToast("No se pudo abrir el explorador de archivos.");
+    return;
+  }
+
+  const norm = (p: string) => p.replace(/\\/g, "/").replace(/^\/\/\?\//, "").toLowerCase();
+  const baseAdjuntos = norm(`${raiz}/adjuntos/`);
+  const enlaces: string[] = [];
+  for (const r of rutas) {
+    const n = norm(r);
+    if (n.startsWith(baseAdjuntos)) {
+      // Ya está en la biblioteca: ruta relativa con las mayúsculas originales
+      const rel = r.replace(/\\/g, "/").replace(/^\/\/\?\//, "").slice(baseAdjuntos.length);
+      enlaces.push(`adjuntos/${rel}`);
+      continue;
+    }
+    try {
+      enlaces.push(await invoke("copiar_adjunto", {
+        rutaRaiz: rutaBibliotecaActiva,
+        rutaOrigen: r,
+        categoria: categoriaSeleccionada
+      }));
+    } catch (e) {
+      mostrarToast(`No se pudo copiar ${nombreDeRuta(r)}: ${e}`);
+    }
+  }
+  if (!enlaces.length) return;
+
+  const texto = enlaces.map(rel => `![[${rel}]]`).join("\n\n");
+  reemplazarEnEditor(ed, ini, fin, texto, ini + texto.length, ini + texto.length);
+  mostrarToast(enlaces.length === 1 ? `Adjunto insertado: ${enlaces[0]}` : `${enlaces.length} adjuntos insertados`);
 }
 
 // Para marcas de asteriscos, distingue * de ** (y acepta *** = negrita + cursiva)
@@ -1337,6 +1741,185 @@ export async function accionExportarBiblioteca() {
   } catch (e) {
     alert(`Error al exportar: ${e}`);
   }
+}
+
+// ============================================================================
+// WIKI PÚBLICA (menú WIKI)
+// Lee las fichas directamente del disco (no de la memoria de la app, para no
+// publicar cambios sin guardar) y regenera {biblioteca}/_wiki/sitio/.
+// ============================================================================
+let wikiGenerando = false;
+
+/** Lee del disco todas las fichas de las categorías (no usa la memoria de la app). */
+async function leerFichasDelDisco(raiz: string): Promise<FichaFuente[]> {
+  const categorias: CategoriaNodo[] = await invoke("leer_biblioteca_completa", { rutaRaiz: raiz });
+  const fichas: FichaFuente[] = [];
+  for (const cat of categorias) {
+    for (const arch of cat.archivos) {
+      const contenido: string = await invoke("leer_ficha", { rutaRaiz: raiz, categoria: cat.nombre, nombreArchivo: arch.nombre });
+      fichas.push({ carpeta: cat.nombre, archivo: arch.nombre, contenido });
+    }
+  }
+  return fichas;
+}
+
+/** Lee del disco los .md de la carpeta juegos/ de la biblioteca. */
+async function leerJuegosDelDisco(raiz: string): Promise<FichaFuente[]> {
+  const juegos: { nombre: string; contenido: string }[] = await invoke("listar_juegos", { rutaRaiz: raiz });
+  return juegos.map(j => ({ carpeta: CARPETA_JUEGOS, archivo: j.nombre, contenido: j.contenido }));
+}
+
+export async function accionActualizarWiki() {
+  if (!rutaBibliotecaActiva) {
+    mostrarToast("Primero abrí o creá una biblioteca.");
+    return;
+  }
+  if (!invoke) {
+    alert("La wiki pública solo se puede generar desde la app de escritorio.");
+    return;
+  }
+  if (wikiGenerando) return;
+  wikiGenerando = true;
+  mostrarToast("Generando la wiki pública…");
+  try {
+    const raiz = rutaBibliotecaActiva;
+    // Fichas de las categorías + fichas de juegos/ (que en la wiki forman la categoría Juegos)
+    const fichas = [...await leerFichasDelDisco(raiz), ...await leerJuegosDelDisco(raiz)];
+    const adjuntos: string[] = await invoke("listar_adjuntos", { rutaRaiz: raiz });
+    const plantilla: string | null = await invoke("leer_texto_opcional", { rutaRaiz: raiz, rutaRelativa: RUTA_PLANTILLA_WIKI });
+    const descripcionesTxt: string | null = await invoke("leer_texto_opcional", { rutaRaiz: raiz, rutaRelativa: RUTA_DESCRIPCIONES_WIKI });
+    let descripciones = {};
+    if (descripcionesTxt) {
+      try {
+        descripciones = JSON.parse(descripcionesTxt);
+      } catch {
+        mostrarToast(`Aviso: ${RUTA_DESCRIPCIONES_WIKI} tiene un error de formato y se ignoró.`);
+      }
+    }
+
+    const wiki = construirWiki({ fichas, adjuntos, descripciones, plantilla });
+    await invoke("publicar_wiki", { rutaRaiz: raiz, html: wiki.html, adjuntos: wiki.adjuntosUsados });
+
+    const abrir = confirm(
+      `Wiki pública actualizada: ${wiki.totalArticulos} artículos y ${wiki.adjuntosUsados.length} adjuntos.\n\n` +
+      `Ubicación: ${raiz}/${RUTA_SITIO_WIKI}\n\n¿Abrirla ahora en el navegador?`
+    );
+    if (abrir) await accionAbrirWiki();
+  } catch (e) {
+    alert(`No se pudo actualizar la wiki: ${e}`);
+  } finally {
+    wikiGenerando = false;
+  }
+}
+
+export async function accionAbrirWiki() {
+  if (!rutaBibliotecaActiva || !invoke) {
+    mostrarToast("Primero abrí una biblioteca.");
+    return;
+  }
+  try {
+    await invoke("abrir_wiki", { rutaRaiz: rutaBibliotecaActiva });
+  } catch (e) {
+    alert(`${e}`);
+  }
+}
+
+// ============================================================================
+// JUEGOS (menú JUEGOS)
+// El menú se arma con los .md de {biblioteca}/juegos/: cada uno indica en su
+// frontmatter `titulo` y `juego` (id en el motor src/juegos/motor.js). Al
+// elegir uno se juega en una ventana con las fichas leídas del disco.
+// ============================================================================
+interface JuegoMenu {
+  titulo: string;
+  juego: string;
+  disponible: boolean; // el motor conoce ese id
+}
+let juegosMenu: JuegoMenu[] = [];
+
+function registroJuegos(): Record<string, unknown> {
+  return (globalThis as any).NiniveJuegos?.registro ?? {};
+}
+
+async function cargarMenuJuegos() {
+  const lista = document.getElementById("menu-juegos-lista");
+  if (!lista) return;
+  juegosMenu = [];
+  if (invoke && rutaBibliotecaActiva) {
+    try {
+      const fichas = await leerJuegosDelDisco(rutaBibliotecaActiva);
+      juegosMenu = fichas.map(f => {
+        const datos = parsearFrontmatter(f.contenido);
+        const juego = String(datos.juego ?? "").trim();
+        const titulo = String(datos.titulo ?? "").trim() || f.archivo.replace(/\.md$/i, "");
+        return { titulo, juego, disponible: juego in registroJuegos() };
+      });
+    } catch (e) {
+      console.warn("No se pudieron leer los juegos:", e);
+    }
+  }
+
+  if (juegosMenu.length === 0) {
+    const vacio = document.createElement("p");
+    vacio.className = "px-3 py-1.5 text-[11px] text-slate-500";
+    vacio.textContent = rutaBibliotecaActiva
+      ? "Esta biblioteca no tiene juegos (carpeta juegos/)."
+      : "Abrí una biblioteca para ver sus juegos.";
+    lista.replaceChildren(vacio);
+    return;
+  }
+  lista.replaceChildren(...juegosMenu.map((j, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.disabled = !j.disponible;
+    btn.dataset.click = `window.ui.abrirJuego('${i}'); toggleMenu('menu-dropdown-juegos')`;
+    btn.className = "w-full text-left px-3 py-1.5 flex items-center justify-between " +
+      (j.disponible ? "hover:bg-blue-600/30 hover:text-blue-200 text-slate-200" : "text-slate-500 cursor-not-allowed");
+    const nombre = document.createElement("span");
+    nombre.className = "flex items-center gap-2";
+    const icono = document.createElement("i");
+    icono.className = "ph-bold ph-game-controller text-amber-400";
+    nombre.append(icono, document.createTextNode(` ${j.titulo}`));
+    const nota = document.createElement("span");
+    nota.className = "text-[10px] text-slate-500";
+    nota.textContent = j.disponible ? "" : "próximamente";
+    btn.append(nombre, nota);
+    return btn;
+  }));
+}
+
+export async function abrirJuego(indice: string) {
+  const j = juegosMenu[Number(indice)];
+  if (!j || !j.disponible || !rutaBibliotecaActiva || !invoke) return;
+  const modal = document.getElementById("modal-juego");
+  const zona = document.getElementById("juego-zona");
+  const titulo = document.getElementById("juego-titulo");
+  if (!modal || !zona) return;
+  if (titulo) titulo.textContent = j.titulo;
+  zona.textContent = "Cargando las fichas de la biblioteca…";
+  modal.classList.remove("hidden");
+  try {
+    // Desde el disco, igual que la wiki: el juego usa solo lo guardado
+    const fichas = await leerFichasDelDisco(rutaBibliotecaActiva);
+    const { articulos } = construirArticulos({ fichas, adjuntos: [] });
+    const porId = new Map<string, Articulo>(articulos.map(a => [a.id, a]));
+    (globalThis as any).NiniveJuegos.montar(j.juego, zona, articulos, {
+      // "Leer" en el juego abre la ficha en el editor
+      enlaceArticulo: (id: string) => {
+        const origen = porId.get(id)?.origen;
+        if (!origen) return;
+        cerrarJuego();
+        void abrirArchivo(origen.carpeta, origen.archivo);
+      },
+    });
+  } catch (e) {
+    zona.textContent = `No se pudo cargar el juego: ${e}`;
+  }
+}
+
+export function cerrarJuego() {
+  document.getElementById("modal-juego")?.classList.add("hidden");
+  document.getElementById("juego-zona")?.replaceChildren();
 }
 
 // ============================================================================
@@ -1785,6 +2368,18 @@ function vistaVisible(id: string): boolean {
 
 document.addEventListener("keydown", (e) => {
   if (vistaVisible("modal-adjuntos")) return;
+  if (vistaVisible("asur-flotante") && e.key === "Escape") {
+    cerrarAsur();
+    return;
+  }
+  if (vistaVisible("modal-juego")) {
+    if (e.key === "Escape") cerrarJuego();
+    return;
+  }
+  if (vistaVisible("modal-plantilla-categoria")) {
+    if (e.key === "Escape") cerrarSelectorCategoriaPlantilla();
+    return;
+  }
   if (vistaVisible("modal-galeria") && e.key === "Escape") {
     cerrarGaleriaAdjuntos();
     return;
@@ -1810,6 +2405,9 @@ document.addEventListener("keydown", (e) => {
     case "Ctrl+Alt+KeyN": accion = accionCrearBiblioteca; break;
     case "Ctrl+Alt+KeyO": accion = accionCargarBiblioteca; break;
     case "Ctrl+Alt+KeyE": if (rutaBibliotecaActiva) accion = accionExportarBiblioteca; break;
+    // WIKI
+    case "Ctrl+Alt+KeyW": if (rutaBibliotecaActiva) accion = accionActualizarWiki; break;
+    case "Ctrl+Alt+Shift+KeyW": if (rutaBibliotecaActiva) accion = accionAbrirWiki; break;
     // INICIO
     case "Ctrl+Shift+KeyN": if (rutaBibliotecaActiva) accion = accionNuevaCategoria; break;
     case "Ctrl+KeyN": if (rutaBibliotecaActiva) accion = iniciarNuevoFormulario; break;
@@ -1821,7 +2419,7 @@ document.addEventListener("keydown", (e) => {
       break;
     // FORMULARIO
     case "F7": if (enFormulario) accion = validarCamposFormulario; break;
-    case "Ctrl+Shift+KeyP": if (enFormulario) accion = cargarPlantillaDemo; break;
+    case "Ctrl+Shift+KeyP": if (enFormulario) accion = elegirCategoriaYCargarPlantilla; break;
     case "Ctrl+Shift+KeyF": if (enEditor) accion = editarFichaEnFormulario; break;
     case "Ctrl+Shift+KeyT": if (rutaBibliotecaActiva) accion = abrirVistaFichas; break;
     // EDITAR
@@ -1839,7 +2437,7 @@ document.addEventListener("keydown", (e) => {
       if (enEditor) accion = ACCIONES_EDITAR[`titulo-${e.code.slice(-1)}`];
       break;
     case "Ctrl+Shift+Period": if (enEditor) accion = ACCIONES_EDITAR.cita; break;
-    case "Ctrl+Shift+KeyI": if (enEditor) accion = () => insertarFormatoMarkdown("![[adjuntos/", ".jpg]]", "imagen"); break;
+    case "Ctrl+Shift+KeyI": if (enEditor) accion = () => void insertarAdjuntoEnEditor(); break;
   }
   if (!accion) return;
   e.preventDefault();
@@ -1866,10 +2464,7 @@ export function tutorialSimularGuardado(): { categoria: string; nombre: string }
   if (!rutaBibliotecaActiva) return null;
 
   const form = document.getElementById("active-catalog-form") as HTMLFormElement | null;
-  const datos: Record<string, string> = {};
-  if (form) {
-    new FormData(form).forEach((v, k) => { datos[k] = String(v).trim(); });
-  }
+  const datos: Record<string, string> = form ? valoresDelFormulario(form) : {};
 
   const catNom = datos.categoria || bovedaCategorias[0]?.nombre || "01_Documentos_Tecnicos";
   const cod = datos.cod_referencia || "AR-SBA-PI-TUT-0001";
@@ -1955,12 +2550,362 @@ function mostrarToast(msg: string) {
 }
 
 // ============================================================================
+// ASISTENTE VIRTUAL ASUR
+// ============================================================================
+function habilitarBotonAsur() {
+  const btn = document.getElementById("menu-btn-asur") as HTMLButtonElement | null;
+  if (!btn) return;
+  // Ítem del menú AYUDA: se habilita al abrir una biblioteca
+  btn.disabled = false;
+  btn.classList.remove("text-slate-500", "cursor-not-allowed");
+  btn.classList.add("text-cyan-300", "hover:bg-blue-600/30", "hover:text-blue-200");
+  const nota = btn.lastElementChild as HTMLElement | null;
+  if (nota) nota.textContent = "";
+}
+
+function normalizarAsur(texto: string): string {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Palabras que no aportan significado ("cómo", "que", "una"...) y no deben sumar puntaje
+const PALABRAS_VACIAS_ASUR = new Set([
+  "como", "que", "una", "uno", "los", "las", "del", "por", "para", "con", "sin", "mis", "mas",
+  "hay", "esta", "este", "esto", "donde", "cual", "cuando", "puedo", "quiero", "hago", "tengo", "ya",
+]);
+
+function palabrasSignificativasAsur(texto: string): string[] {
+  return texto.split(" ").filter((p) => p.length >= 3 && !PALABRAS_VACIAS_ASUR.has(p));
+}
+
+// Raíz simple de 5 letras para tolerar conjugaciones: "actualizo" y "actualizar" → "actua"
+function raizAsur(palabra: string): string {
+  return palabra.length > 5 ? palabra.slice(0, 5) : palabra;
+}
+
+/**
+ * Puntaje de una entrada para la consulta. Manda la clave que mejor coincide;
+ * la suma del resto solo desempata (así una entrada con muchas claves parecidas
+ * no le gana a otra que tiene la frase exacta).
+ */
+function puntajeAsur(consulta: string, entrada: PreguntaAsur): number {
+  const palabras = new Set(palabrasSignificativasAsur(consulta).map(raizAsur));
+  const conBordes = ` ${consulta} `;
+  let mejor = 0;
+  let suma = 0;
+  for (const clave of entrada.claves) {
+    const normalizada = normalizarAsur(clave);
+    if (!normalizada) continue;
+    const partes = palabrasSignificativasAsur(normalizada);
+    let puntos = 0;
+    if (consulta === normalizada) {
+      puntos = 120;
+    } else if (conBordes.includes(` ${normalizada} `)) {
+      // La clave aparece completa (como palabras enteras) dentro de la consulta
+      puntos = 12 + partes.length * 10;
+    } else {
+      const coincidencias = partes.filter((p) => palabras.has(raizAsur(p))).length;
+      puntos = coincidencias * 8;
+      // Coinciden todas las palabras de la clave: vale como la frase completa
+      if (partes.length > 0 && coincidencias === partes.length) puntos += partes.length * 8;
+    }
+    mejor = Math.max(mejor, puntos);
+    suma += puntos;
+  }
+  return mejor + suma * 0.1;
+}
+
+function buscarPreguntaAsur(texto: string): PreguntaAsur | null {
+  const consulta = normalizarAsur(texto);
+  if (!consulta) return null;
+  let mejor: PreguntaAsur | null = null;
+  let mejorPuntaje = 0;
+  for (const entrada of datosAsur.preguntas) {
+    const puntaje = puntajeAsur(consulta, entrada);
+    if (puntaje > mejorPuntaje) {
+      mejor = entrada;
+      mejorPuntaje = puntaje;
+    }
+  }
+  return mejorPuntaje > 0 ? mejor : null;
+}
+
+function actualizarAvatarAsur(imagen: ImagenAsur) {
+  const avatar = document.getElementById("asur-avatar") as HTMLImageElement | null;
+  if (!avatar) return;
+  avatar.src = IMAGENES_ASUR[imagen];
+  avatar.dataset.estado = imagen;
+}
+
+function globoAsurVisible(): boolean {
+  return !document.getElementById("asur-globo")?.classList.contains("hidden");
+}
+
+function mostrarGloboAsur() {
+  const globo = document.getElementById("asur-globo");
+  if (!globo) return;
+  globo.classList.remove("hidden");
+  globo.classList.remove("asur-globo-pop");
+  void globo.offsetWidth;
+  globo.classList.add("asur-globo-pop");
+  document.getElementById("asur-avatar-btn")?.setAttribute("aria-expanded", "true");
+  const flotante = document.getElementById("asur-flotante");
+  if (flotante && !flotante.classList.contains("hidden")) {
+    const rect = flotante.getBoundingClientRect();
+    aplicarPosicionAsur(rect.left, rect.top);
+  }
+}
+
+function ocultarGloboAsur() {
+  document.getElementById("asur-globo")?.classList.add("hidden");
+  document.getElementById("asur-avatar-btn")?.setAttribute("aria-expanded", "false");
+  actualizarAvatarAsur("sonriendo");
+}
+
+function mostrarPreguntaAsur(pregunta: string | null) {
+  const el = document.getElementById("asur-pregunta-usuario");
+  if (!el) return;
+  if (pregunta) {
+    el.textContent = `Vos: ${pregunta}`;
+    el.classList.remove("hidden");
+  } else {
+    el.textContent = "";
+    el.classList.add("hidden");
+  }
+}
+
+function mostrarRespuestaAsur(texto: string, imagen: ImagenAsur) {
+  const respuesta = document.getElementById("asur-respuesta");
+  if (respuesta) respuesta.textContent = texto;
+  actualizarAvatarAsur(imagen);
+}
+
+function renderizarSugerenciasAsur(ids: string[]) {
+  const contenedor = document.getElementById("asur-sugerencias");
+  if (!contenedor) return;
+  contenedor.replaceChildren();
+  const vistos = new Set<string>();
+
+  for (const id of ids) {
+    if (vistos.has(id)) continue;
+    vistos.add(id);
+    const entrada = datosAsur.preguntas.find((p) => p.id === id);
+    if (!entrada) continue;
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "px-2 py-1 rounded-full text-[10px] font-medium bg-slate-800 hover:bg-slate-700 text-cyan-200 border border-cyan-500/20 transition-colors";
+    boton.textContent = entrada.titulo;
+    boton.addEventListener("click", () => preguntarAsur(entrada.claves[0] ?? entrada.titulo));
+    contenedor.appendChild(boton);
+  }
+}
+
+function preguntarAsur(texto: string) {
+  const limpio = texto.trim();
+  if (!limpio) return;
+
+  mostrarGloboAsur();
+  const consultaId = ++asurConsultaId;
+  const entrada = buscarPreguntaAsur(limpio);
+  mostrarPreguntaAsur(limpio);
+  mostrarRespuestaAsur("Buscando en mi tableta...", "pensando");
+
+  window.setTimeout(() => {
+    if (consultaId !== asurConsultaId) return;
+    if (entrada) {
+      mostrarRespuestaAsur(entrada.respuesta, entrada.imagen);
+      renderizarSugerenciasAsur(entrada.sugerencias);
+    } else {
+      mostrarRespuestaAsur(datosAsur.sinRespuesta, "pensando");
+      renderizarSugerenciasAsur(datosAsur.sugerenciasIniciales);
+    }
+  }, 240);
+}
+
+function posicionAsurGuardada(): { x: number; y: number } | null {
+  try {
+    const raw = localStorage.getItem(ASUR_POSICION_KEY);
+    if (!raw) return null;
+    const datos = JSON.parse(raw) as { x?: unknown; y?: unknown };
+    if (typeof datos.x === "number" && typeof datos.y === "number") {
+      return { x: datos.x, y: datos.y };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function limitarPosicionAsur(x: number, y: number): { x: number; y: number } {
+  const flotante = document.getElementById("asur-flotante");
+  if (!flotante) return { x, y };
+  const ancho = flotante.offsetWidth;
+  const alto = flotante.offsetHeight;
+  return {
+    x: Math.min(Math.max(12, x), Math.max(12, window.innerWidth - ancho - 12)),
+    y: Math.min(Math.max(12, y), Math.max(12, window.innerHeight - alto - 12)),
+  };
+}
+
+function aplicarPosicionAsur(x: number, y: number) {
+  const flotante = document.getElementById("asur-flotante");
+  if (!flotante) return;
+  const posicion = limitarPosicionAsur(x, y);
+  flotante.style.left = `${posicion.x}px`;
+  flotante.style.top = `${posicion.y}px`;
+  flotante.style.right = "auto";
+  flotante.style.bottom = "auto";
+}
+
+function guardarPosicionAsur() {
+  const flotante = document.getElementById("asur-flotante");
+  if (!flotante) return;
+  const rect = flotante.getBoundingClientRect();
+  try {
+    localStorage.setItem(ASUR_POSICION_KEY, JSON.stringify({ x: rect.left, y: rect.top }));
+  } catch {
+    return;
+  }
+}
+
+function restaurarPosicionAsur() {
+  const flotante = document.getElementById("asur-flotante");
+  if (!flotante) return;
+  const guardada = posicionAsurGuardada();
+  if (guardada) {
+    aplicarPosicionAsur(guardada.x, guardada.y);
+    return;
+  }
+  const ancho = flotante.offsetWidth;
+  const alto = flotante.offsetHeight;
+  aplicarPosicionAsur(window.innerWidth - ancho - 32, window.innerHeight - alto - 72);
+}
+
+function iniciarArrastreAsur(e: PointerEvent) {
+  if (e.button !== 0) return;
+  const boton = e.currentTarget as HTMLElement;
+  const flotante = document.getElementById("asur-flotante");
+  if (!flotante) return;
+
+  const rect = flotante.getBoundingClientRect();
+  const inicioX = e.clientX;
+  const inicioY = e.clientY;
+  let movido = false;
+
+  boton.setPointerCapture(e.pointerId);
+
+  const mover = (ev: PointerEvent) => {
+    const dx = ev.clientX - inicioX;
+    const dy = ev.clientY - inicioY;
+    if (!movido && Math.hypot(dx, dy) < 4) return;
+    if (!movido) {
+      movido = true;
+      flotante.classList.add("asur-arrastrando");
+    }
+    aplicarPosicionAsur(rect.left + dx, rect.top + dy);
+    ev.preventDefault();
+  };
+
+  const soltar = () => {
+    boton.removeEventListener("pointermove", mover);
+    boton.removeEventListener("pointerup", soltar);
+    boton.removeEventListener("pointercancel", soltar);
+    if (boton.hasPointerCapture(e.pointerId)) boton.releasePointerCapture(e.pointerId);
+    flotante.classList.remove("asur-arrastrando");
+    if (movido) {
+      guardarPosicionAsur();
+    } else if (globoAsurVisible()) {
+      ocultarGloboAsur();
+    } else {
+      mostrarGloboAsur();
+    }
+  };
+
+  boton.addEventListener("pointermove", mover);
+  boton.addEventListener("pointerup", soltar);
+  boton.addEventListener("pointercancel", soltar);
+  e.preventDefault();
+}
+
+export function abrirAsur() {
+  if (!rutaBibliotecaActiva) {
+    mostrarToast("Creá o cargá una biblioteca para usar a Asur.");
+    return;
+  }
+  const flotante = document.getElementById("asur-flotante");
+  if (!flotante) return;
+  if (!flotante.classList.contains("hidden")) {
+    cerrarAsur();
+    return;
+  }
+
+  flotante.classList.remove("hidden");
+  mostrarGloboAsur();
+  restaurarPosicionAsur();
+  document.querySelectorAll(".menu-container > div").forEach((menu) => menu.classList.add("hidden"));
+  document.getElementById("menu-btn-asur")?.setAttribute("aria-expanded", "true");
+  if (!asurIniciado) {
+    asurIniciado = true;
+    mostrarPreguntaAsur(null);
+    mostrarRespuestaAsur(datosAsur.saludo, "sonriendo");
+    renderizarSugerenciasAsur(datosAsur.sugerenciasIniciales);
+  }
+  const input = document.getElementById("asur-input") as HTMLInputElement | null;
+  input?.focus();
+}
+
+export function cerrarAsur() {
+  asurConsultaId++;
+  document.getElementById("asur-flotante")?.classList.add("hidden");
+  document.getElementById("menu-btn-asur")?.setAttribute("aria-expanded", "false");
+}
+
+actualizarAvatarAsur("sonriendo");
+document.getElementById("asur-cerrar")?.addEventListener("click", cerrarAsur);
+document.getElementById("asur-minimizar")?.addEventListener("click", ocultarGloboAsur);
+document.getElementById("asur-form")?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = document.getElementById("asur-input") as HTMLInputElement | null;
+  if (!input) return;
+  preguntarAsur(input.value);
+  input.value = "";
+  input.focus();
+});
+
+const asurAvatarBtn = document.getElementById("asur-avatar-btn");
+asurAvatarBtn?.addEventListener("pointerdown", iniciarArrastreAsur);
+asurAvatarBtn?.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault();
+  if (globoAsurVisible()) ocultarGloboAsur();
+  else mostrarGloboAsur();
+});
+window.addEventListener("resize", () => {
+  const flotante = document.getElementById("asur-flotante");
+  if (!flotante || flotante.classList.contains("hidden")) return;
+  const rect = flotante.getBoundingClientRect();
+  aplicarPosicionAsur(rect.left, rect.top);
+});
+
+// ============================================================================
 // EXPOSICIÓN GLOBAL
 // ============================================================================
 (window as any).ui = {
   accionCrearBiblioteca,
   accionCargarBiblioteca,
   accionExportarBiblioteca,
+  accionActualizarWiki,
+  accionAbrirWiki,
+  abrirJuego,
+  cerrarJuego,
+  elegirCategoriaYCargarPlantilla,
+  cerrarSelectorCategoriaPlantilla,
+  elegirCategoriaDelSelector,
   cargarBibliotecaDemo,
   accionNuevaCategoria,
   recargarExploradorCategorias,
@@ -1973,7 +2918,10 @@ function mostrarToast(msg: string) {
   seleccionarAdjuntos,
   guardarEdicionArchivoActual,
   abrirArchivo,
+  abrirAsur,
+  cerrarAsur,
   insertarFormatoMarkdown,
+  insertarAdjuntoEnEditor,
   formato: (accion: string) => ACCIONES_EDITAR[accion]?.(),
   actualizarPrevisualizacionMarkdown,
   toggleCat: (idx: string) => {
@@ -2034,6 +2982,9 @@ document.getElementById("active-catalog-form")?.addEventListener("submit", (e) =
   void guardarFichaDesdeFormulario();
 });
 document.getElementById("raw-markdown-input")?.addEventListener("input", actualizarPrevisualizacionMarkdown);
+
+actualizarEstadoUI();
+void cargarUltimaBiblioteca();
 
 // El tutorial se registra al final para poder usar window.ui sin problemas.
 import("./tutorial");

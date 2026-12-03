@@ -1,0 +1,1251 @@
+{
+  "asistente": "Asur",
+  "version": 2,
+  "saludo": "¡Hola! Soy Asur, tu ayudante de NÍNIVE. Puedo orientarte con la biblioteca, las categorías y sus siglas, el formulario ISAD(G), los adjuntos, el editor, la wiki pública, los juegos y los atajos. ¿Qué necesitás?",
+  "sinRespuesta": "No encontré una respuesta exacta para eso. Probá con otra palabra o elegí una de las sugerencias. Podés consultarme por biblioteca, categorías, sigla, código de referencia, formulario, plantilla, adjuntos, editor, enlaces, wiki, exportación, tutorial o ISAD(G).",
+  "sugerenciasIniciales": [
+    "primeros-pasos",
+    "nuevo-formulario",
+    "wiki-actualizar",
+    "atajos"
+  ],
+  "preguntas": [
+    {
+      "id": "primeros-pasos",
+      "titulo": "Primeros pasos",
+      "claves": [
+        "primeros pasos",
+        "como empiezo",
+        "empezar",
+        "por donde empiezo",
+        "como se usa",
+        "como funciona",
+        "inicio rapido"
+      ],
+      "respuesta": "El recorrido habitual es: 1) crear o cargar una biblioteca (BIBLIOTECA); 2) crear las categorías, que son carpetas físicas; 3) cargar fichas con Nuevo formulario (Ctrl+N); 4) adjuntar imágenes o documentos; 5) cuando quieras mostrarlo al público, WIKI → Actualizar wiki pública. Si es tu primera vez, el tutorial guiado (F1) te lleva paso a paso.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "crear-biblioteca",
+        "nuevo-formulario",
+        "juegos",
+        "tutorial"
+      ]
+    },
+    {
+      "id": "crear-biblioteca",
+      "titulo": "Crear una biblioteca",
+      "claves": [
+        "crear biblioteca",
+        "nueva biblioteca",
+        "biblioteca nueva",
+        "crear boveda",
+        "nueva boveda",
+        "creo una biblioteca",
+        "armar una biblioteca"
+      ],
+      "respuesta": "Para crear una biblioteca usá BIBLIOTECA → Crear biblioteca (raíz)... o el atajo Ctrl+Alt+N. Elegí una carpeta base y asignale un nombre; NÍNIVE crea ahí la bóveda con su carpeta adjuntos/ y habilita el resto de las funciones.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "cargar-biblioteca",
+        "crear-categoria",
+        "estructura-carpetas"
+      ]
+    },
+    {
+      "id": "cargar-biblioteca",
+      "titulo": "Cargar una biblioteca",
+      "claves": [
+        "cargar biblioteca",
+        "abrir biblioteca",
+        "biblioteca existente",
+        "abrir boveda",
+        "cargar boveda",
+        "seleccionar biblioteca"
+      ],
+      "respuesta": "Usá BIBLIOTECA → Cargar biblioteca existente... o Ctrl+Alt+O. Seleccioná la carpeta raíz de la bóveda (por ejemplo Calera_1888_Patrimonio) y NÍNIVE leerá sus categorías y fichas. Si solo querés probar, entrá con la tarjeta Demo: Calera 1888.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "demo",
+        "crear-categoria",
+        "buscar-fichas"
+      ]
+    },
+    {
+      "id": "demo",
+      "titulo": "Biblioteca de demostración",
+      "claves": [
+        "demo",
+        "demostracion",
+        "probar",
+        "ejemplo de biblioteca",
+        "calera 1888 demo",
+        "practicar sin riesgo"
+      ],
+      "respuesta": "La tarjeta Demo: Calera 1888 del inicio carga una biblioteca de ejemplo en memoria para explorar la app. Sirve para mirar y practicar: no es una carpeta real del disco, así que para trabajar de verdad creá o cargá una biblioteca.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "cargar-biblioteca",
+        "tutorial"
+      ]
+    },
+    {
+      "id": "estructura-carpetas",
+      "titulo": "Cómo se organizan las carpetas",
+      "claves": [
+        "estructura",
+        "carpetas",
+        "donde se guarda",
+        "donde quedan los archivos",
+        "organizacion de la biblioteca",
+        "carpeta adjuntos",
+        "carpeta wiki",
+        "donde se guardan",
+        "donde estan los archivos",
+        "donde se guardan los archivos"
+      ],
+      "respuesta": "Dentro de la biblioteca: cada categoría es una carpeta con sus fichas .md (una por archivo, con el código como nombre); adjuntos/ guarda los archivos copiados, ordenados por categoría; y _wiki/ guarda la página pública (_wiki/sitio). Las carpetas que empiezan con _ o con punto no aparecen como categorías.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "crear-categoria",
+        "adjuntos",
+        "wiki-que-es"
+      ]
+    },
+    {
+      "id": "crear-categoria",
+      "titulo": "Crear una categoría",
+      "claves": [
+        "crear categoria",
+        "nueva categoria",
+        "subcarpeta",
+        "categoria",
+        "organizar fichas",
+        "agregar categoria"
+      ],
+      "respuesta": "Con una biblioteca abierta, usá INICIO → Nueva categoría, el botón de carpeta con + de la barra lateral o Ctrl+Shift+N. La categoría es una subcarpeta física. Elegí bien el nombre: las 3 primeras letras (sin contar números ni signos) forman la sigla de los códigos. Ej.: 06_Fotografias → FOT.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "sigla-categoria",
+        "nuevo-formulario",
+        "renombrar"
+      ]
+    },
+    {
+      "id": "sigla-categoria",
+      "titulo": "Sigla de la categoría",
+      "claves": [
+        "sigla",
+        "siglas",
+        "tres letras",
+        "3 letras",
+        "abreviatura",
+        "prefijo de categoria",
+        "doc maq per",
+        "como se arma la sigla"
+      ],
+      "respuesta": "La sigla son las 3 primeras letras del nombre de la carpeta, sin contar números, guiones, guiones bajos, espacios ni acentos, en mayúsculas. Ejemplos: 01_Documentos_Tecnicos → DOC; 02_Maquinaria_e_Instalaciones → MAQ; 04_Planos_y_Cartografia → PLA; 05_Entrevistas_Orales → ENT; 06_Fotografias → FOT. Si querés otra sigla, cambiá el comienzo del nombre de la carpeta.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "codigo-referencia",
+        "crear-categoria",
+        "renombrar"
+      ]
+    },
+    {
+      "id": "codigo-referencia",
+      "titulo": "Código de referencia",
+      "claves": [
+        "codigo de referencia",
+        "codigo",
+        "numeracion",
+        "numero de ficha",
+        "ar sba pi",
+        "signatura",
+        "identificador",
+        "nombre del archivo"
+      ],
+      "respuesta": "El código tiene la forma AR-SBA-PI-SIGLA-NNNN: país (AR), institución (SBA), fondo (PI, patrimonio industrial), la sigla de la categoría y un número de 4 cifras. Al crear una ficha, NÍNIVE lo completa solo con el siguiente número libre de esa sigla en toda la biblioteca (por ejemplo AR-SBA-PI-DOC-0006). Ese código también es el nombre del archivo .md. Podés escribir uno propio si lo necesitás.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "sigla-categoria",
+        "nuevo-formulario",
+        "renombrar"
+      ]
+    },
+    {
+      "id": "nuevo-formulario",
+      "titulo": "Crear una ficha nueva",
+      "claves": [
+        "nuevo formulario",
+        "crear ficha",
+        "nueva ficha",
+        "formulario",
+        "catalogar",
+        "cargar ficha",
+        "alta de ficha",
+        "ctrl n"
+      ],
+      "respuesta": "Entrá con INICIO → Nuevo formulario, con el botón Formulario de la barra superior, con el + de la barra lateral o con Ctrl+N. Primero elegís la categoría: con eso queda fijada la carpeta destino y el código de referencia se arma solo. Después completás los campos (los marcados con * son obligatorios) y guardás con Guardar Ficha (.md).",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "completar-formulario",
+        "plantilla",
+        "guardar-ficha"
+      ]
+    },
+    {
+      "id": "categoria-fija",
+      "titulo": "No puedo cambiar la categoría destino",
+      "claves": [
+        "cambiar categoria",
+        "categoria destino",
+        "categoria bloqueada",
+        "no puedo cambiar la categoria",
+        "carpeta fisica",
+        "me equivoque de categoria",
+        "mover ficha"
+      ],
+      "respuesta": "En una ficha nueva, la Categoría destino queda fija en la que elegiste al crearla, porque el código depende de esa sigla. Si te equivocaste, cerrá el formulario y creá uno nuevo eligiendo la categoría correcta. Para mover una ficha ya guardada, abrila y usá Editar ficha abierta en formulario (Ctrl+Shift+F): ahí sí podés cambiar la categoría y al guardar se mueve de carpeta.",
+      "imagen": "para",
+      "sugerencias": [
+        "editar-ficha",
+        "nuevo-formulario",
+        "codigo-referencia"
+      ]
+    },
+    {
+      "id": "plantilla",
+      "titulo": "Cargar la plantilla de ejemplo",
+      "claves": [
+        "plantilla",
+        "plantilla predeterminada",
+        "datos de ejemplo",
+        "ejemplo",
+        "autocompletar",
+        "rellenar",
+        "ctrl shift p"
+      ],
+      "respuesta": "Con un formulario abierto, usá FORMULARIO → Cargar plantilla predeterminada o Ctrl+Shift+P. Completa los campos con un ejemplo (hornos de calcinación) para que veas cómo se carga cada área. En una ficha nueva usa la categoría que ya elegiste; si estás editando una ficha existente, te pregunta la categoría. Acordate de reemplazar los textos de ejemplo por los datos reales.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "completar-formulario",
+        "nuevo-formulario"
+      ]
+    },
+    {
+      "id": "completar-formulario",
+      "titulo": "Completar los campos ISAD(G)",
+      "claves": [
+        "completar formulario",
+        "completar campos",
+        "campos isad",
+        "que datos",
+        "que pongo",
+        "campos obligatorios",
+        "descripcion"
+      ],
+      "respuesta": "El formulario sigue las 7 áreas de ISAD(G). Empezá por Identificación: el código ya viene armado; completá título, fechas, nivel de descripción, volumen y soporte, y tipología. Después Contexto (productor e historia), Contenido (alcance y contenido es el texto más importante: es la introducción del artículo en la wiki), Acceso y uso, Documentación asociada, Notas y Control. Los campos con * son obligatorios.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "areas-isad",
+        "titulo-corchetes",
+        "fechas",
+        "validar-formulario"
+      ]
+    },
+    {
+      "id": "isad-g",
+      "titulo": "¿Qué es ISAD(G)?",
+      "claves": [
+        "isad",
+        "isad g",
+        "que es isad",
+        "norma",
+        "norma archivistica",
+        "estandar"
+      ],
+      "respuesta": "ISAD(G) es la Norma Internacional General de Descripción Archivística del Consejo Internacional de Archivos (2ª edición, 2000). Define qué datos describir de un documento o conjunto de documentos para identificarlo y entender su contexto. NÍNIVE la adapta al patrimonio industrial siguiendo las directrices de TICCIH.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "areas-isad",
+        "patrimonio-industrial",
+        "nivel-descripcion"
+      ]
+    },
+    {
+      "id": "areas-isad",
+      "titulo": "Las 7 áreas del formulario",
+      "claves": [
+        "areas",
+        "7 areas",
+        "siete areas",
+        "area de identificacion",
+        "area de contexto",
+        "area de contenido",
+        "bloques del formulario"
+      ],
+      "respuesta": "1) Identificación: código, título, fechas, nivel, volumen y soporte. 2) Contexto: productor, historia institucional, procedencia, forma de ingreso. 3) Contenido y estructura: alcance, valoración, nuevos ingresos, organización. 4) Acceso y uso: condiciones de acceso y reproducción, lengua, características físicas. 5) Documentación asociada: originales, copias, unidades relacionadas, publicaciones. 6) Notas y archivo digital: notas, coordenadas y adjuntos. 7) Control: archivero, normas y fecha de la descripción.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "completar-formulario",
+        "isad-g",
+        "enlaces-fichas"
+      ]
+    },
+    {
+      "id": "nivel-descripcion",
+      "titulo": "Nivel de descripción",
+      "claves": [
+        "nivel de descripcion",
+        "nivel",
+        "fondo",
+        "serie",
+        "unidad documental",
+        "simple o compuesta",
+        "seccion"
+      ],
+      "respuesta": "Indica qué estás describiendo. Fondo: todo el archivo de una empresa o institución. Sección: una parte (una planta o un sector). Serie: un conjunto homogéneo, como todas las planillas de producción. Unidad compuesta: un expediente o un álbum con varias piezas. Unidad simple: una sola pieza, como una foto, un plano o un objeto. La mayoría de las fichas son unidades simples.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "tipologia",
+        "completar-formulario"
+      ]
+    },
+    {
+      "id": "tipologia",
+      "titulo": "Tipología patrimonial",
+      "claves": [
+        "tipologia",
+        "tipo de documento",
+        "tipo",
+        "que tipologia elijo",
+        "elemento industrial",
+        "testimonio"
+      ],
+      "respuesta": "La tipología clasifica el bien: 1) Documento técnico (manuales, planillas); 2) Elemento industrial / Maquinaria (motores, hornos, instalaciones); 3) Personal / Directivos (retratos, credenciales, libretas); 4) Cartografía / Plano; 5) Testimonio / Archivo oral (entrevistas); 6) Otro (etiquetas, envases, muestras). En la wiki aparece como «Tipo» en el recuadro lateral.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "nivel-descripcion",
+        "completar-formulario"
+      ]
+    },
+    {
+      "id": "titulo-corchetes",
+      "titulo": "Títulos entre corchetes",
+      "claves": [
+        "corchetes",
+        "titulo entre corchetes",
+        "titulo atribuido",
+        "titulo formal",
+        "como pongo el titulo",
+        "titulo"
+      ],
+      "respuesta": "Si el documento trae un título propio (impreso o escrito en él), copialo tal cual. Si no tiene y el título lo inventás vos para describirlo, va entre corchetes: [Hornos de cal tipo botella en plena producción]. En la wiki los corchetes se quitan para que se lea mejor.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "fechas",
+        "completar-formulario"
+      ]
+    },
+    {
+      "id": "fechas",
+      "titulo": "Cómo escribir las fechas",
+      "claves": [
+        "fechas",
+        "fecha",
+        "fecha aproximada",
+        "circa",
+        "rango de fechas",
+        "no se la fecha",
+        "como pongo la fecha"
+      ],
+      "respuesta": "Usá el año o el rango de producción del documento, no la fecha en que lo catalogás. Si es aproximada, anteponé «c.» (circa): c. 1925. Para un período, escribí el rango: 1940-1965. Si es aproximado, también: c. 1910 - 1955. La fecha en que hacés la descripción va aparte, en el área 7.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "titulo-corchetes",
+        "completar-formulario"
+      ]
+    },
+    {
+      "id": "validar-formulario",
+      "titulo": "Validar campos obligatorios",
+      "claves": [
+        "validar",
+        "validar campos",
+        "faltan campos",
+        "obligatorios",
+        "error al guardar",
+        "f7",
+        "no me deja guardar"
+      ],
+      "respuesta": "Usá FORMULARIO → Validar campos ISAD(G) o F7. NÍNIVE revisa los campos obligatorios (los marcados con *) y te dice cuáles faltan. Si intentás guardar sin completarlos, también vas a ver el aviso.",
+      "imagen": "para",
+      "sugerencias": [
+        "completar-formulario",
+        "guardar-ficha"
+      ]
+    },
+    {
+      "id": "guardar-ficha",
+      "titulo": "Guardar una ficha",
+      "claves": [
+        "guardar ficha",
+        "guardar",
+        "como guardo",
+        "grabar",
+        "archivo md",
+        "guardar formulario"
+      ],
+      "respuesta": "Con el formulario completo, usá el botón Guardar Ficha (.md). La ficha se guarda en la carpeta de su categoría, con el código como nombre de archivo, y queda disponible en el explorador y en el editor. Los adjuntos que hayas elegido se copian antes a adjuntos/.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "validar-formulario",
+        "editar-ficha",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "editar-ficha",
+      "titulo": "Editar una ficha existente",
+      "claves": [
+        "editar ficha",
+        "modificar ficha",
+        "editar formulario",
+        "corregir ficha",
+        "ctrl shift f",
+        "cambiar datos",
+        "edito una ficha",
+        "editar una ficha guardada",
+        "corregir una ficha guardada"
+      ],
+      "respuesta": "Abrí la ficha desde el explorador y usá FORMULARIO → Editar ficha abierta en formulario o Ctrl+Shift+F. Al editar podés cambiar cualquier campo, incluso la categoría o el código: al guardar, la ficha se mueve o se renombra sola. Si la ficha tenía texto libre fuera de los campos, NÍNIVE te avisa que se va a regenerar desde el formulario.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "editor-markdown",
+        "categoria-fija",
+        "renombrar"
+      ]
+    },
+    {
+      "id": "editor-markdown",
+      "titulo": "Editor de texto y formato",
+      "claves": [
+        "editor",
+        "editar texto",
+        "markdown",
+        "negrita",
+        "cursiva",
+        "formato",
+        "vista previa",
+        "menu editar"
+      ],
+      "respuesta": "Al abrir una ficha desde el explorador se ve en el editor, con la vista previa al lado. Con el menú EDITAR das formato: negrita (Ctrl+B), cursiva (Ctrl+I), subrayado (Ctrl+U), tachado, resaltado, listas, títulos (Ctrl+1 a Ctrl+6) y citas. Guardá con el botón Guardar cambios. Lo que escribas como texto libre también aparece en la wiki.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "enlaces-fichas",
+        "insertar-imagen",
+        "editar-ficha"
+      ]
+    },
+    {
+      "id": "enlaces-fichas",
+      "titulo": "Relacionar fichas entre sí",
+      "claves": [
+        "enlace",
+        "enlaces",
+        "relacionar",
+        "unidades relacionadas",
+        "vincular fichas",
+        "wikilink",
+        "corchetes dobles",
+        "vease tambien"
+      ],
+      "respuesta": "Escribí el código de la otra ficha entre corchetes dobles: [[AR-SBA-PI-MAQ-0002]]. Ponelo en el campo 5.3 Unidades de descripción relacionadas (podés poner varios) o en el texto del editor (EDITAR → Insertar enlace). En la wiki se convierten en enlaces: aparecen en «Véase también» y la otra ficha muestra «Páginas que enlazan aquí».",
+      "imagen": "senalando",
+      "sugerencias": [
+        "editor-markdown",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "adjuntos",
+      "titulo": "Agregar adjuntos",
+      "claves": [
+        "adjunto",
+        "adjuntos",
+        "agregar foto",
+        "agregar archivo",
+        "subir imagen",
+        "archivo adjunto",
+        "pdf",
+        "audio",
+        "video"
+      ],
+      "respuesta": "En el formulario, área 6, usá el botón para seleccionar archivos: imágenes (JPG, PNG, TIFF…), PDF, audio (MP3, WAV…) o video (MP4, MOV…). Al guardar, NÍNIVE los copia a adjuntos/{categoría}/ sin tocar el original; si ya existe uno con ese nombre, le agrega _1, _2… En la wiki, las imágenes van a la galería del artículo y los demás archivos al Anexo.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "galeria-adjuntos",
+        "insertar-imagen",
+        "wiki-descripciones-adjuntos"
+      ]
+    },
+    {
+      "id": "galeria-adjuntos",
+      "titulo": "Ver todos los adjuntos",
+      "claves": [
+        "galeria",
+        "ver adjuntos",
+        "abrir adjuntos",
+        "imagenes",
+        "visor",
+        "ctrl shift a",
+        "ver todos los adjuntos",
+        "veo los adjuntos",
+        "todos los adjuntos"
+      ],
+      "respuesta": "Usá INICIO → Abrir adjuntos o Ctrl+Shift+A. A la izquierda elegís la categoría y a la derecha ves las miniaturas. Al hacer clic se abre el visor: muestra imágenes, reproduce audio y video y abre PDF; con las flechas pasás al anterior o al siguiente.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "adjuntos",
+        "insertar-imagen"
+      ]
+    },
+    {
+      "id": "insertar-imagen",
+      "titulo": "Insertar una imagen en el texto",
+      "claves": [
+        "insertar imagen",
+        "imagen en el texto",
+        "embeber",
+        "mostrar imagen",
+        "ctrl shift i"
+      ],
+      "respuesta": "En el editor usá EDITAR → Insertar adjunto/imagen… o Ctrl+Shift+I: se abre el explorador de archivos para elegir una o varias imágenes o documentos. Si el archivo ya está en la carpeta adjuntos de la biblioteca se usa tal cual; si está en otro lugar, se copia a adjuntos/{categoría}/. En el cursor se escribe ![[adjuntos/…]]. La vista previa la muestra y en la wiki la imagen pasa a la galería del artículo.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "adjuntos",
+        "editor-markdown"
+      ]
+    },
+    {
+      "id": "coordenadas",
+      "titulo": "Ubicación y coordenadas GPS",
+      "claves": [
+        "coordenadas",
+        "gps",
+        "ubicacion",
+        "mapa",
+        "latitud",
+        "longitud",
+        "donde esta"
+      ],
+      "respuesta": "Escribí las coordenadas en el campo 6.1 Notas generales / Coordenadas GPS, como latitud y longitud decimales separadas por coma: Coordenadas: -36.9312, -60.1625. En la wiki aparecen como «Ubicación» en el recuadro lateral, con un enlace al mapa de OpenStreetMap.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "completar-formulario",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "buscar-fichas",
+      "titulo": "Buscar o filtrar fichas",
+      "claves": [
+        "buscar",
+        "buscar ficha",
+        "filtrar",
+        "encontrar ficha",
+        "explorador",
+        "listado"
+      ],
+      "respuesta": "Usá el campo Filtrar por título o ID .md de la barra lateral para achicar el árbol. Las categorías funcionan como acordeón: se abre una por vez, y el botón Colapsar todas las cierra.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "ver-todos",
+        "editar-ficha"
+      ]
+    },
+    {
+      "id": "ver-todos",
+      "titulo": "Ver todas las fichas",
+      "claves": [
+        "ver todos",
+        "ver todas",
+        "todas las fichas",
+        "hojear",
+        "libro",
+        "ctrl shift t"
+      ],
+      "respuesta": "FORMULARIO → Ver todos (Ctrl+Shift+T) muestra las fichas de cada categoría con el formato del formulario, una por página como un libro. Pasás las hojas con Anterior/Siguiente o las flechas ← →, y desde cada ficha podés abrirla en el editor o editarla en el formulario.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "buscar-fichas",
+        "editar-ficha"
+      ]
+    },
+    {
+      "id": "renombrar",
+      "titulo": "Renombrar fichas o categorías",
+      "claves": [
+        "renombrar",
+        "cambiar nombre",
+        "cambiar codigo",
+        "renombrar carpeta",
+        "renombrar categoria",
+        "renombrar ficha"
+      ],
+      "respuesta": "Para cambiar el código de una ficha (que es el nombre del archivo), editala en el formulario (Ctrl+Shift+F), cambiá el código y guardá: el archivo se renombra solo. Las carpetas de categoría no se renombran desde la app: cerrá la ficha, renombrá la carpeta en el Explorador de Windows y presioná F5. Ojo: si cambia el comienzo del nombre, cambia la sigla de los códigos nuevos.",
+      "imagen": "para",
+      "sugerencias": [
+        "sigla-categoria",
+        "sincronizar",
+        "eliminar"
+      ]
+    },
+    {
+      "id": "eliminar",
+      "titulo": "Eliminar una ficha o categoría",
+      "claves": [
+        "eliminar",
+        "borrar",
+        "borrar ficha",
+        "eliminar ficha",
+        "eliminar categoria",
+        "quitar"
+      ],
+      "respuesta": "Por seguridad, NÍNIVE no tiene un botón para borrar. Si necesitás eliminar una ficha o una categoría, hacelo desde el Explorador de Windows (conviene exportar antes un .zip de respaldo) y después presioná F5. Recordá actualizar la wiki para que deje de mostrarse.",
+      "imagen": "para",
+      "sugerencias": [
+        "exportar",
+        "sincronizar",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "sincronizar",
+      "titulo": "Sincronizar con el disco",
+      "claves": [
+        "sincronizar",
+        "recargar",
+        "f5",
+        "disco",
+        "no aparece la ficha",
+        "refrescar",
+        "actualizar arbol"
+      ],
+      "respuesta": "Si agregaste, moviste o renombraste archivos fuera de NÍNIVE, usá INICIO → Sincronizar disco o F5 (nunca recarga la ventana, así que no perdés la biblioteca abierta). También está el botón circular del pie de la barra lateral.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "buscar-fichas",
+        "renombrar"
+      ]
+    },
+    {
+      "id": "exportar",
+      "titulo": "Exportar o respaldar la biblioteca",
+      "claves": [
+        "exportar",
+        "exportar biblioteca",
+        "zip",
+        "comprimir",
+        "respaldar",
+        "backup",
+        "copia de seguridad"
+      ],
+      "respuesta": "Con una biblioteca abierta, usá BIBLIOTECA → Exportar (Comprimir .zip)... o Ctrl+Alt+E y elegí dónde guardar el ZIP. Incluye todas las fichas, los adjuntos y la wiki. Es una buena práctica hacerlo seguido y guardar la copia en otro disco.",
+      "imagen": "para",
+      "sugerencias": [
+        "cargar-biblioteca",
+        "eliminar"
+      ]
+    },
+    {
+      "id": "wiki-que-es",
+      "titulo": "¿Qué es la wiki pública?",
+      "claves": [
+        "wiki",
+        "pagina web",
+        "sitio web",
+        "pagina publica",
+        "enciclopedia",
+        "publico general",
+        "que es la wiki"
+      ],
+      "respuesta": "Es una página web, al estilo Wikipedia, que NÍNIVE arma con las fichas de la biblioteca para el público general. Cada ficha es un artículo con introducción, recuadro de datos, secciones, imágenes y enlaces a fichas relacionadas. Tiene buscador, categorías, índice de todas las páginas y página aleatoria.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "wiki-actualizar",
+        "wiki-que-se-publica",
+        "wiki-internet",
+        "juegos"
+      ]
+    },
+    {
+      "id": "wiki-actualizar",
+      "titulo": "Actualizar la wiki",
+      "claves": [
+        "actualizar wiki",
+        "generar wiki",
+        "publicar wiki",
+        "regenerar wiki",
+        "ctrl alt w",
+        "no aparece en la wiki",
+        "la wiki no cambia",
+        "ficha nueva en la wiki",
+        "no muestra la ficha nueva"
+      ],
+      "respuesta": "Usá WIKI → Actualizar wiki pública o Ctrl+Alt+W. NÍNIVE lee todas las fichas guardadas en el disco y vuelve a armar la página en _wiki/sitio; al terminar te ofrece abrirla. Importante: lo que no hayas guardado no se publica, así que guardá antes de actualizar.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "wiki-abrir",
+        "wiki-que-se-publica",
+        "wiki-internet"
+      ]
+    },
+    {
+      "id": "wiki-abrir",
+      "titulo": "Abrir la wiki",
+      "claves": [
+        "abrir wiki",
+        "ver wiki",
+        "ver la pagina",
+        "navegador",
+        "donde esta la wiki",
+        "ctrl alt shift w"
+      ],
+      "respuesta": "Usá WIKI → Abrir wiki en el navegador (Ctrl+Alt+Shift+W). También podés abrir a mano el archivo _wiki/sitio/index.html de la biblioteca con doble clic: funciona sin internet y sin servidor.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "wiki-actualizar",
+        "wiki-internet"
+      ]
+    },
+    {
+      "id": "wiki-que-se-publica",
+      "titulo": "Qué datos muestra la wiki",
+      "claves": [
+        "que se publica",
+        "que muestra la wiki",
+        "datos privados",
+        "privacidad",
+        "que no se publica",
+        "ocultar datos"
+      ],
+      "respuesta": "La wiki muestra lo descriptivo: título, fechas, tipo, productor, soporte, lengua, alcance y contenido, historia, procedencia, organización, características físicas, notas, bibliografía, el texto libre, los adjuntos y las relaciones. No publica el código de referencia, dónde se guardan los originales y las copias, las condiciones de acceso, la valoración, la nota del archivero ni los datos de control. Igual, revisá las notas y los adjuntos antes de actualizar: lo que esté ahí se publica.",
+      "imagen": "para",
+      "sugerencias": [
+        "historia-oral",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "wiki-internet",
+      "titulo": "Publicar la wiki en internet",
+      "claves": [
+        "publicar en internet",
+        "wiki en internet",
+        "subir la wiki",
+        "hosting",
+        "online",
+        "compartir la wiki",
+        "servidor web",
+        "publicar la wiki en internet"
+      ],
+      "respuesta": "La wiki es un sitio estático: subí la carpeta _wiki/sitio completa (index.html, archivos/ e img/) a cualquier hosting web, como el servidor de la institución, GitHub Pages o Netlify. Cada vez que actualices la wiki en NÍNIVE, volvé a subir la carpeta.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "wiki-actualizar",
+        "wiki-foto-portada"
+      ]
+    },
+    {
+      "id": "wiki-foto-portada",
+      "titulo": "Foto de la portada de la wiki",
+      "claves": [
+        "foto de portada",
+        "imagen de fondo",
+        "fondo de la wiki",
+        "cambiar la foto",
+        "portada",
+        "fondo jpeg"
+      ],
+      "respuesta": "La portada usa de fondo el archivo _wiki/sitio/img/fondo.jpeg. Para cambiarla, reemplazá ese archivo por otra foto con el mismo nombre (mejor horizontal o con el motivo en el centro). Actualizar la wiki no borra la carpeta img/.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "wiki-internet",
+        "wiki-descripciones-adjuntos"
+      ]
+    },
+    {
+      "id": "wiki-descripciones-adjuntos",
+      "titulo": "Describir los PDF en la wiki",
+      "claves": [
+        "descripcion de adjuntos",
+        "describir pdf",
+        "anexo",
+        "descripciones adjuntos",
+        "titulo del pdf"
+      ],
+      "respuesta": "En la wiki, los PDF y otros documentos aparecen en el Anexo del artículo. Para darles un título y una explicación, editá _wiki/descripciones_adjuntos.json en la biblioteca: cada entrada va por ruta, por ejemplo \"adjuntos/cat/archivo.pdf\": {\"titulo\": \"...\", \"descripcion\": \"...\"}. Si no hay descripción, se muestra un texto genérico.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "adjuntos",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "wiki-navegar",
+      "titulo": "Cómo se navega la wiki",
+      "claves": [
+        "navegar la wiki",
+        "menu de la wiki",
+        "portada de la wiki",
+        "articulo destacado",
+        "pagina aleatoria",
+        "todas las paginas"
+      ],
+      "respuesta": "La barra lateral de la wiki tiene: Portada (bienvenida, un artículo destacado al azar, las categorías y los juegos), Juegos, Categorías, Todas las páginas (índice alfabético), Página aleatoria y la lista de categorías, cada una con su ícono. En el celular, esa barra se abre con el botón ☰.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "wiki-buscar",
+        "wiki-articulo"
+      ]
+    },
+    {
+      "id": "wiki-buscar",
+      "titulo": "Buscador de la wiki",
+      "claves": [
+        "buscar en la wiki",
+        "busco en la wiki",
+        "buscar wiki",
+        "buscador",
+        "busqueda en la pagina",
+        "encontrar en la wiki",
+        "sugerencias de busqueda"
+      ],
+      "respuesta": "El buscador de la wiki busca en el título y en todo el texto de los artículos, sin importar acentos ni mayúsculas. Mientras escribís muestra sugerencias (podés elegir con las flechas y Enter). En los resultados resalta las palabras encontradas y permite filtrar por categoría.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "wiki-navegar",
+        "wiki-articulo"
+      ]
+    },
+    {
+      "id": "wiki-articulo",
+      "titulo": "Cómo es un artículo de la wiki",
+      "claves": [
+        "articulo",
+        "como se ve una ficha en la wiki",
+        "recuadro lateral",
+        "secciones del articulo",
+        "indice del articulo"
+      ],
+      "respuesta": "Cada ficha se convierte en un artículo: arranca con el título, las fechas y el alcance y contenido como introducción; a la derecha, un recuadro con tipo, fecha, productor, soporte, lengua, ubicación y categoría; luego un índice (si hay 3 secciones o más), las secciones Historia, Procedencia, Organización, Características físicas, Notas y Bibliografía, tu texto libre, Véase también, las imágenes (que se amplían con un clic) y el Anexo de documentos.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "completar-formulario",
+        "wiki-que-se-publica"
+      ]
+    },
+    {
+      "id": "wiki-nombres-categorias",
+      "titulo": "Nombres de categorías en la wiki",
+      "claves": [
+        "nombre de la categoria en la wiki",
+        "categorias de la wiki",
+        "como aparece la carpeta",
+        "numeros de la carpeta"
+      ],
+      "respuesta": "En la wiki, el nombre de cada categoría sale de su carpeta: se quitan el número inicial y los guiones. Por ejemplo, 02_Maquinaria_e_Instalaciones aparece como «Maquinaria e Instalaciones». Algunos acentos se corrigen solos (Técnicos, Cartografía, Fotografías). Las carpetas de prueba (como cat_1) también se publican: borralas o sacalas de la biblioteca antes de actualizar.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "sigla-categoria",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "wiki-sin-internet",
+      "titulo": "¿La wiki necesita internet?",
+      "claves": [
+        "sin internet",
+        "wiki sin internet",
+        "funciona sin internet",
+        "offline",
+        "funciona sin conexion",
+        "pendrive",
+        "copiar la wiki",
+        "celular"
+      ],
+      "respuesta": "No. Es un único index.html con los datos adentro, más las carpetas archivos/ e img/. Funciona abriéndolo con doble clic, copiado en un pendrive o en una computadora de exhibición, y se adapta a pantallas de celular. Solo el enlace al mapa de las coordenadas necesita conexión.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "wiki-abrir",
+        "wiki-internet"
+      ]
+    },
+    {
+      "id": "wiki-plantilla",
+      "titulo": "Cambiar el diseño de la wiki",
+      "claves": [
+        "diseño de la wiki",
+        "colores de la wiki",
+        "personalizar wiki",
+        "plantilla de la wiki",
+        "cambiar estilo"
+      ],
+      "respuesta": "La wiki usa los mismos colores y la misma tipografía que NÍNIVE. Si una biblioteca necesita un diseño propio, se puede poner un archivo _wiki/plantilla.html (debe conservar la marca /*__DATOS__*/null): esa plantilla reemplaza a la de la app. Es una tarea para alguien que sepa HTML; para cambiar solo la foto de portada alcanza con reemplazar img/fondo.jpeg.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "wiki-foto-portada",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "wiki-fecha",
+      "titulo": "¿Está actualizada la wiki?",
+      "claves": [
+        "fecha de actualizacion",
+        "ultima actualizacion",
+        "wiki desactualizada",
+        "esta al dia la wiki"
+      ],
+      "respuesta": "Al pie de cada página de la wiki dice cuántos artículos tiene y la fecha de la última actualización. Si cargaste o corregiste fichas después de esa fecha, usá WIKI → Actualizar wiki pública (Ctrl+Alt+W) y, si está en internet, volvé a subir la carpeta sitio.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "wiki-actualizar",
+        "wiki-internet"
+      ]
+    },
+    {
+      "id": "historia-oral",
+      "titulo": "Entrevistas y datos personales",
+      "claves": [
+        "entrevista",
+        "historia oral",
+        "testimonio",
+        "consentimiento",
+        "datos personales",
+        "nombre del entrevistado"
+      ],
+      "respuesta": "Para entrevistas y fotos con personas identificables, registrá en 4.1 Condiciones de acceso si hay restricciones (por ejemplo, consentimiento informado) y respetá lo que pidió la persona. Tené en cuenta que la wiki publica las notas y los adjuntos: si alguien pidió reserva, no pongas su nombre completo en esos campos ni adjuntes el audio.",
+      "imagen": "para",
+      "sugerencias": [
+        "wiki-que-se-publica",
+        "tipologia"
+      ]
+    },
+    {
+      "id": "patrimonio-industrial",
+      "titulo": "Patrimonio industrial y TICCIH",
+      "claves": [
+        "patrimonio industrial",
+        "ticcih",
+        "nizhny tagil",
+        "principios de dublin",
+        "icomos",
+        "que es patrimonio industrial"
+      ],
+      "respuesta": "El patrimonio industrial son los restos de la cultura industrial con valor histórico, tecnológico, social o arquitectónico: edificios, máquinas, talleres, canteras, documentos y también la memoria de quienes trabajaron. La Carta de Nizhny Tagil (TICCIH, 2003) y los Principios de Dublín (ICOMOS-TICCIH, 2011) orientan cómo registrarlo y conservarlo. NÍNIVE combina esas directrices con ISAD(G).",
+      "imagen": "pensando",
+      "sugerencias": [
+        "isad-g",
+        "historia-oral"
+      ]
+    },
+    {
+      "id": "tutorial",
+      "titulo": "Tutorial guiado",
+      "claves": [
+        "tutorial",
+        "ayuda guiada",
+        "aprender",
+        "f1",
+        "f2",
+        "tutorial rapido",
+        "practica",
+        "menu ayuda"
+      ],
+      "respuesta": "Abrí AYUDA → Iniciar tutorial guiado con F1, o Tutorial rápido (esencial) con F2. Es una misión al estilo videojuego: cada paso te señala dónde hacer clic, suma XP, te da insignias y al final te muestra tu nivel. Trabaja en memoria, sin tocar tus archivos.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "tutorial-completo-rapido",
+        "tutorial-xp",
+        "tutorial-controles"
+      ]
+    },
+    {
+      "id": "tutorial-completo-rapido",
+      "titulo": "Tutorial completo o rápido",
+      "claves": [
+        "completo o rapido",
+        "diferencia entre tutoriales",
+        "cuanto dura el tutorial",
+        "tutorial completo",
+        "pasos del tutorial",
+        "mision"
+      ],
+      "respuesta": "El tutorial completo (F1) tiene 16 pasos: la bóveda, la demo, el árbol de categorías, crear una categoría, el formulario recorriendo las 7 áreas ISAD(G), guardar, el editor, el formato y la barra de estado. Otorga 195 XP. El rápido (F2) se queda con lo esencial (biblioteca, demo, formulario, área de identificación, guardar y editor) y otorga 95 XP.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "tutorial-xp",
+        "tutorial-niveles"
+      ]
+    },
+    {
+      "id": "tutorial-xp",
+      "titulo": "Puntos de experiencia (XP)",
+      "claves": [
+        "xp",
+        "puntos",
+        "experiencia",
+        "como gano puntos",
+        "sumar puntos",
+        "gamificacion",
+        "juego"
+      ],
+      "respuesta": "Cada paso del tutorial que completás te da XP (experiencia): 10 o 15 por paso y 25 por guardar tu primera ficha. El XP se acumula entre partidas: si repetís el tutorial, seguís sumando. Con el XP subís de nivel.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "tutorial-niveles",
+        "tutorial-insignias"
+      ]
+    },
+    {
+      "id": "tutorial-niveles",
+      "titulo": "Niveles del tutorial",
+      "claves": [
+        "niveles",
+        "nivel alcanzado",
+        "subir de nivel",
+        "aprendiz",
+        "archivista",
+        "maestro del archivo",
+        "rango",
+        "subo de nivel",
+        "que nivel tengo",
+        "mi nivel"
+      ],
+      "respuesta": "Hay cuatro niveles según tu XP: Aprendiz (desde 0), Catalogador (60), Archivista (120) y Maestro del Archivo (200). Un recorrido completo te deja como Archivista (195 XP); para llegar a Maestro del Archivo hay que volver a jugar y sumar un poco más. Al terminar, la pantalla de «¡Misión cumplida!» te muestra tu nivel.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "tutorial-xp",
+        "tutorial-insignias"
+      ]
+    },
+    {
+      "id": "tutorial-insignias",
+      "titulo": "Insignias",
+      "claves": [
+        "insignias",
+        "insignia",
+        "medallas",
+        "logros",
+        "trofeo",
+        "premios"
+      ],
+      "respuesta": "Hay 6 insignias: Primer paso (empezar la misión), Explorador (conocer tu bóveda), Organizador (abrir el formulario), Catalogador (guardar tu ficha), Editor (usar el editor y la vista previa) y Tutorial completado (llegar al final, con trofeo y confeti). Las que ganaste se ven en la pantalla final.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "tutorial-niveles",
+        "tutorial-progreso"
+      ]
+    },
+    {
+      "id": "tutorial-progreso",
+      "titulo": "Progreso del tutorial",
+      "claves": [
+        "progreso",
+        "porcentaje",
+        "reiniciar progreso",
+        "borrar progreso",
+        "empezar de nuevo",
+        "reset"
+      ],
+      "respuesta": "El porcentaje de avance se ve en el menú AYUDA, junto al título del tutorial. El XP, las insignias y el progreso se guardan en esta computadora. Para empezar de cero, usá AYUDA → Reiniciar progreso del tutorial (te pide confirmación). Esto no toca tus fichas.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "tutorial-xp",
+        "tutorial"
+      ]
+    },
+    {
+      "id": "tutorial-controles",
+      "titulo": "Cómo moverse en el tutorial",
+      "claves": [
+        "controles del tutorial",
+        "salir del tutorial",
+        "salgo del tutorial",
+        "como salgo",
+        "cerrar tutorial",
+        "siguiente paso",
+        "volver un paso",
+        "esc",
+        "flechas"
+      ],
+      "respuesta": "Seguí la indicación de cada tarjeta: en muchos pasos tenés que hacer clic en el elemento resaltado para avanzar. También podés usar → para el siguiente paso y ← para volver (salvo cuando estás escribiendo en un campo). Esc cierra el tutorial, F1 lo reinicia completo y F2 en modo rápido.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "tutorial-seguro",
+        "tutorial"
+      ]
+    },
+    {
+      "id": "tutorial-seguro",
+      "titulo": "¿El tutorial modifica mis archivos?",
+      "claves": [
+        "tutorial modifica",
+        "tutorial borra",
+        "es seguro el tutorial",
+        "tutorial en memoria",
+        "se guarda la ficha del tutorial"
+      ],
+      "respuesta": "No. El tutorial usa la biblioteca de demostración y simula el guardado en memoria: la ficha de práctica no se escribe en el disco. Podés jugarlo todas las veces que quieras sin riesgo para tu biblioteca real.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "demo",
+        "tutorial-progreso"
+      ]
+    },
+    {
+      "id": "asur",
+      "titulo": "¿Quién es Asur?",
+      "claves": [
+        "asur",
+        "quien sos",
+        "que podes hacer",
+        "asistente",
+        "ayudante",
+        "como te uso"
+      ],
+      "respuesta": "Soy Asur, el asistente de NÍNIVE. Me abrís desde AYUDA → Preguntarle a Asur cuando hay una biblioteca abierta. Escribime con tus palabras («cómo adjunto un PDF», «qué es la sigla») o tocá una sugerencia. Podés arrastrarme a cualquier lugar de la pantalla y hacer clic en mí para mostrar u ocultar el globo.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "primeros-pasos",
+        "atajos",
+        "tutorial"
+      ]
+    },
+    {
+      "id": "acerca-de",
+      "titulo": "Acerca de NÍNIVE",
+      "claves": [
+        "acerca de",
+        "quien hizo",
+        "creditos",
+        "equipo",
+        "autores",
+        "desarrollo"
+      ],
+      "respuesta": "NÍNIVE es el sistema de catalogación patrimonial del Laboratorio 3 — CREA (Olavarría / Sierras Bayas). El equipo de desarrollo e investigación figura en el menú ACERCA DE.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "asur",
+        "patrimonio-industrial"
+      ]
+    },
+    {
+      "id": "atajos",
+      "titulo": "Atajos de teclado",
+      "claves": [
+        "atajos",
+        "teclas",
+        "shortcuts",
+        "combinaciones",
+        "control",
+        "teclado"
+      ],
+      "respuesta": "Biblioteca: Ctrl+Alt+N crear, Ctrl+Alt+O cargar, Ctrl+Alt+E exportar. Inicio: Ctrl+N nueva ficha, Ctrl+Shift+N nueva categoría, Ctrl+Shift+A adjuntos, F5 sincronizar. Formulario: F7 validar, Ctrl+Shift+P plantilla, Ctrl+Shift+F editar en formulario, Ctrl+Shift+T ver todos. Wiki: Ctrl+Alt+W actualizar, Ctrl+Alt+Shift+W abrir. Editor: Ctrl+B, Ctrl+I, Ctrl+U, Ctrl+1 a 6. Ayuda: F1 y F2 tutorial.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "nuevo-formulario",
+        "wiki-actualizar",
+        "editor-markdown"
+      ]
+    },
+    {
+      "id": "juegos",
+      "titulo": "Juegos de NÍNIVE",
+      "claves": [
+        "juegos",
+        "menu juegos",
+        "jugar",
+        "juego",
+        "como juego",
+        "donde estan los juegos",
+        "actividades"
+      ],
+      "respuesta": "En el menú JUEGOS están los juegos de la biblioteca abierta (por ahora, ¿Antes o después? y la Trivia de la calera): elegí uno y se juega en una ventana, usando las fichas que tenés guardadas. Los mismos juegos se publican en la wiki, en la sección Juegos (en el menú, entre Portada y Categorías), con su explicación, imágenes y el botón ▶ Jugar ahora. Esc cierra la ventana del juego.",
+      "imagen": "sonriendo",
+      "sugerencias": [
+        "antes-despues",
+        "trivia",
+        "agregar-juego",
+        "wiki-actualizar"
+      ]
+    },
+    {
+      "id": "antes-despues",
+      "titulo": "Juego ¿Antes o después?",
+      "claves": [
+        "antes o despues",
+        "cual es mas antigua",
+        "mas antigua",
+        "juego de fechas",
+        "adivinar el año",
+        "hornero",
+        "picapedrero"
+      ],
+      "respuesta": "En ¿Antes o después? aparecen dos fichas del archivo y tenés que elegir la más antigua. Son 10 rondas al azar; al responder se ven los años y podés abrir cada ficha. Al final recibís una insignia según tus aciertos: Aprendiz (0-4), Picapedrero (5-7), Hornero (8-9) o Archivista de la calera (10). Usa el campo Fecha(s): las fichas sin fecha no entran al juego.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "juegos",
+        "trivia",
+        "fechas",
+        "agregar-juego"
+      ]
+    },
+    {
+      "id": "trivia",
+      "titulo": "Juego Trivia de la calera",
+      "claves": [
+        "trivia",
+        "como funciona la trivia",
+        "trivia de la calera",
+        "juego para estudiantes",
+        "estudiantes de secundaria",
+        "preguntas y respuestas",
+        "opcion multiple",
+        "juego para la escuela",
+        "secundaria",
+        "estudiantes",
+        "comodin",
+        "50/50",
+        "para repasar"
+      ],
+      "respuesta": "La Trivia de la calera está pensada para estudiantes de secundaria: son 10 preguntas de opción múltiple (A, B, C, D) que se arman solas con las fichas. Hay cinco tipos: reconocer una pieza por su descripción, decir en qué serie está catalogada, ubicarla en su década, identificar quién la produjo y elegir la más antigua entre cuatro. Cada respuesta trae una explicación y un dato para aprender (por ejemplo, qué significa «c.» en una fecha). Una vez por partida podés usar el comodín 50/50, que descarta dos respuestas incorrectas. Al final recibís una insignia (Visitante curioso, Explorador, Investigador del archivo o Experto en patrimonio) y una lista «Para repasar» con las preguntas falladas y el enlace a cada artículo. Mientras más completos estén la descripción, la fecha, el productor y el soporte de las fichas, mejores salen las preguntas.",
+      "imagen": "senalando",
+      "sugerencias": [
+        "juegos",
+        "antes-despues",
+        "agregar-juego"
+      ]
+    },
+    {
+      "id": "agregar-juego",
+      "titulo": "Agregar o editar un juego",
+      "claves": [
+        "agregar juego",
+        "nuevo juego",
+        "carpeta juegos",
+        "editar juego",
+        "crear un juego",
+        "explicacion del juego"
+      ],
+      "respuesta": "Cada juego tiene un archivo .md en la carpeta juegos/ de la biblioteca, con su explicación (qué es, cómo se juega, puntaje, ideas para docentes) y sus imágenes en adjuntos/juegos/. Ese texto se puede editar con cualquier editor de texto; después presioná F5 y actualizá la wiki. Para sumar un juego nuevo hace falta, además, programarlo en la app (src/juegos/motor.js): si el .md indica un juego que la app no conoce, aparece como «próximamente». La carpeta juegos/ no se muestra entre las categorías ni en la app ni en la wiki.",
+      "imagen": "pensando",
+      "sugerencias": [
+        "juegos",
+        "wiki-actualizar"
+      ]
+    }
+  ]
+}

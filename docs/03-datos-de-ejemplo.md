@@ -13,8 +13,8 @@ Basadas en las tipologías del formulario. Las categorías previas (`cat_1`, `ca
 | `01_Documentos_Tecnicos` | `AR-SBA-PI-DOC-0001` a `0005` | Documento técnico | 5 |
 | `02_Maquinaria_e_Instalaciones` | `AR-SBA-PI-MAQ-0001` a `0010` | Elemento industrial / Maquinaria | 10 |
 | `03_Personal_y_Directivos` | `AR-SBA-PI-PER-0001` a `0004` | Personal / Directivos | 4 |
-| `04_Cartografia_y_Planos` | `AR-SBA-PI-PLN-0001` a `0004` | Cartografía / Plano | 4 |
-| `05_Testimonios_Orales` | `AR-SBA-PI-ENT-0001` a `0004` | Testimonio / Archivo oral | 4 |
+| `04_Planos_y_Cartografia` | `AR-SBA-PI-PLA-0001` a `0004` | Cartografía / Plano | 4 |
+| `05_Entrevistas_Orales` | `AR-SBA-PI-ENT-0001` a `0004` | Testimonio / Archivo oral | 4 |
 
 Total: **27 fichas**, sin adjuntos.
 

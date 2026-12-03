@@ -9,6 +9,12 @@ Implementados en el `keydown` de `src/main.ts`. Se usa la tecla física (`e.code
 | Ctrl+Alt+O | Abrir biblioteca | Siempre (fuera de campos de texto) |
 | Ctrl+Alt+E | Exportar biblioteca (.zip) | Con biblioteca abierta (fuera de campos de texto) |
 
+## Wiki
+| Atajo | Acción | Disponible |
+|---|---|---|
+| Ctrl+Alt+W | Actualizar wiki pública | Con biblioteca abierta (fuera de campos de texto) |
+| Ctrl+Alt+Shift+W | Abrir wiki en el navegador | Con biblioteca abierta (fuera de campos de texto) |
+
 ## Inicio
 | Atajo | Acción | Disponible |
 |---|---|---|
@@ -23,7 +29,12 @@ Implementados en el `keydown` de `src/main.ts`. Se usa la tecla física (`e.code
 | Ctrl+Shift+T | Ver todos (fichas paginadas) | Con biblioteca abierta |
 | Ctrl+Shift+F | Editar ficha abierta en formulario | Con ficha en el editor |
 | F7 | Validar campos ISAD(G) | Con formulario abierto |
-| Ctrl+Shift+P | Cargar plantilla predeterminada | Con formulario abierto |
+| Ctrl+Shift+P | Cargar plantilla predeterminada (pide elegir la categoría) | Con formulario abierto |
+
+## Juegos
+| Atajo | Acción | Disponible |
+|---|---|---|
+| Esc | Cerrar la ventana del juego | Con un juego abierto |
 
 ## Editar (con una ficha abierta en el editor)
 | Atajo | Acción |
@@ -36,7 +47,7 @@ Implementados en el `keydown` de `src/main.ts`. Se usa la tecla física (`e.code
 | Ctrl+1 … Ctrl+6 | Título 1 a 6 |
 | Ctrl+0 | Texto normal |
 | Ctrl+Shift+. | Cita |
-| Ctrl+Shift+I | Insertar `![[adjuntos/imagen]]` (en modo desarrollo puede abrir las herramientas de desarrollador) |
+| Ctrl+Shift+I | Insertar adjunto/imagen: abre el explorador de archivos y escribe `![[adjuntos/…]]` (en modo desarrollo puede abrir las herramientas de desarrollador) |
 | Ctrl+Z | Deshacer (incluye los cambios de formato) |
 
 ## Ventanas

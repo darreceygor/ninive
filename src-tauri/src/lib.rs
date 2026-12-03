@@ -121,7 +121,12 @@ fn leer_biblioteca_completa(ruta_raiz: String) -> Result<Vec<CategoriaNodo>, Str
             .unwrap_or_default()
             .to_string_lossy()
             .to_string();
-        if nombre_cat == "adjuntos" || nombre_cat.starts_with('.') {
+        // `adjuntos/`, `juegos/` (menú JUEGOS) y las carpetas internas (`.algo`, `_wiki`) no son categorías
+        if nombre_cat == "adjuntos"
+            || nombre_cat.eq_ignore_ascii_case(CARPETA_JUEGOS)
+            || nombre_cat.starts_with('.')
+            || nombre_cat.starts_with('_')
+        {
             continue;
         }
 
@@ -382,6 +387,128 @@ fn exportar_biblioteca_zip(ruta_raiz: String, ruta_destino_zip: String) -> Resul
     Ok(format!("Bóveda exportada en: {}", dest.display()))
 }
 
+// ============================================================================
+// WIKI PÚBLICA
+// El frontend arma el sitio (un único index.html con los datos incrustados) y
+// acá se escribe en `{biblioteca}/_wiki/sitio/`, copiando los adjuntos que usa.
+// ============================================================================
+
+const CARPETA_SITIO_WIKI: &str = "_wiki/sitio";
+
+/// Lee un archivo de texto de la biblioteca; devuelve `None` si no existe.
+/// Se usa para la plantilla y las descripciones personalizadas de `_wiki/`.
+#[tauri::command]
+fn leer_texto_opcional(ruta_raiz: String, ruta_relativa: String) -> Result<Option<String>, String> {
+    let rel = sanitizar_segmento(&ruta_relativa, "Ruta")?;
+    let raiz_can = canonical_raiz(&ruta_raiz)?;
+    let ruta = raiz_can.join(&rel);
+    if !ruta.is_file() {
+        return Ok(None);
+    }
+    let dest = asegurar_dentro(&raiz_can, &ruta)?;
+    let texto = fs::read_to_string(&dest).map_err(|e| error_io("No se pudo leer el archivo", e))?;
+    Ok(Some(texto.trim_start_matches('\u{feff}').to_string()))
+}
+
+/// Regenera `_wiki/sitio/`: borra la versión anterior, escribe `index.html`
+/// y copia a `archivos/` los adjuntos indicados (solo los de `adjuntos/`).
+#[tauri::command]
+fn publicar_wiki(ruta_raiz: String, html: String, adjuntos: Vec<String>) -> Result<String, String> {
+    let raiz_can = canonical_raiz(&ruta_raiz)?;
+    // Validar todo antes de borrar la versión anterior
+    let mut rels = Vec::new();
+    for adj in &adjuntos {
+        let rel = sanitizar_segmento(adj, "Adjunto")?;
+        if !rel.starts_with("adjuntos/") {
+            return Err(format!("Adjunto fuera de la carpeta adjuntos/: {rel}"));
+        }
+        rels.push(rel);
+    }
+
+    // Solo se regenera lo que produce la app (index.html y archivos/). Lo demás que
+    // haya en sitio/ —por ejemplo img/ con la foto de portada— se conserva.
+    let sitio = raiz_can.join(CARPETA_SITIO_WIKI);
+    let archivos_previos = sitio.join("archivos");
+    if archivos_previos.exists() {
+        fs::remove_dir_all(&archivos_previos)
+            .map_err(|e| error_io("No se pudo limpiar la wiki anterior", e))?;
+    }
+    fs::create_dir_all(sitio.join("archivos"))
+        .map_err(|e| error_io("No se pudo crear la carpeta de la wiki", e))?;
+
+    let mut copiados = 0;
+    for rel in &rels {
+        let origen = raiz_can.join(rel);
+        if !origen.is_file() {
+            continue;
+        }
+        let origen = asegurar_dentro(&raiz_can, &origen)?;
+        let destino = asegurar_dentro(&raiz_can, &sitio.join("archivos").join(rel))?;
+        fs::copy(&origen, &destino).map_err(|e| error_io(&format!("No se pudo copiar {rel}"), e))?;
+        copiados += 1;
+    }
+
+    let indice = sitio.join("index.html");
+    fs::write(&indice, html).map_err(|e| error_io("No se pudo escribir la wiki", e))?;
+    Ok(format!("Wiki actualizada: {copiados} adjuntos copiados."))
+}
+
+// ============================================================================
+// JUEGOS
+// Cada juego tiene un .md en `{biblioteca}/juegos/` (qué es, cómo se juega...).
+// La app arma el menú JUEGOS con ellos y la wiki los publica en la categoría Juegos.
+// ============================================================================
+
+const CARPETA_JUEGOS: &str = "juegos";
+
+#[derive(Serialize)]
+pub struct FichaJuego {
+    pub nombre: String,
+    pub contenido: String,
+}
+
+/// Lee los `.md` de `juegos/` (ordenados por nombre). Sin carpeta: lista vacía.
+#[tauri::command]
+fn listar_juegos(ruta_raiz: String) -> Result<Vec<FichaJuego>, String> {
+    let raiz_can = canonical_raiz(&ruta_raiz)?;
+    let carpeta = raiz_can.join(CARPETA_JUEGOS);
+    if !carpeta.is_dir() {
+        return Ok(Vec::new());
+    }
+    let mut juegos = Vec::new();
+    let entradas = fs::read_dir(&carpeta).map_err(|e| error_io("No se pudo leer la carpeta de juegos", e))?;
+    for item in entradas.flatten() {
+        let ruta = item.path();
+        if !ruta.is_file() || ruta.extension().and_then(|s| s.to_str()) != Some("md") {
+            continue;
+        }
+        let ruta = asegurar_dentro(&raiz_can, &ruta)?;
+        let contenido = fs::read_to_string(&ruta).map_err(|e| error_io("No se pudo leer un juego", e))?;
+        juegos.push(FichaJuego {
+            nombre: ruta.file_name().unwrap_or_default().to_string_lossy().to_string(),
+            contenido: contenido.trim_start_matches('\u{feff}').to_string(),
+        });
+    }
+    juegos.sort_by(|a, b| a.nombre.cmp(&b.nombre));
+    Ok(juegos)
+}
+
+/// Abre la wiki generada en el navegador predeterminado.
+#[tauri::command]
+fn abrir_wiki(app: tauri::AppHandle, ruta_raiz: String) -> Result<(), String> {
+    use tauri_plugin_opener::OpenerExt;
+    let raiz_can = canonical_raiz(&ruta_raiz)?;
+    let indice = raiz_can.join(CARPETA_SITIO_WIKI).join("index.html");
+    if !indice.is_file() {
+        return Err("Todavía no se generó la wiki. Usá «Actualizar wiki pública» primero.".into());
+    }
+    // canonicalize en Windows agrega el prefijo \\?\, que el navegador no entiende
+    let ruta = indice.to_string_lossy().trim_start_matches(r"\\?\").to_string();
+    app.opener()
+        .open_path(ruta, None::<&str>)
+        .map_err(|e| error_io("No se pudo abrir la wiki", e))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -399,7 +526,11 @@ pub fn run() {
             eliminar_categoria,
             renombrar_ficha,
             renombrar_categoria,
-            exportar_biblioteca_zip
+            exportar_biblioteca_zip,
+            leer_texto_opcional,
+            publicar_wiki,
+            abrir_wiki,
+            listar_juegos
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
