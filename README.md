@@ -22,6 +22,34 @@ Los archivos ejecutables e instalables se publican en la sección **[Releases](h
 
 ---
 
+## Capturas de pantalla
+
+**Pantalla de inicio**
+
+![Pantalla de inicio de NÍNIVE](img/capturas/02.jpg)
+
+**Formulario ISAD(G) de una ficha**
+
+![Formulario ISAD(G)](img/capturas/08.jpg)
+
+**Editor Markdown con vista previa**
+
+![Editor Markdown con vista previa](img/capturas/03.jpg)
+
+**Asistente Asur**
+
+![Asistente Asur](img/capturas/09.jpg)
+
+**Selector de categoría para una ficha nueva**
+
+![Selector de categoría](img/capturas/04.jpg)
+
+**Menú de juegos**
+
+![Menú de juegos](img/capturas/05.jpg)
+
+---
+
 ## ¿Qué problema resuelve?
 
 - Describe unidades documentales y bienes patrimoniales con los **7 campos de ISAD(G)** de forma consistente.
