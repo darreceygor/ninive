@@ -11,6 +11,9 @@ La aplicación permite crear bibliotecas, organizarlas por categorías, cargar f
 Versión actual: **0.1.0** · [Ver release en GitHub](https://github.com/darreceygor/ninive/releases/tag/v0.1.0).
 
 ---
+### Wiki pública
+<https://darreceygor.github.io/ninive/>
+---
 
 ## Descargas
 
@@ -92,9 +95,7 @@ Los archivos ejecutables e instalables se publican en la sección **[Releases](h
 - Enlaces en Markdown mediante `![[ruta/relativa]]`.
 
 ### Wiki pública
-- **Wiki publicada:** <https://darreceygor.github.io/ninive/> (GitHub Pages).
 - Genera un **sitio estático** (`_wiki/sitio/`) a partir de las fichas guardadas en disco.
-- Un único `index.html` con datos incrustados + carpeta `archivos/`; se puede subir a cualquier hosting estático o abrir con doble clic.
 - Artículos por ficha, con ficha lateral, secciones, imágenes, anexos, "Véase también" y enlaces a OpenStreetMap.
 - Personalizable con `_wiki/plantilla.html` y `_wiki/descripciones_adjuntos.json`.
 - Sección de **Juegos** integrada en la wiki.
@@ -105,7 +106,7 @@ Los archivos ejecutables e instalables se publican en la sección **[Releases](h
 - Motor compartido entre la app y la wiki, sin dependencias ni conexión a internet.
 
 ### Asistente Asur
-- Ayuda contextual dentro de la app (respuestas en `avatar/preguntas.json`).
+- Ayuda contextual dentro de la app
 
 ---
 
