@@ -88,6 +88,7 @@ Los archivos ejecutables e instalables se publican en la sección **[Releases](h
 - Enlaces en Markdown mediante `![[ruta/relativa]]`.
 
 ### Wiki pública
+- **Wiki publicada:** <https://darreceygor.github.io/ninive/> (GitHub Pages).
 - Genera un **sitio estático** (`_wiki/sitio/`) a partir de las fichas guardadas en disco.
 - Un único `index.html` con datos incrustados + carpeta `archivos/`; se puede subir a cualquier hosting estático o abrir con doble clic.
 - Artículos por ficha, con ficha lateral, secciones, imágenes, anexos, "Véase también" y enlaces a OpenStreetMap.

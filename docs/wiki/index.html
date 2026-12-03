@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calera 1888 — Patrimonio</title>
+<style>
+/* Paleta y tipografía de NÍNIVE (tailwind.config.js de la app: colores "desktop" + slate/amber/blue) */
+:root{
+  color-scheme: dark;
+  --bg:#0b0f19;          /* desktop.canvas  */
+  --side:#111827;        /* desktop.sidebar */
+  --page:#0f172a;        /* desktop.titlebar / slate-900 */
+  --box:#1e293b;         /* desktop.surface */
+  --border:#334155;      /* desktop.border  */
+  --border-soft:#1e293b; /* slate-800 */
+  --text:#e2e8f0;        /* slate-200 */
+  --strong:#f1f5f9;      /* slate-100 */
+  --muted:#94a3b8;       /* slate-400 */
+  --faint:#64748b;       /* slate-500 */
+  --link:#60a5fa;        /* blue-400  */
+  --link-hover:#bfdbfe;  /* blue-200  */
+  --accent:#3b82f6;      /* desktop.active / blue-500 */
+  --amber:#fbbf24;       /* amber-400 */
+  --amber-border:rgba(245,158,11,.4);
+  --mark:rgba(251,191,36,.25);
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono","Fira Code",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.65}
+a{color:var(--link);text-decoration:none} a:hover{color:var(--link-hover);text-decoration:underline}
+::selection{background:rgba(37,99,235,.35)}
+.layout{display:grid;grid-template-columns:200px 1fr;max-width:1320px;margin:0 auto;min-height:100vh}
+/* barra lateral */
+.side{padding:18px 14px;font-size:13px;background:var(--side);border-right:1px solid var(--border)}
+.logo{display:block;text-align:center;color:var(--amber);margin-bottom:22px}
+.logo:hover{text-decoration:none;color:var(--amber)}
+.logo svg{width:76px;height:76px;display:block;margin:0 auto 8px}
+.logo b{font-size:17px;font-weight:700;display:block;line-height:1.2;color:var(--strong)}
+.logo small{color:var(--amber);font-size:10px;font-weight:600;letter-spacing:.12em}
+.side h4{margin:20px 0 6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);border-bottom:1px solid var(--border);padding-bottom:4px}
+.side ul{list-style:none;margin:0;padding:0}
+.side li a{display:flex;align-items:center;padding:4px 8px;border-radius:6px;color:var(--text)}
+.ico{width:16px;height:16px;flex:none;margin-right:8px;vertical-align:-3px;color:var(--muted)}
+.side li a:hover .ico{color:var(--link-hover)}
+.side li a.side-jugar,.side li a.side-jugar .ico{color:var(--amber)}
+.panel li .ico,.cat-lista .ico{color:var(--amber)}
+.cat-lista{list-style:none;padding:0}
+.cat-lista li{padding:3px 0}
+.side li a:hover{background:rgba(37,99,235,.3);color:var(--link-hover);text-decoration:none}
+/* cabecera */
+.main{min-width:0}
+.top{display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:12px 24px;background:var(--box);border-bottom:1px solid var(--border)}
+.search{position:relative;width:min(460px,100%)}
+.search form{display:flex}
+.search input{flex:1;font:inherit;font-size:13px;padding:7px 10px;border:1px solid var(--border);border-right:0;border-radius:6px 0 0 6px;background:var(--page);color:var(--text);min-width:0}
+.search input::placeholder{color:var(--faint)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.search button{font:inherit;font-size:13px;font-weight:600;padding:0 14px;border:1px solid #2563eb;background:rgba(37,99,235,.8);color:#fff;border-radius:0 6px 6px 0;cursor:pointer}
+.search button:hover{background:#2563eb}
+.sug{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--page);border:1px solid var(--border);border-radius:6px;z-index:10;display:none;box-shadow:0 10px 25px rgba(0,0,0,.5);overflow:hidden}
+.sug a{display:block;padding:7px 10px;color:var(--text);border-top:1px solid var(--border-soft)}
+.sug a:first-child{border-top:0}
+.sug a small{display:block;color:var(--faint);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug a.on,.sug a:hover{background:rgba(37,99,235,.3);color:var(--link-hover);text-decoration:none}
+.menu-btn{display:none;font:inherit;background:none;border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;cursor:pointer}
+/* página */
+.page{padding:22px 32px 40px;min-height:calc(100vh - 58px)}
+.tabs{display:flex;gap:18px;border-bottom:1px solid var(--border);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.tabs span{padding:4px 0;border-bottom:2px solid var(--amber);margin-bottom:-1px;color:var(--amber)}
+h1{font-weight:700;font-size:28px;line-height:1.3;margin:12px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--border);color:var(--strong)}
+.sub{color:var(--faint);font-size:12px;margin:4px 0 18px}
+.content h2{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);margin:28px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--border)}
+.content h3{font-size:16px;margin:18px 0 4px;color:var(--strong)}
+.content h4{font-size:14px;margin:14px 0 4px;color:var(--strong)}
+.content p{margin:8px 0}
+.content b{color:var(--strong)}
+.content code{font-family:var(--mono);font-size:13px;background:var(--box);padding:1px 5px;border-radius:4px}
+.content hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+.content blockquote{margin:10px 0;padding:4px 14px;border-left:3px solid var(--amber-border);color:var(--muted)}
+/* ficha lateral (como las áreas del formulario de la app) */
+.infobox{float:right;clear:right;width:300px;margin:0 0 16px 22px;border:1px solid var(--border);background:var(--box);border-radius:8px;font-size:13px;line-height:1.45;overflow:hidden}
+.infobox .ib-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);padding:9px 12px;border-bottom:1px solid var(--border);background:var(--page)}
+.infobox .ib-img{text-align:center;padding:6px 0}
+.infobox .ib-img img{max-width:100%;max-height:260px;cursor:zoom-in}
+.infobox table{width:100%;border-collapse:collapse}
+.infobox tr+tr th,.infobox tr+tr td{border-top:1px solid var(--page)}
+.infobox th{text-align:left;vertical-align:top;padding:6px 10px;width:38%;font-weight:600;color:var(--muted);font-size:12px}
+.infobox td{padding:6px 10px;vertical-align:top;color:var(--text)}
+/* índice */
+.toc{display:inline-block;border:1px solid var(--border);background:var(--box);border-radius:8px;padding:10px 18px 12px;font-size:13px;margin:12px 0}
+.toc b{display:block;margin-bottom:6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--faint)}
+.toc ol{margin:0;padding-left:18px}
+.toc li::marker{color:var(--faint)}
+/* galería */
+.gallery{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}
+.gallery figure{margin:0;width:180px;border:1px solid var(--border);background:var(--box);border-radius:8px;padding:6px;font-size:12px}
+.gallery img{width:100%;height:130px;object-fit:cover;cursor:zoom-in;display:block;border-radius:4px}
+.gallery figcaption{margin-top:5px;color:var(--muted);word-break:break-word}
+.content h2.fin{clear:both}
+.anexo{padding-left:22px}
+.anexo li{margin:0 0 12px}
+.anexo li::marker{color:var(--faint)}
+.anexo p{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.ext{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;text-transform:uppercase;border:1px solid var(--amber-border);color:var(--amber);border-radius:4px;padding:0 5px;margin-right:6px}
+/* caja de categorías */
+.catlinks{clear:both;margin-top:30px;border:1px solid var(--border);background:var(--box);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--muted)}
+/* listados */
+.results{list-style:none;padding:0;margin:0}
+.results li{margin:0 0 18px}
+.results .t{font-size:16px;font-weight:600}
+.results .s{font-size:13px;color:var(--text)}
+.results .m{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+mark{background:var(--mark);color:var(--strong);padding:0 1px;border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+.chips a{font-size:12px;border:1px solid var(--border);border-radius:999px;padding:2px 10px;color:var(--text);background:var(--box)}
+.chips a.on{background:rgba(37,99,235,.8);border-color:#2563eb;color:#fff}
+.chips a:hover{text-decoration:none;border-color:var(--accent)}
+.cols{columns:3 220px;column-gap:28px}
+.cols li{break-inside:avoid}
+.letter{font-size:13px;font-weight:700;color:var(--amber);margin:14px 0 4px;border-bottom:1px solid var(--border)}
+/* portada */
+/* Portada: foto de fondo en sitio/img/fondo.jpeg (encuadre sobre los hornos) con un velo
+   oscuro para que el texto se lea. Si la imagen no está, queda el degradado. */
+.welcome{border:1px solid var(--border);border-radius:12px;padding:64px 24px;min-height:300px;
+  display:flex;flex-direction:column;justify-content:center;text-align:center;margin-bottom:20px;
+  background:
+    linear-gradient(180deg,rgba(11,15,25,.35) 0%,rgba(11,15,25,.70) 100%),
+    url("img/fondo.jpeg") center 30%/cover no-repeat,
+    linear-gradient(135deg,rgba(245,158,11,.10),rgba(79,70,229,.10)),var(--box)}
+.welcome h1{border:0;margin:0;font-size:32px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.welcome p{margin:6px 0;color:var(--text);text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.welcome b{color:var(--amber)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border:1px solid var(--border);background:var(--box);border-radius:8px;overflow:hidden}
+.panel h2{margin:0;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--amber);padding:9px 14px;background:var(--page);border-bottom:1px solid var(--border)}
+.panel .in{padding:10px 16px}
+.panel ul{margin:0;padding-left:18px}
+.footer{clear:both;margin-top:40px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--faint)}
+/* juegos */
+.jugar-btn{display:inline-block;font-weight:700;font-size:14px;padding:8px 16px;border-radius:8px;border:1px solid #2563eb;background:rgba(37,99,235,.85);color:#fff}
+.jugar-btn:hover{background:#2563eb;color:#fff;text-decoration:none}
+.jugar-panel{margin-top:18px}
+.jugar-lista{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:6px 0 4px}
+.side li a.side-jugar{color:var(--amber);font-weight:600}
+#zona-juego{margin-top:6px}
+.juegos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+h1 .ico{width:26px;height:26px;color:var(--amber);vertical-align:-4px}
+.panel h2 .ico{width:14px;height:14px;margin-right:6px;vertical-align:-2px;color:var(--amber)}
+/* visor de imágenes */
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out;padding:20px}
+.lightbox img{max-width:100%;max-height:100%}
+@media (max-width:820px){
+  .layout{grid-template-columns:1fr}
+  .side{display:none;border-right:0;border-bottom:1px solid var(--border)}
+  .side.open{display:block}
+  .menu-btn{display:block}
+  .top{justify-content:space-between;padding:10px 16px}
+  .page{padding:16px 16px 30px}
+  .infobox{float:none;width:100%;margin:0 0 16px}
+  .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" id="side">
+    <a class="logo" href="#/">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M30 78 L36 38 Q50 26 64 38 L70 78 Z" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M44 36 L46 18 L54 18 L56 36" fill="none" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M43 78 V62 Q50 55 57 62 V78" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M18 78 H82" stroke="currentColor" stroke-width="2"/></svg>
+      <b>Calera 1888</b><small>PATRIMONIO INDUSTRIAL</small>
+    </a>
+    <ul>
+      <li><a href="#/"><i data-ico="portada"></i>Portada</a></li>
+      <li><a href="#/recursos"><i data-ico="recursos"></i>Recursos</a></li>
+      <li id="side-juegos" hidden><a href="#/juegos" class="side-jugar"><i data-ico="juego"></i>Juegos</a></li>
+      <li><a href="#/categorias"><i data-ico="categorias"></i>Categorías</a></li>
+      <li><a href="#/todas"><i data-ico="lista"></i>Todas las páginas</a></li>
+      <li><a href="#/azar" id="azar"><i data-ico="azar"></i>Página aleatoria</a></li>
+    </ul>
+    <h4>Categorías</h4>
+    <ul id="side-cats"></ul>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <button class="menu-btn" id="menu-btn" aria-label="Menú">☰</button>
+      <div class="search">
+        <form id="sform" autocomplete="off">
+          <input id="q" type="search" placeholder="Buscar en Calera 1888" aria-label="Buscar">
+          <button type="submit">Buscar</button>
+        </form>
+        <div class="sug" id="sug"></div>
+      </div>
+    </header>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>/* Motor de juegos (src/juegos/motor.js, incrustado por la app) */
+// src/juegos/motor.js
+// ============================================================================
+// MOTOR DE JUEGOS DE NÍNIVE
+// JS plano y sin dependencias, compartido por:
+//   - la app (main.ts lo importa y monta los juegos en una ventana), y
+//   - la wiki pública (wiki.ts lo incrusta como texto dentro del index.html).
+// Por eso: nada de TypeScript, nada de imports, nada de onclick inline (la CSP
+// de la app los bloquea). Expone globalThis.NiniveJuegos.
+//
+// Cada juego recibe la lista de artículos que arma construirArticulos() en
+// wiki.ts: { id, titulo, categoria, resumen, fechas, anio, ... }.
+//
+// Para agregar un juego: sumar una entrada a REGISTRO y crear su .md en la
+// carpeta juegos/ de la biblioteca con `juego: "<id>"` en el frontmatter.
+// ============================================================================
+(function () {
+  "use strict";
+
+  var ESTILOS = [
+    ".nj{--nj-box:#1e293b;--nj-page:#0f172a;--nj-border:#334155;--nj-text:#e2e8f0;--nj-strong:#f1f5f9;",
+    "--nj-muted:#94a3b8;--nj-faint:#64748b;--nj-amber:#fbbf24;--nj-blue:#2563eb;--nj-ok:#34d399;--nj-bad:#f87171;",
+    "font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--nj-text);line-height:1.5}",
+    ".nj *{box-sizing:border-box}",
+    ".nj-barra{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:0 0 14px;font-size:13px;color:var(--nj-muted)}",
+    ".nj-barra b{color:var(--nj-amber)}",
+    ".nj-progreso{flex:1 1 160px;height:6px;background:var(--nj-page);border:1px solid var(--nj-border);border-radius:999px;overflow:hidden}",
+    ".nj-progreso span{display:block;height:100%;background:var(--nj-amber);transition:width .3s}",
+    ".nj-pregunta{font-size:20px;font-weight:700;color:var(--nj-strong);text-align:center;margin:6px 0 16px}",
+    ".nj-duelo{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}",
+    ".nj-vs{align-self:center;font-weight:800;color:var(--nj-faint);font-size:14px}",
+    ".nj-carta{font:inherit;text-align:left;color:inherit;cursor:pointer;background:var(--nj-box);border:2px solid var(--nj-border);",
+    "border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,transform .15s}",
+    ".nj-carta:hover:not([disabled]){border-color:var(--nj-blue);transform:translateY(-2px)}",
+    ".nj-carta[disabled]{cursor:default}",
+    ".nj-cat{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--nj-amber)}",
+    ".nj-titulo{font-size:16px;font-weight:700;color:var(--nj-strong)}",
+    ".nj-resumen{font-size:13px;color:var(--nj-muted)}",
+    ".nj-anio{margin-top:auto;padding-top:8px;font-size:22px;font-weight:800;color:var(--nj-strong);min-height:40px}",
+    ".nj-oculto{color:var(--nj-faint);font-size:14px;font-weight:600}",
+    ".nj-carta.nj-correcta{border-color:var(--nj-ok)}",
+    ".nj-carta.nj-elegida-mal{border-color:var(--nj-bad)}",
+    ".nj-mensaje{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--nj-page);border:1px solid var(--nj-border);font-size:14px}",
+    ".nj-mensaje.nj-bien{border-color:rgba(52,211,153,.5)}",
+    ".nj-mensaje.nj-mal{border-color:rgba(248,113,113,.5)}",
+    ".nj-mensaje b{color:var(--nj-strong)}",
+    ".nj-acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}",
+    ".nj-btn{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border-radius:8px;padding:9px 18px;border:1px solid var(--nj-blue);",
+    "background:rgba(37,99,235,.85);color:#fff}",
+    ".nj-btn:hover{background:var(--nj-blue)}",
+    ".nj-btn.nj-sec{background:transparent;color:var(--nj-text);border-color:var(--nj-border)}",
+    ".nj-btn.nj-sec:hover{border-color:var(--nj-blue)}",
+    ".nj-link{font-size:12px;color:#60a5fa;cursor:pointer;background:none;border:0;padding:0;font:inherit;font-size:12px;text-align:left}",
+    ".nj-link:hover{text-decoration:underline}",
+    ".nj-final{text-align:center;padding:10px 0}",
+    ".nj-trofeo{font-size:48px;line-height:1}",
+    ".nj-puntaje{font-size:34px;font-weight:800;color:var(--nj-amber);margin:6px 0}",
+    ".nj-insignia{display:inline-block;margin:6px 0 4px;padding:6px 14px;border-radius:999px;border:1px solid rgba(245,158,11,.5);",
+    "background:rgba(245,158,11,.12);color:var(--nj-amber);font-weight:700}",
+    ".nj-aviso{padding:16px;border:1px dashed var(--nj-border);border-radius:10px;color:var(--nj-muted);text-align:center}",
+    // Trivia
+    ".nj-contexto{margin:0 0 14px;padding:12px 16px;border-left:3px solid var(--nj-amber);background:var(--nj-page);border-radius:0 8px 8px 0;font-style:italic;color:var(--nj-text)}",
+    ".nj-pista{margin:-4px 0 14px;text-align:center;font-size:13px;color:var(--nj-muted)}",
+    ".nj-opciones{display:grid;grid-template-columns:1fr 1fr;gap:10px}",
+    ".nj-opcion{font:inherit;font-size:15px;text-align:left;color:inherit;cursor:pointer;background:var(--nj-box);border:2px solid var(--nj-border);",
+    "border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center;transition:border-color .15s,opacity .2s}",
+    ".nj-opcion:hover:not([disabled]){border-color:var(--nj-blue)}",
+    ".nj-opcion[disabled]{cursor:default}",
+    ".nj-letra{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--nj-page);border:1px solid var(--nj-border);color:var(--nj-amber)}",
+    ".nj-op-texto{color:var(--nj-strong);font-weight:600}",
+    ".nj-opcion.nj-correcta{border-color:var(--nj-ok)}",
+    ".nj-opcion.nj-correcta .nj-letra{background:var(--nj-ok);color:#0b0f19;border-color:var(--nj-ok)}",
+    ".nj-opcion.nj-elegida-mal{border-color:var(--nj-bad)}",
+    ".nj-opcion.nj-elegida-mal .nj-letra{background:var(--nj-bad);color:#0b0f19;border-color:var(--nj-bad)}",
+    ".nj-opcion.nj-descartada{opacity:.3}",
+    ".nj-comodines{margin-top:12px}",
+    ".nj-btn[disabled]{opacity:.45;cursor:default}",
+    ".nj-nota{margin-top:8px;font-size:13px;color:var(--nj-muted)}",
+    ".nj-repaso{margin:18px 0 0;padding:12px 16px;border:1px solid var(--nj-border);border-radius:10px;background:var(--nj-page);text-align:left}",
+    ".nj-repaso-tit{font-weight:700;color:var(--nj-amber);margin-bottom:6px}",
+    ".nj-repaso ul{margin:0;padding-left:18px}.nj-repaso li{margin:8px 0;font-size:14px}",
+    "@media (max-width:640px){.nj-duelo,.nj-opciones{grid-template-columns:1fr}.nj-vs{justify-self:center}.nj-pregunta{font-size:18px}}"
+  ].join("");
+
+  function inyectarEstilos(doc) {
+    if (doc.getElementById("nj-estilos")) return;
+    var st = doc.createElement("style");
+    st.id = "nj-estilos";
+    st.textContent = ESTILOS;
+    doc.head.appendChild(st);
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function mezclar(arr) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function leerMejor(clave) {
+    try { return Number(localStorage.getItem(clave)) || 0; } catch (e) { return 0; }
+  }
+  function guardarMejor(clave, valor) {
+    try { localStorage.setItem(clave, String(valor)); } catch (e) { /* sin almacenamiento: no importa */ }
+  }
+
+  // ==========================================================================
+  // JUEGO: ¿ANTES O DESPUÉS?
+  // ==========================================================================
+  var RONDAS = 10;
+  var DIFERENCIA_MINIMA = 3; // años; se relaja si no alcanzan los pares
+
+  /** Artículos jugables: con año y que no sean fichas de juegos. */
+  function fichasConAnio(articulos) {
+    return articulos.filter(function (a) {
+      return typeof a.anio === "number" && isFinite(a.anio) && a.categoria !== "Juegos";
+    });
+  }
+
+  /**
+   * Arma hasta `cantidad` pares sin empates y sin repetir pares.
+   * Prefiere pares con al menos DIFERENCIA_MINIMA años de distancia.
+   */
+  function armarPares(fichas, cantidad) {
+    var pares = [];
+    for (var i = 0; i < fichas.length; i++) {
+      for (var j = i + 1; j < fichas.length; j++) {
+        var d = Math.abs(fichas[i].anio - fichas[j].anio);
+        if (d > 0) pares.push({ a: fichas[i], b: fichas[j], d: d });
+      }
+    }
+    var buenos = mezclar(pares.filter(function (p) { return p.d >= DIFERENCIA_MINIMA; }));
+    var resto = mezclar(pares.filter(function (p) { return p.d < DIFERENCIA_MINIMA; }));
+    var elegidos = [];
+    var usos = {}; // evita que la misma ficha aparezca demasiadas veces
+    function tomar(lista, maxUsos) {
+      for (var k = 0; k < lista.length && elegidos.length < cantidad; k++) {
+        var p = lista[k];
+        if (elegidos.indexOf(p) >= 0) continue;
+        if ((usos[p.a.id] || 0) >= maxUsos || (usos[p.b.id] || 0) >= maxUsos) continue;
+        elegidos.push(p);
+        usos[p.a.id] = (usos[p.a.id] || 0) + 1;
+        usos[p.b.id] = (usos[p.b.id] || 0) + 1;
+      }
+    }
+    tomar(buenos, 1);
+    tomar(buenos, 2);
+    tomar(buenos, 99);
+    tomar(resto, 99);
+    // Orden de las cartas al azar (que la más antigua no quede siempre a la izquierda)
+    return mezclar(elegidos).map(function (p) {
+      return Math.random() < 0.5 ? [p.a, p.b] : [p.b, p.a];
+    });
+  }
+
+  function insigniaPara(aciertos, total) {
+    var r = total ? aciertos / total : 0;
+    if (r >= 1) return { nombre: "Archivista de la calera", icono: "🏆", texto: "¡Perfecto! Conocés la historia de la calera de punta a punta." };
+    if (r >= 0.8) return { nombre: "Hornero", icono: "🔥", texto: "¡Muy bien! Tenés el oficio de los que manejaban los hornos." };
+    if (r >= 0.5) return { nombre: "Picapedrero", icono: "⛏️", texto: "¡Buen trabajo! Vas abriendo camino en el frente de cantera." };
+    return { nombre: "Aprendiz", icono: "🧱", texto: "Todo archivista empezó así. ¡Jugá otra vez y vas a mejorar!" };
+  }
+
+  function antesDespues(contenedor, articulos, opciones) {
+    opciones = opciones || {};
+    var doc = contenedor.ownerDocument;
+    var claveMejor = "ninive:juegos:antes-despues:mejor";
+    var fichas = fichasConAnio(articulos);
+
+    if (fichas.length < 2) {
+      contenedor.innerHTML = '<div class="nj"><div class="nj-aviso">Para jugar hacen falta al menos dos fichas con fecha. ' +
+        "Cargá fichas con el campo «Fecha(s)» completo y volvé a intentar.<\/div><\/div>";
+      return;
+    }
+
+    var estado;
+
+    function nuevaPartida() {
+      estado = { pares: armarPares(fichas, RONDAS), ronda: 0, aciertos: 0, racha: 0, mejorRacha: 0, respondida: false };
+      dibujarRonda();
+    }
+
+    function barra() {
+      var total = estado.pares.length;
+      var pct = Math.round((estado.ronda / total) * 100);
+      return '<div class="nj-barra"><span>Ronda <b>' + (estado.ronda + 1) + "<\/b> de " + total + "<\/span>" +
+        '<span class="nj-progreso"><span style="width:' + pct + '%"><\/span><\/span>' +
+        "<span>Aciertos <b>" + estado.aciertos + "<\/b> · Racha <b>" + estado.racha + "<\/b><\/span><\/div>";
+    }
+
+    function carta(a, lado) {
+      return '<button type="button" class="nj-carta" data-lado="' + lado + '">' +
+        '<span class="nj-cat">' + esc(a.categoria) + "<\/span>" +
+        '<span class="nj-titulo">' + esc(a.titulo) + "<\/span>" +
+        '<span class="nj-resumen">' + esc(recortar(a.resumen, 120)) + "<\/span>" +
+        '<span class="nj-anio"><span class="nj-oculto">¿Año?<\/span><\/span>' +
+        "<\/button>";
+    }
+
+    function recortar(t, n) {
+      t = String(t || "");
+      if (t.length <= n) return t;
+      var c = t.slice(0, n);
+      return c.slice(0, c.lastIndexOf(" ")) + "…";
+    }
+
+    function dibujarRonda() {
+      var par = estado.pares[estado.ronda];
+      estado.respondida = false;
+      contenedor.innerHTML = '<div class="nj">' + barra() +
+        '<div class="nj-pregunta">¿Cuál es más antigua?<\/div>' +
+        '<div class="nj-duelo">' + carta(par[0], 0) + '<span class="nj-vs">VS<\/span>' + carta(par[1], 1) + "<\/div>" +
+        '<div class="nj-zona-respuesta"><\/div><\/div>';
+      var cartas = contenedor.querySelectorAll(".nj-carta");
+      for (var i = 0; i < cartas.length; i++) {
+        cartas[i].addEventListener("click", function (ev) {
+          responder(Number(ev.currentTarget.getAttribute("data-lado")));
+        });
+      }
+    }
+
+    function responder(lado) {
+      if (estado.respondida) return;
+      estado.respondida = true;
+      var par = estado.pares[estado.ronda];
+      var correcta = par[0].anio < par[1].anio ? 0 : 1;
+      var bien = lado === correcta;
+      if (bien) {
+        estado.aciertos++;
+        estado.racha++;
+        estado.mejorRacha = Math.max(estado.mejorRacha, estado.racha);
+      } else {
+        estado.racha = 0;
+      }
+      // Actualizar aciertos y racha en la barra en el momento
+      var barraVieja = contenedor.querySelector(".nj-barra");
+      if (barraVieja) barraVieja.outerHTML = barra();
+
+      var cartas = contenedor.querySelectorAll(".nj-carta");
+      for (var i = 0; i < cartas.length; i++) {
+        cartas[i].disabled = true;
+        cartas[i].querySelector(".nj-anio").textContent = par[i].fechas || String(par[i].anio);
+        if (i === correcta) cartas[i].classList.add("nj-correcta");
+        else if (i === lado) cartas[i].classList.add("nj-elegida-mal");
+      }
+
+      var vieja = par[correcta];
+      var nueva = par[1 - correcta];
+      var dif = nueva.anio - vieja.anio;
+      var frase = "«" + esc(vieja.titulo) + "» (" + esc(vieja.fechas || vieja.anio) + ") es " +
+        (dif === 1 ? "un año" : dif + " años") + " anterior a «" + esc(nueva.titulo) + "» (" + esc(nueva.fechas || nueva.anio) + ").";
+      var titulo = bien
+        ? (estado.racha >= 3 ? "¡Racha de " + estado.racha + "! " : "¡Bien! ")
+        : "¡Casi! ";
+
+      var enlaces = "";
+      if (typeof opciones.enlaceArticulo === "function") {
+        enlaces = '<div style="margin-top:6px;display:flex;gap:14px;flex-wrap:wrap">' +
+          '<button type="button" class="nj-link" data-art="' + esc(par[0].id) + '">Leer: ' + esc(recortar(par[0].titulo, 40)) + "<\/button>" +
+          '<button type="button" class="nj-link" data-art="' + esc(par[1].id) + '">Leer: ' + esc(recortar(par[1].titulo, 40)) + "<\/button><\/div>";
+      }
+
+      var ultima = estado.ronda >= estado.pares.length - 1;
+      var zona = contenedor.querySelector(".nj-zona-respuesta");
+      zona.innerHTML = '<div class="nj-mensaje ' + (bien ? "nj-bien" : "nj-mal") + '"><b>' + titulo + "<\/b>" + frase + enlaces + "<\/div>" +
+        '<div class="nj-acciones"><button type="button" class="nj-btn nj-seguir">' + (ultima ? "Ver resultado" : "Siguiente") + "<\/button><\/div>";
+
+      zona.querySelector(".nj-seguir").addEventListener("click", function () {
+        if (ultima) dibujarFinal();
+        else { estado.ronda++; dibujarRonda(); }
+      });
+      var links = zona.querySelectorAll("[data-art]");
+      for (var k = 0; k < links.length; k++) {
+        links[k].addEventListener("click", function (ev) {
+          opciones.enlaceArticulo(ev.currentTarget.getAttribute("data-art"));
+        });
+      }
+      zona.querySelector(".nj-seguir").focus();
+    }
+
+    function dibujarFinal() {
+      var total = estado.pares.length;
+      var ins = insigniaPara(estado.aciertos, total);
+      var mejor = leerMejor(claveMejor);
+      var record = estado.aciertos > mejor;
+      if (record) guardarMejor(claveMejor, estado.aciertos);
+      contenedor.innerHTML = '<div class="nj"><div class="nj-final">' +
+        '<div class="nj-trofeo">' + ins.icono + "<\/div>" +
+        '<div class="nj-puntaje">' + estado.aciertos + " / " + total + "<\/div>" +
+        '<div class="nj-insignia">' + esc(ins.nombre) + "<\/div>" +
+        '<p style="margin:10px 0 4px">' + esc(ins.texto) + "<\/p>" +
+        '<p style="margin:0;color:var(--nj-muted);font-size:13px">Mejor racha: ' + estado.mejorRacha +
+        (record ? " · ¡Nuevo récord en este equipo!" : mejor ? " · Récord en este equipo: " + mejor + " / " + total : "") + "<\/p>" +
+        '<div class="nj-acciones"><button type="button" class="nj-btn nj-otra">Jugar otra vez<\/button><\/div>' +
+        "<\/div><\/div>";
+      contenedor.querySelector(".nj-otra").addEventListener("click", nuevaPartida);
+    }
+
+    inyectarEstilos(doc);
+    nuevaPartida();
+  }
+
+  // ==========================================================================
+  // JUEGO: TRIVIA DE LA CALERA (nivel secundario)
+  // Preguntas de opción múltiple que se arman solas con los datos de las fichas.
+  // ==========================================================================
+  var PREGUNTAS_TRIVIA = 10;
+  var TIPOS_TRIVIA = ["descripcion", "seccion", "decada", "productor", "mas-antigua"];
+  var PRODUCTOR_GENERICO = /no identificad|desconocid|sin identificar|ilegible|an[oó]nim/;
+  var PRODUCTOR_INTERNO = /compania|de la planta|seccion|oficina|capataz|jefe de/;
+
+  function normalizar(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  }
+  function palabrasClave(s) {
+    return normalizar(s).split(/[^a-z0-9]+/).filter(function (p) { return p.length >= 5; });
+  }
+  function datoInfobox(a, etiqueta) {
+    var filas = a.infobox || [];
+    for (var i = 0; i < filas.length; i++) if (filas[i][0] === etiqueta) return String(filas[i][1] || "").trim();
+    return "";
+  }
+  function recortarTexto(t, n) {
+    t = String(t || "");
+    if (t.length <= n) return t;
+    var c = t.slice(0, n);
+    return c.slice(0, c.lastIndexOf(" ")) + "…";
+  }
+  function decadaDe(anio) { return Math.floor(anio / 10) * 10; }
+
+  /** Artículos que sirven para la trivia: fichas del archivo con título real. */
+  function fichasTrivia(articulos) {
+    return articulos.filter(function (a) {
+      return a.categoria !== "Juegos" && a.titulo && a.titulo !== "Sin título";
+    });
+  }
+
+  /** Arma la pregunta con las opciones mezcladas; `correcta` es el texto de la respuesta. */
+  function armarOpciones(correcta, distractores) {
+    var opciones = mezclar([correcta].concat(distractores));
+    return { opciones: opciones, correcta: opciones.indexOf(correcta) };
+  }
+
+  /** Toma hasta n elementos de `lista` que cumplan `ok`, sin repetir textos. */
+  function tomarDistintos(lista, n, ok, yaUsados) {
+    var vistos = {}, salida = [];
+    (yaUsados || []).forEach(function (t) { vistos[normalizar(t)] = true; });
+    for (var i = 0; i < lista.length && salida.length < n; i++) {
+      var t = lista[i];
+      if (!t || vistos[normalizar(t)] || (ok && !ok(t))) continue;
+      vistos[normalizar(t)] = true;
+      salida.push(t);
+    }
+    return salida;
+  }
+
+  var GENERADORES_TRIVIA = {
+    // ¿A qué pieza corresponde esta descripción?
+    descripcion: function (s, todas) {
+      var resumen = String(s.resumen || "");
+      if (resumen.length < 40 || normalizar(resumen) === normalizar(datoInfobox(s, "Tipo"))) return null;
+      var otras = mezclar(todas.filter(function (a) { return a.id !== s.id; }));
+      // Mitad de la misma serie (más difícil), el resto de cualquier otra
+      var misma = otras.filter(function (a) { return a.categoria === s.categoria; }).map(function (a) { return a.titulo; });
+      var resto = otras.map(function (a) { return a.titulo; });
+      var dis = tomarDistintos(misma, 1, null, [s.titulo]);
+      dis = dis.concat(tomarDistintos(resto, 3 - dis.length, null, [s.titulo].concat(dis)));
+      if (dis.length < 2) return null;
+      var o = armarOpciones(s.titulo, dis);
+      return {
+        enunciado: "¿A qué pieza del archivo corresponde esta descripción?",
+        contexto: recortarTexto(resumen, 260),
+        opciones: o.opciones, correcta: o.correcta,
+        explicacion: "Es «" + s.titulo + "»" + (s.fechas ? " (" + s.fechas + ")" : "") + ", de la serie " + s.categoria + ".",
+        nota: "Pista para la próxima: buscá en la descripción materiales, máquinas u oficios que coincidan con el título.",
+        leer: [s.id]
+      };
+    },
+
+    // ¿En qué serie del archivo está catalogada?
+    seccion: function (s, todas) {
+      var cats = mezclar(todas.map(function (a) { return a.categoria; }));
+      var dis = tomarDistintos(cats, 3, null, [s.categoria]);
+      if (dis.length < 2) return null;
+      var soporte = datoInfobox(s, "Soporte");
+      var o = armarOpciones(s.categoria, dis);
+      return {
+        enunciado: "¿En qué serie del archivo está catalogada «" + s.titulo + "»?",
+        pista: soporte ? "Soporte: " + soporte : "",
+        opciones: o.opciones, correcta: o.correcta,
+        explicacion: "«" + s.titulo + "» forma parte de la serie " + s.categoria + ".",
+        nota: "El archivo agrupa las piezas en series según su tipo. El soporte (papel, fotografía, objeto, audio) suele dar la pista.",
+        leer: [s.id]
+      };
+    },
+
+    // ¿De qué década es?
+    decada: function (s, todas) {
+      if (typeof s.anio !== "number" || !isFinite(s.anio)) return null;
+      var dec = decadaDe(s.anio);
+      // Distractores: otras décadas del archivo; si no alcanzan, décadas vecinas
+      var delArchivo = mezclar(todas.filter(function (a) { return typeof a.anio === "number"; })
+        .map(function (a) { return decadaDe(a.anio); }));
+      var vecinas = mezclar([dec - 30, dec - 20, dec - 10, dec + 10, dec + 20].filter(function (d) { return d <= 2020; }));
+      var dis = tomarDistintos(delArchivo.concat(vecinas).map(String), 3, null, [String(dec)]);
+      if (dis.length < 2) return null;
+      var o = armarOpciones("Década de " + dec, dis.map(function (d) { return "Década de " + d; }));
+      var nota = "";
+      if (/^\s*c\./i.test(s.fechas || "")) nota = "«c.» viene del latín circa y significa «aproximadamente»: " + s.fechas + " quiere decir «alrededor de " + s.anio + "».";
+      else if (/\d{4}\s*[-–]\s*\d{4}/.test(s.fechas || "")) nota = "Cuando la fecha es un período (" + s.fechas + "), el juego toma el año de inicio.";
+      return {
+        enunciado: "¿De qué década es «" + s.titulo + "»?",
+        contexto: recortarTexto(s.resumen, 160),
+        opciones: o.opciones, correcta: o.correcta,
+        explicacion: "Su fecha es " + (s.fechas || s.anio) + ": década de " + dec + ".",
+        nota: nota,
+        leer: [s.id]
+      };
+    },
+
+    // ¿Quién la produjo?
+    productor: function (s, todas) {
+      var prod = datoInfobox(s, "Productor / autor");
+      if (!prod || prod.length < 4 || PRODUCTOR_GENERICO.test(normalizar(prod))) return null;
+      var clave = palabrasClave(prod);
+      // La compañía y sus secciones (oficina técnica, usina, capataz…) no compiten
+      // entre sí: serían respuestas igual de válidas. Solo una de ellas por pregunta.
+      var interno = function (t) { return PRODUCTOR_INTERNO.test(normalizar(t)); };
+      var hayInterno = interno(prod);
+      var candidatos = mezclar(todas.map(function (a) { return datoInfobox(a, "Productor / autor"); }));
+      var usadas = clave.slice();
+      var dis = tomarDistintos(candidatos, 3, function (t) {
+        if (t.length < 4 || PRODUCTOR_GENERICO.test(normalizar(t))) return false;
+        if (interno(t) && hayInterno) return false;
+        // Que no se parezca a la respuesta ni a otro distractor (evita opciones ambiguas)
+        var pc = palabrasClave(t);
+        if (pc.some(function (p) { return usadas.indexOf(p) >= 0; })) return false;
+        usadas = usadas.concat(pc);
+        if (interno(t)) hayInterno = true;
+        return true;
+      }, [prod]);
+      if (dis.length < 2) return null;
+      var o = armarOpciones(prod, dis);
+      return {
+        enunciado: "¿Quién produjo «" + s.titulo + "»?",
+        opciones: o.opciones, correcta: o.correcta,
+        explicacion: "El productor o autor registrado en la ficha es «" + prod + "».",
+        nota: "En la norma ISAD(G), el productor es la persona o institución que creó, reunió o conservó los documentos.",
+        leer: [s.id]
+      };
+    },
+
+    // ¿Cuál es la más antigua de estas cuatro?
+    "mas-antigua": function (s, todas) {
+      if (typeof s.anio !== "number") return null;
+      var otras = mezclar(todas.filter(function (a) { return a.id !== s.id && typeof a.anio === "number"; }));
+      var grupo = [s], anios = [s.anio];
+      for (var i = 0; i < otras.length && grupo.length < 4; i++) {
+        if (anios.indexOf(otras[i].anio) >= 0) continue; // sin empates
+        if (grupo.some(function (g) { return normalizar(g.titulo) === normalizar(otras[i].titulo); })) continue;
+        grupo.push(otras[i]); anios.push(otras[i].anio);
+      }
+      if (grupo.length < 3) return null;
+      grupo = mezclar(grupo);
+      var vieja = grupo.reduce(function (m, a) { return a.anio < m.anio ? a : m; });
+      return {
+        enunciado: "¿Cuál de estas piezas es la más antigua?",
+        opciones: grupo.map(function (a) { return a.titulo; }),
+        correcta: grupo.indexOf(vieja),
+        explicacion: grupo.slice().sort(function (a, b) { return a.anio - b.anio; })
+          .map(function (a) { return "«" + a.titulo + "» (" + (a.fechas || a.anio) + ")"; }).join(" → ") + ".",
+        nota: "Pensá en la tecnología: hornos de leña y piedra, después motores, electricidad y cintas transportadoras.",
+        leer: [vieja.id]
+      };
+    }
+  };
+
+  /** Arma una partida: `cantidad` preguntas variadas, sin repetir la pieza protagonista. */
+  function armarTrivia(articulos, cantidad) {
+    var todas = fichasTrivia(articulos);
+    var preguntas = [], usadas = {};
+    var orden = [];
+    while (orden.length < cantidad) orden = orden.concat(mezclar(TIPOS_TRIVIA));
+    orden = orden.slice(0, cantidad);
+    var sujetos = mezclar(todas);
+    for (var n = 0; n < orden.length; n++) {
+      // El tipo previsto primero; si no hay datos para él, cualquier otro
+      var tipos = [orden[n]].concat(mezclar(TIPOS_TRIVIA.filter(function (t) { return t !== orden[n]; })));
+      var hecha = null;
+      for (var t = 0; t < tipos.length && !hecha; t++) {
+        for (var k = 0; k < sujetos.length && !hecha; k++) {
+          if (usadas[sujetos[k].id]) continue;
+          var p = GENERADORES_TRIVIA[tipos[t]](sujetos[k], todas);
+          if (p && p.opciones.length >= 3) { p.tipo = tipos[t]; p.sujeto = sujetos[k].id; hecha = p; }
+        }
+      }
+      if (!hecha) break;
+      usadas[hecha.sujeto] = true;
+      preguntas.push(hecha);
+    }
+    return preguntas;
+  }
+
+  function insigniaTrivia(aciertos, total) {
+    var r = total ? aciertos / total : 0;
+    if (r >= 1) return { nombre: "Experto en patrimonio", icono: "🏆", texto: "¡Diez de diez! Podrías guiar una visita por la calera." };
+    if (r >= 0.8) return { nombre: "Investigador del archivo", icono: "🔍", texto: "¡Muy bien! Sabés leer las fichas como un archivista." };
+    if (r >= 0.5) return { nombre: "Explorador", icono: "🧭", texto: "¡Buen trabajo! Repasá las preguntas falladas y vas a llegar más lejos." };
+    return { nombre: "Visitante curioso", icono: "🧱", texto: "Todo investigador empezó con preguntas. Leé los artículos y volvé a jugar." };
+  }
+
+  function trivia(contenedor, articulos, opciones) {
+    opciones = opciones || {};
+    var claveMejor = "ninive:juegos:trivia:mejor";
+    var LETRAS = ["A", "B", "C", "D"];
+    var estado;
+
+    if (armarTrivia(articulos, 3).length < 3) {
+      contenedor.innerHTML = '<div class="nj"><div class="nj-aviso">Para jugar a la trivia hacen falta más fichas en el archivo ' +
+        "(con descripción, fecha y productor completos). Cargá algunas más y volvé a intentar.<\/div><\/div>";
+      return;
+    }
+
+    function nuevaPartida() {
+      estado = { preguntas: armarTrivia(articulos, PREGUNTAS_TRIVIA), n: 0, aciertos: 0, racha: 0, mejorRacha: 0,
+        comodin: true, respondida: false, falladas: [] };
+      dibujarPregunta();
+    }
+
+    function barra() {
+      var total = estado.preguntas.length;
+      var pct = Math.round((estado.n / total) * 100);
+      return '<div class="nj-barra"><span>Pregunta <b>' + (estado.n + 1) + "<\/b> de " + total + "<\/span>" +
+        '<span class="nj-progreso"><span style="width:' + pct + '%"><\/span><\/span>' +
+        "<span>Aciertos <b>" + estado.aciertos + "<\/b> · Racha <b>" + estado.racha + "<\/b><\/span><\/div>";
+    }
+
+    function enlacesLeer(ids) {
+      if (typeof opciones.enlaceArticulo !== "function") return "";
+      var A = {};
+      articulos.forEach(function (a) { A[a.id] = a; });
+      return '<div style="margin-top:6px;display:flex;gap:14px;flex-wrap:wrap">' + ids.filter(function (id) { return A[id]; }).map(function (id) {
+        return '<button type="button" class="nj-link" data-art="' + esc(id) + '">Leer: ' + esc(recortarTexto(A[id].titulo, 50)) + "<\/button>";
+      }).join("") + "<\/div>";
+    }
+    function activarEnlaces(zona) {
+      var links = zona.querySelectorAll("[data-art]");
+      for (var k = 0; k < links.length; k++) {
+        links[k].addEventListener("click", function (ev) { opciones.enlaceArticulo(ev.currentTarget.getAttribute("data-art")); });
+      }
+    }
+
+    function dibujarPregunta() {
+      var p = estado.preguntas[estado.n];
+      estado.respondida = false;
+      var html = '<div class="nj">' + barra() +
+        '<div class="nj-pregunta">' + esc(p.enunciado) + "<\/div>" +
+        (p.contexto ? '<blockquote class="nj-contexto">' + esc(p.contexto) + "<\/blockquote>" : "") +
+        (p.pista ? '<div class="nj-pista">' + esc(p.pista) + "<\/div>" : "") +
+        '<div class="nj-opciones">' + p.opciones.map(function (op, i) {
+          return '<button type="button" class="nj-opcion" data-i="' + i + '"><span class="nj-letra">' + LETRAS[i] + "<\/span>" +
+            '<span class="nj-op-texto">' + esc(op) + "<\/span><\/button>";
+        }).join("") + "<\/div>" +
+        '<div class="nj-acciones nj-comodines"><button type="button" class="nj-btn nj-sec nj-5050"' +
+        (estado.comodin && p.opciones.length >= 4 ? "" : " disabled") + ' title="Descarta dos respuestas incorrectas. Una sola vez por partida.">' +
+        "Comodín 50/50" + (estado.comodin ? "" : " (usado)") + "<\/button><\/div>" +
+        '<div class="nj-zona-respuesta"><\/div><\/div>';
+      contenedor.innerHTML = html;
+      var ops = contenedor.querySelectorAll(".nj-opcion");
+      for (var i = 0; i < ops.length; i++) {
+        ops[i].addEventListener("click", function (ev) { responder(Number(ev.currentTarget.getAttribute("data-i"))); });
+      }
+      contenedor.querySelector(".nj-5050").addEventListener("click", usarComodin);
+    }
+
+    function usarComodin() {
+      if (!estado.comodin || estado.respondida) return;
+      var p = estado.preguntas[estado.n];
+      var malas = mezclar(p.opciones.map(function (_, i) { return i; }).filter(function (i) { return i !== p.correcta; }));
+      var ops = contenedor.querySelectorAll(".nj-opcion");
+      malas.slice(0, 2).forEach(function (i) { ops[i].disabled = true; ops[i].classList.add("nj-descartada"); });
+      estado.comodin = false;
+      var b = contenedor.querySelector(".nj-5050");
+      b.disabled = true;
+      b.textContent = "Comodín 50/50 (usado)";
+    }
+
+    function responder(i) {
+      if (estado.respondida) return;
+      estado.respondida = true;
+      var p = estado.preguntas[estado.n];
+      var bien = i === p.correcta;
+      if (bien) {
+        estado.aciertos++;
+        estado.racha++;
+        estado.mejorRacha = Math.max(estado.mejorRacha, estado.racha);
+      } else {
+        estado.racha = 0;
+        estado.falladas.push(p);
+      }
+      var barraVieja = contenedor.querySelector(".nj-barra");
+      if (barraVieja) barraVieja.outerHTML = barra();
+
+      var ops = contenedor.querySelectorAll(".nj-opcion");
+      for (var k = 0; k < ops.length; k++) {
+        ops[k].disabled = true;
+        if (k === p.correcta) ops[k].classList.add("nj-correcta");
+        else if (k === i) ops[k].classList.add("nj-elegida-mal");
+      }
+      var b = contenedor.querySelector(".nj-5050");
+      if (b) b.disabled = true;
+
+      var titulo = bien ? (estado.racha >= 3 ? "¡Racha de " + estado.racha + "! " : "¡Correcto! ")
+        : "Respuesta correcta: " + LETRAS[p.correcta] + ". ";
+      var ultima = estado.n >= estado.preguntas.length - 1;
+      var zona = contenedor.querySelector(".nj-zona-respuesta");
+      zona.innerHTML = '<div class="nj-mensaje ' + (bien ? "nj-bien" : "nj-mal") + '"><b>' + esc(titulo) + "<\/b>" + esc(p.explicacion) +
+        (p.nota ? '<div class="nj-nota">' + esc(p.nota) + "<\/div>" : "") + enlacesLeer(p.leer) + "<\/div>" +
+        '<div class="nj-acciones"><button type="button" class="nj-btn nj-seguir">' + (ultima ? "Ver resultado" : "Siguiente") + "<\/button><\/div>";
+      zona.querySelector(".nj-seguir").addEventListener("click", function () {
+        if (ultima) dibujarFinal();
+        else { estado.n++; dibujarPregunta(); }
+      });
+      activarEnlaces(zona);
+      zona.querySelector(".nj-seguir").focus();
+    }
+
+    function dibujarFinal() {
+      var total = estado.preguntas.length;
+      var ins = insigniaTrivia(estado.aciertos, total);
+      var mejor = leerMejor(claveMejor);
+      var record = estado.aciertos > mejor;
+      if (record) guardarMejor(claveMejor, estado.aciertos);
+      var repaso = "";
+      if (estado.falladas.length) {
+        repaso = '<div class="nj-repaso"><div class="nj-repaso-tit">Para repasar<\/div><ul>' +
+          estado.falladas.map(function (p) {
+            return "<li><b>" + esc(p.enunciado) + "<\/b><br>" + esc(p.opciones[p.correcta]) + enlacesLeer(p.leer) + "<\/li>";
+          }).join("") + "<\/ul><\/div>";
+      }
+      contenedor.innerHTML = '<div class="nj"><div class="nj-final">' +
+        '<div class="nj-trofeo">' + ins.icono + "<\/div>" +
+        '<div class="nj-puntaje">' + estado.aciertos + " / " + total + "<\/div>" +
+        '<div class="nj-insignia">' + esc(ins.nombre) + "<\/div>" +
+        '<p style="margin:10px 0 4px">' + esc(ins.texto) + "<\/p>" +
+        '<p style="margin:0;color:var(--nj-muted);font-size:13px">Mejor racha: ' + estado.mejorRacha +
+        (record ? " · ¡Nuevo récord en este equipo!" : mejor ? " · Récord en este equipo: " + mejor + " / " + total : "") + "<\/p>" +
+        "<\/div>" + repaso +
+        '<div class="nj-acciones"><button type="button" class="nj-btn nj-otra">Jugar otra vez<\/button><\/div><\/div>';
+      contenedor.querySelector(".nj-otra").addEventListener("click", nuevaPartida);
+      activarEnlaces(contenedor);
+    }
+
+    nuevaPartida();
+  }
+
+  // ==========================================================================
+  // REGISTRO Y API
+  // ==========================================================================
+  var REGISTRO = {
+    "antes-despues": { nombre: "¿Antes o después?", montar: antesDespues },
+    "trivia": { nombre: "Trivia de la calera", montar: trivia }
+  };
+
+  function montar(idJuego, contenedor, articulos, opciones) {
+    inyectarEstilos(contenedor.ownerDocument);
+    var juego = REGISTRO[idJuego];
+    if (!juego) {
+      contenedor.innerHTML = '<div class="nj"><div class="nj-aviso">Este juego todavía no está disponible.<\/div><\/div>';
+      return false;
+    }
+    juego.montar(contenedor, articulos || [], opciones || {});
+    return true;
+  }
+
+  globalThis.NiniveJuegos = {
+    registro: REGISTRO,
+    montar: montar,
+    // Expuesto para pruebas automáticas
+    _interno: { armarPares: armarPares, fichasConAnio: fichasConAnio, insigniaPara: insigniaPara,
+      armarTrivia: armarTrivia, fichasTrivia: fichasTrivia, insigniaTrivia: insigniaTrivia }
+  };
+})();
+</script>
+<script>
+const DATA = {"sitio":"Calera 1888 — Patrimonio","actualizado":"23 de noviembre de 2026","articulos":[{"id":"antes-o-despues","titulo":"¿Antes o después?","categoria":"Juegos","lead":"<b>¿Antes o después?<\/b> Juego de rapidez y memoria histórica: aparecen dos piezas del archivo de la calera y hay que adivinar cuál es más antigua. Las preguntas se arman solas con las fechas de las fichas, así que el juego crece a medida que se catalogan nuevas piezas.","html":"<h2>De qué se trata<\/h2>\n<p>La historia de la calera de Sierras Bayas abarca más de un siglo: desde los primeros hornos de cal tipo botella, a fines del siglo XIX, hasta las entrevistas a ex trabajadores realizadas en los últimos años. En este juego vas a recorrer esa historia comparando piezas del archivo: máquinas, planos, documentos, fotografías y testimonios.<\/p>\n<p>Cada ronda muestra <b>dos tarjetas<\/b>. Cada una tiene el título de una pieza, su categoría y una breve descripción. La pregunta es siempre la misma: <b>¿cuál es más antigua?<\/b><\/p>\n<h2>Cómo se juega<\/h2>\n<ol>\n<li>Leé las dos tarjetas. Fijate en las pistas: el tipo de máquina, la tecnología, las personas y los oficios que se mencionan.<\/li>\n<li>Hacé clic en la tarjeta que creas que es <b>más antigua<\/b>.<\/li>\n<li>Se revelan las fechas de las dos piezas. La correcta se marca en verde y, si te equivocaste, tu elección se marca en rojo.<\/li>\n<li>Leé el mensaje: te cuenta cuántos años de diferencia hay entre una y otra. Si una pieza te interesa, tocá <b>Leer<\/b> para ver su artículo completo.<\/li>\n<li>Pasá a la siguiente ronda con <b>Siguiente<\/b>. La partida tiene 10 rondas.<\/li>\n<\/ol>\n<p>Las fechas aproximadas se escriben con «c.» (circa): «c. 1925» significa «alrededor de 1925». Cuando una pieza abarca un período, como «1890-1950», el juego toma el primer año.<\/p>\n<h2>Puntaje e insignias<\/h2>\n<p>Cada acierto suma un punto y los aciertos seguidos forman una <b>racha<\/b>. Al terminar, según tus aciertos, recibís una insignia:<\/p>\n<ul>\n<li><b>Aprendiz<\/b> (0 a 4 aciertos): todo archivista empezó así.<\/li>\n<li><b>Picapedrero<\/b> (5 a 7): vas abriendo camino en el frente de cantera.<\/li>\n<li><b>Hornero<\/b> (8 o 9): tenés el oficio de los que manejaban los hornos.<\/li>\n<li><b>Archivista de la calera<\/b> (10 de 10): conocés la historia de punta a punta.<\/li>\n<\/ul>\n<p>El juego recuerda el mejor puntaje logrado en cada computadora. Cada partida es distinta, porque las piezas se eligen al azar.<\/p>\n<h2>Qué se aprende<\/h2>\n<ul>\n<li>A ubicar en el tiempo las etapas de la calera: la piedra y la leña de los primeros hornos, la llegada de los motores y la electricidad, el ferrocarril de trocha angosta y la mecanización con cintas transportadoras.<\/li>\n<li>A leer pistas en los objetos: una tecnología o un material ayudan a adivinar su época.<\/li>\n<li>A conocer el archivo: cada tarjeta es una ficha real catalogada con la norma ISAD(G).<\/li>\n<\/ul>\n<h2>Ideas para guías y docentes<\/h2>\n<ul>\n<li><b>En grupo<\/b>: proyectar el juego y votar a mano alzada antes de cada respuesta.<\/li>\n<li><b>Después de jugar<\/b>: pedir que ordenen en una línea de tiempo las piezas que más les llamaron la atención.<\/li>\n<li><b>Para conversar<\/b>: ¿qué cambió en el trabajo de la cantera entre los hornos de 1890 y la cinta transportadora de 1950?<\/li>\n<\/ul>","infobox":[["Público","Público general, desde los 10 años"],["Duración","5 minutos (10 rondas)"],["Jugadores","1 persona o un grupo que decide en conjunto"],["Datos que usa","Fecha(s) de cada ficha del archivo"]],"coords":null,"medios":[{"src":"archivos/adjuntos/juegos/antes-o-despues-1-ronda.png","imagen":true,"ext":"png"},{"src":"archivos/adjuntos/juegos/antes-o-despues-2-respuesta.png","imagen":true,"ext":"png"},{"src":"archivos/adjuntos/juegos/antes-o-despues-3-final.png","imagen":true,"ext":"png"}],"relacionados":[],"enlazado_desde":[],"resumen":"Juego de rapidez y memoria histórica: aparecen dos piezas del archivo de la calera y hay que adivinar cuál es más antigua. Las preguntas se arman solas con las fechas de las fichas, así que el juego crece a medida que se catalogan nuevas piezas.","texto":"Juego de rapidez y memoria histórica: aparecen dos piezas del archivo de la calera y hay que adivinar cuál es más antigua. Las preguntas se arman solas con las fechas de las fichas, así que el juego crece a medida que se catalogan nuevas piezas. De qué se trata La historia de la calera de Sierras Bayas abarca más de un siglo: desde los primeros hornos de cal tipo botella, a fines del siglo XIX, hasta las entrevistas a ex trabajadores realizadas en los últimos años. En este juego vas a recorrer esa historia comparando piezas del archivo: máquinas, planos, documentos, fotografías y testimonios. Cada ronda muestra dos tarjetas . Cada una tiene el título de una pieza, su categoría y una breve descripción. La pregunta es siempre la misma: ¿cuál es más antigua? Cómo se juega Leé las dos tarjetas. Fijate en las pistas: el tipo de máquina, la tecnología, las personas y los oficios que se mencionan. Hacé clic en la tarjeta que creas que es más antigua . Se revelan las fechas de las dos piezas. La correcta se marca en verde y, si te equivocaste, tu elección se marca en rojo. Leé el mensaje: te cuenta cuántos años de diferencia hay entre una y otra. Si una pieza te interesa, tocá Leer para ver su artículo completo. Pasá a la siguiente ronda con Siguiente . La partida tiene 10 rondas. Las fechas aproximadas se escriben con «c.» (circa): «c. 1925» significa «alrededor de 1925». Cuando una pieza abarca un período, como «1890-1950», el juego toma el primer año. Puntaje e insignias Cada acierto suma un punto y los aciertos seguidos forman una racha . Al terminar, según tus aciertos, recibís una insignia: Aprendiz (0 a 4 aciertos): todo archivista empezó así. Picapedrero (5 a 7): vas abriendo camino en el frente de cantera. Hornero (8 o 9): tenés el oficio de los que manejaban los hornos. Archivista de la calera (10 de 10): conocés la historia de punta a punta. El juego recuerda el mejor puntaje logrado en cada computadora. Cada partida es distinta, porque las piezas se eligen al azar. Qué se aprende A ubicar en el tiempo las etapas de la calera: la piedra y la leña de los primeros hornos, la llegada de los motores y la electricidad, el ferrocarril de trocha angosta y la mecanización con cintas transportadoras. A leer pistas en los objetos: una tecnología o un material ayudan a adivinar su época. A conocer el archivo: cada tarjeta es una ficha real catalogada con la norma ISAD(G). Ideas para guías y docentes En grupo : proyectar el juego y votar a mano alzada antes de cada respuesta. Después de jugar : pedir que ordenen en una línea de tiempo las piezas que más les llamaron la atención. Para conversar : ¿qué cambió en el trabajo de la cantera entre los hornos de 1890 y la cinta transportadora de 1950?","fechas":"","anio":null,"juego":"antes-despues"},{"id":"album-de-fotografias-del-barrio-obrero","titulo":"Álbum de fotografías del barrio obrero","categoria":"Fotografías","lead":"<b>Álbum de fotografías del barrio obrero<\/b> (1940-1965). Vida cotidiana del barrio: casas de la compañía, la escuela, fiestas patronales, partidos de fútbol del club y celebraciones familiares.","html":"<h2>Historia<\/h2><p>El barrio obrero fue construido por la compañía para alojar a los trabajadores y sus familias cerca de la planta.<\/p><h2>Procedencia<\/h2><p>Armado por una vecina del barrio a lo largo de veinticinco años.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Organización<\/h2><p>Orden cronológico aproximado, según el armado original del álbum<\/p><h2>Características físicas<\/h2><p>Hojas de cartulina negra; algunas fotos sueltas por pérdida de las esquineras<\/p><h2>Notas<\/h2><p>Antes de publicar imágenes con personas identificables se debe consultar a las familias.<\/p>","infobox":[["Tipo","Personal / Directivos"],["Fecha","1940-1965"],["Productor / autor","Familias del barrio obrero"],["Soporte","1 álbum con 38 fotografías de distintos formatos"],["Lengua","Sin texto (imagen)"]],"coords":null,"medios":[],"relacionados":["croquis-de-loteo-del-barrio-obrero","entrevista-a-vecina-del-barrio-obrero"],"enlazado_desde":[],"resumen":"Vida cotidiana del barrio: casas de la compañía, la escuela, fiestas patronales, partidos de fútbol del club y celebraciones familiares.","texto":"Vida cotidiana del barrio: casas de la compañía, la escuela, fiestas patronales, partidos de fútbol del club y celebraciones familiares. El barrio obrero fue construido por la compañía para alojar a los trabajadores y sus familias cerca de la planta. Armado por una vecina del barrio a lo largo de veinticinco años. Orden cronológico aproximado, según el armado original del álbum Hojas de cartulina negra; algunas fotos sueltas por pérdida de las esquineras Antes de publicar imágenes con personas identificables se debe consultar a las familias. Familias del barrio obrero Personal / Directivos 1940-1965 1 álbum con 38 fotografías de distintos formatos Sin texto (imagen)","fechas":"1940-1965","anio":1940},{"id":"balanza","titulo":"balanza","categoria":"Cat 1","lead":"<b>balanza<\/b> (2026).","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: in situ.<\/p><h2>Alcance y Contenido<\/h2>\n<p>detalle tecnico<\/p>\n<hr>\n<p>AGREGADO DESPUES DE COMPLETAR EL FORMULARIO<\/p>\n<p>---- SEGUNDO<\/p>\n<h3>Encabezado H3<\/h3>","infobox":[["Fecha","2026"],["Productor / autor","ccn"]],"coords":null,"medios":[],"relacionados":[],"enlazado_desde":[],"resumen":"detalle tecnico AGREGADO DESPUES DE COMPLETAR EL FORMULARIO ---- SEGUNDO","texto":"ccn 2026 Alcance y Contenido detalle tecnico AGREGADO DESPUES DE COMPLETAR EL FORMULARIO ---- SEGUNDO Encabezado H3","fechas":"2026","anio":2026},{"id":"bascula-de-plataforma-para-camiones","titulo":"Báscula de plataforma para camiones","categoria":"Maquinaria e Instalaciones","lead":"<b>Báscula de plataforma para camiones<\/b> (c. 1955). Báscula de plataforma empotrada con casilla de pesaje y romana de pesas deslizantes.","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Características físicas<\/h2><p>Plataforma de madera podrida; mecanismo de romana completo<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1955"],["Productor / autor","Fabricante nacional no identificado"],["Soporte","1 instalación / 8 fotografías digitales JPG"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":[],"enlazado_desde":[],"resumen":"Báscula de plataforma empotrada con casilla de pesaje y romana de pesas deslizantes.","texto":"Báscula de plataforma empotrada con casilla de pesaje y romana de pesas deslizantes. Plataforma de madera podrida; mecanismo de romana completo Fabricante nacional no identificado Elemento industrial / Maquinaria c. 1955 1 instalación / 8 fotografías digitales JPG Español (es)","fechas":"c. 1955","anio":1955},{"id":"bateria-de-hornos-de-cal-tipo-botella","titulo":"Batería de hornos de cal tipo botella","categoria":"Maquinaria e Instalaciones","lead":"<b>Batería de hornos de cal tipo botella<\/b> (1890-1950). Conjunto de cuatro hornos de mampostería de piedra caliza adosados a la barranca, con bocas de carga superiores y bocas de descarga al pie.","html":"<h2>Historia<\/h2><p>Primeros hornos de la calera; funcionaron con leña y luego con carbón hasta su reemplazo por hornos verticales.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Organización<\/h2><p>Numerados de norte a sur (H1 a H4)<\/p><h2>Características físicas<\/h2><p>H3 con derrumbe parcial de la bóveda; vegetación sobre las coronas<\/p><h2>Notas<\/h2><p>Se recomienda relevamiento con dron para el registro de las coronas.<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","1890-1950"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","4 hornos in situ / 32 fotografías digitales JPG"]],"coords":null,"medios":[],"relacionados":["manual-de-operacion-de-horno-de-calcinacion-vertical"],"enlazado_desde":["retrato-grupal-de-operarios-de-la-bateria-de-hornos","plano-general-de-la-planta-calera","corte-transversal-de-horno-de-cal-tipo-botella","vista-panoramica-de-la-planta-calera-desde-la-cantera","hornos-de-cal-tipo-botella-en-plena-produccion","relevamiento-fotografico-actual-de-las-ruinas-de-los-hornos"],"resumen":"Conjunto de cuatro hornos de mampostería de piedra caliza adosados a la barranca, con bocas de carga superiores y bocas de descarga al pie.","texto":"Conjunto de cuatro hornos de mampostería de piedra caliza adosados a la barranca, con bocas de carga superiores y bocas de descarga al pie. Primeros hornos de la calera; funcionaron con leña y luego con carbón hasta su reemplazo por hornos verticales. Numerados de norte a sur (H1 a H4) H3 con derrumbe parcial de la bóveda; vegetación sobre las coronas Se recomienda relevamiento con dron para el registro de las coronas. Compañía Calera Sierras Bayas Elemento industrial / Maquinaria 1890-1950 4 hornos in situ / 32 fotografías digitales JPG","fechas":"1890-1950","anio":1890},{"id":"cinta-transportadora-cantera-acopio","titulo":"Cinta transportadora cantera–acopio","categoria":"Maquinaria e Instalaciones","lead":"<b>Cinta transportadora cantera–acopio<\/b> (c. 1950). Estructura metálica reticulada con rodillos, tambor motriz y tensor; la banda de goma no se conserva.","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Características físicas<\/h2><p>Estructura en pie en 180 m; tramo final colapsado<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1950"],["Productor / autor","Oficina técnica de la planta"],["Soporte","Instalación lineal de 240 m / 21 fotografías digitales JPG"]],"coords":[-36.93,-60.162],"medios":[],"relacionados":["croquis-de-instalacion-de-cinta-transportadora"],"enlazado_desde":[],"resumen":"Estructura metálica reticulada con rodillos, tambor motriz y tensor; la banda de goma no se conserva.","texto":"Estructura metálica reticulada con rodillos, tambor motriz y tensor; la banda de goma no se conserva. Estructura en pie en 180 m; tramo final colapsado Oficina técnica de la planta Elemento industrial / Maquinaria c. 1950 Instalación lineal de 240 m / 21 fotografías digitales JPG","fechas":"c. 1950","anio":1950},{"id":"compresor-de-aire-para-perforadoras-de-cantera","titulo":"Compresor de aire para perforadoras de cantera","categoria":"Maquinaria e Instalaciones","lead":"<b>Compresor de aire para perforadoras de cantera<\/b> (c. 1938). Compresor de dos etapas con pulmón de aire vertical y red de cañerías hacia la cantera.","html":"<h2>Historia<\/h2><p>Proveía aire comprimido a los martillos perforadores para la voladura del frente de cantera.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Características físicas<\/h2><p>Completo; pulmón con perforaciones por corrosión<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1938"],["Productor / autor","Fabricante no identificado"],["Soporte","1 objeto in situ / 10 fotografías digitales JPG"],["Lengua","Placa en inglés (en)"]],"coords":null,"medios":[],"relacionados":["motor-diesel-estacionario-de-un-cilindro"],"enlazado_desde":[],"resumen":"Compresor de dos etapas con pulmón de aire vertical y red de cañerías hacia la cantera.","texto":"Compresor de dos etapas con pulmón de aire vertical y red de cañerías hacia la cantera. Proveía aire comprimido a los martillos perforadores para la voladura del frente de cantera. Completo; pulmón con perforaciones por corrosión Fabricante no identificado Elemento industrial / Maquinaria c. 1938 1 objeto in situ / 10 fotografías digitales JPG Placa en inglés (en)","fechas":"c. 1938","anio":1938},{"id":"corte-transversal-de-horno-de-cal-tipo-botella","titulo":"Corte transversal de horno de cal tipo botella","categoria":"Planos y Cartografía","lead":"<b>Corte transversal de horno de cal tipo botella<\/b> (c. 1905). Corte acotado con espesores de muro, revestimiento refractario, boca de carga y parrilla de descarga. Escala 1:50.","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Tinta china sobre papel tela; buen estado<\/p>","infobox":[["Tipo","Cartografía / Plano"],["Fecha","c. 1905"],["Productor / autor","Ingeniero de la compañía (firma ilegible)"],["Soporte","1 plano / papel tela 50x70 cm"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["bateria-de-hornos-de-cal-tipo-botella","manual-de-operacion-de-horno-de-calcinacion-vertical"],"enlazado_desde":["hornos-de-cal-tipo-botella-en-plena-produccion"],"resumen":"Corte acotado con espesores de muro, revestimiento refractario, boca de carga y parrilla de descarga. Escala 1:50.","texto":"Corte acotado con espesores de muro, revestimiento refractario, boca de carga y parrilla de descarga. Escala 1:50. Tinta china sobre papel tela; buen estado Ingeniero de la compañía (firma ilegible) Cartografía / Plano c. 1905 1 plano / papel tela 50x70 cm Español (es)","fechas":"c. 1905","anio":1905},{"id":"credencial-de-ingreso-a-planta-de-un-operario-de-usina","titulo":"Credencial de ingreso a planta de un operario de usina","categoria":"Personal y Directivos","lead":"<b>Credencial de ingreso a planta de un operario de usina<\/b> (1952). Credencial numerada con fotografía, sección (Usina), firma del jefe de personal y sello de la compañía.","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Cartón con desgaste por uso; fotografía bien conservada<\/p><h2>Notas<\/h2><p>Se omite el nombre del titular en la descripción por tratarse de datos personales.<\/p>","infobox":[["Tipo","Personal / Directivos"],["Fecha","1952"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","1 credencial de cartón 7x10 cm con fotografía / TIFF 600 dpi"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["usina-electrica-grupo-electrogeno-y-tablero"],"enlazado_desde":["entrevista-a-ex-operario-de-la-usina-electrica"],"resumen":"Credencial numerada con fotografía, sección (Usina), firma del jefe de personal y sello de la compañía.","texto":"Credencial numerada con fotografía, sección (Usina), firma del jefe de personal y sello de la compañía. Cartón con desgaste por uso; fotografía bien conservada Se omite el nombre del titular en la descripción por tratarse de datos personales. Compañía Calera Sierras Bayas Personal / Directivos 1952 1 credencial de cartón 7x10 cm con fotografía / TIFF 600 dpi Español (es)","fechas":"1952","anio":1952},{"id":"croquis-de-instalacion-de-cinta-transportadora","titulo":"Croquis de instalación de cinta transportadora","categoria":"Documentos Técnicos","lead":"<b>Croquis de instalación de cinta transportadora<\/b> (c. 1950). Croquis acotado del recorrido de la cinta entre la cantera y la playa de acopio, con la ubicación de rodillos y tensores.","html":"<h2>Procedencia<\/h2><p>Encontrado plegado dentro de un expediente de compras.<\/p><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Características físicas<\/h2><p>Papel vegetal con roturas en los pliegues; requiere visor HD<\/p>","infobox":[["Tipo","Documento técnico"],["Fecha","c. 1950"],["Productor / autor","Oficina técnica de la planta"],["Soporte","1 hoja / papel vegetal 70x50 cm"],["Lengua","Español (es)"]],"coords":[-36.93,-60.16],"medios":[],"relacionados":[],"enlazado_desde":["cinta-transportadora-cantera-acopio"],"resumen":"Croquis acotado del recorrido de la cinta entre la cantera y la playa de acopio, con la ubicación de rodillos y tensores.","texto":"Croquis acotado del recorrido de la cinta entre la cantera y la playa de acopio, con la ubicación de rodillos y tensores. Encontrado plegado dentro de un expediente de compras. Papel vegetal con roturas en los pliegues; requiere visor HD Oficina técnica de la planta Documento técnico c. 1950 1 hoja / papel vegetal 70x50 cm Español (es)","fechas":"c. 1950","anio":1950},{"id":"croquis-de-loteo-del-barrio-obrero","titulo":"Croquis de loteo del barrio obrero","categoria":"Planos y Cartografía","lead":"<b>Croquis de loteo del barrio obrero<\/b> (c. 1920). Croquis a mano alzada con manzanas, lotes numerados, viviendas tipo, almacén de ramos generales y escuela.","html":"<h2>Historia<\/h2><p>La compañía construyó viviendas para su personal en terrenos cercanos a la planta.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Lápiz y tinta; manchas de humedad en el margen inferior<\/p>","infobox":[["Tipo","Cartografía / Plano"],["Fecha","c. 1920"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","1 croquis / papel 40x55 cm"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["entrevista-a-vecina-del-barrio-obrero"],"enlazado_desde":["album-de-fotografias-del-barrio-obrero"],"resumen":"Croquis a mano alzada con manzanas, lotes numerados, viviendas tipo, almacén de ramos generales y escuela.","texto":"Croquis a mano alzada con manzanas, lotes numerados, viviendas tipo, almacén de ramos generales y escuela. La compañía construyó viviendas para su personal en terrenos cercanos a la planta. Lápiz y tinta; manchas de humedad en el margen inferior Compañía Calera Sierras Bayas Cartografía / Plano c. 1920 1 croquis / papel 40x55 cm Español (es)","fechas":"c. 1920","anio":1920},{"id":"cuadrilla-de-picapedreros-en-el-frente-de-cantera","titulo":"Cuadrilla de picapedreros en el frente de cantera","categoria":"Fotografías","lead":"<b>Cuadrilla de picapedreros en el frente de cantera<\/b> (c. 1948). Doce trabajadores posan con mazas, barretas y cuñas sobre bloques de piedra recién arrancados. Detrás se ve una vagoneta sobre la vía de cantera.","html":"<h2>Historia<\/h2><p>Los picapedreros trabajaban en cuadrillas a destajo, arrancando y fraccionando la piedra caliza a mano.<\/p><h2>Procedencia<\/h2><p>Conservada por la familia de uno de los trabajadores retratados.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Borde dentado; pliegue diagonal que no afecta a los rostros<\/p><h2>Notas<\/h2><p>La familia donante identificó a tres de los trabajadores; los nombres se registran en el inventario interno.<\/p>","infobox":[["Tipo","Personal / Directivos"],["Fecha","c. 1948"],["Productor / autor","Autor desconocido"],["Soporte","1 copia fotográfica 9x12 cm"],["Lengua","Sin texto (imagen)"]],"coords":null,"medios":[],"relacionados":["entrevista-a-ex-picapedrero-de-cantera","libreta-de-jornales-de-la-cuadrilla-de-cantera","vagonetas-volcadoras-de-cantera"],"enlazado_desde":[],"resumen":"Doce trabajadores posan con mazas, barretas y cuñas sobre bloques de piedra recién arrancados. Detrás se ve una vagoneta sobre la vía de cantera.","texto":"Doce trabajadores posan con mazas, barretas y cuñas sobre bloques de piedra recién arrancados. Detrás se ve una vagoneta sobre la vía de cantera. Los picapedreros trabajaban en cuadrillas a destajo, arrancando y fraccionando la piedra caliza a mano. Conservada por la familia de uno de los trabajadores retratados. Borde dentado; pliegue diagonal que no afecta a los rostros La familia donante identificó a tres de los trabajadores; los nombres se registran en el inventario interno. Autor desconocido Personal / Directivos c. 1948 1 copia fotográfica 9x12 cm Sin texto (imagen)","fechas":"c. 1948","anio":1948},{"id":"directorio-y-personal-jerarquico-en-la-inauguracion-de-la-usina","titulo":"Directorio y personal jerárquico en la inauguración de la usina","categoria":"Personal y Directivos","lead":"<b>Directorio y personal jerárquico en la inauguración de la usina<\/b> (1941). Directivos, ingenieros y capataces frente al tablero de la usina recién instalada. Se observan banderas y una cinta inaugural.","html":"<h2>Historia<\/h2><p>Registro del acto de inauguración de la usina eléctrica de la planta.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Montada sobre cartón con sello seco del estudio; buen estado<\/p><h2>Notas<\/h2><p>Se busca identificar a las personas mediante entrevistas a ex trabajadores.<\/p>","infobox":[["Tipo","Personal / Directivos"],["Fecha","1941"],["Productor / autor","Estudio fotográfico de Olavarría (sello parcialmente ilegible)"],["Soporte","1 fotografía B/N 24x30 cm / TIFF 600 dpi"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["usina-electrica-grupo-electrogeno-y-tablero","libro-de-mantenimiento-de-la-usina-electrica"],"enlazado_desde":[],"resumen":"Directivos, ingenieros y capataces frente al tablero de la usina recién instalada. Se observan banderas y una cinta inaugural.","texto":"Directivos, ingenieros y capataces frente al tablero de la usina recién instalada. Se observan banderas y una cinta inaugural. Registro del acto de inauguración de la usina eléctrica de la planta. Montada sobre cartón con sello seco del estudio; buen estado Se busca identificar a las personas mediante entrevistas a ex trabajadores. Estudio fotográfico de Olavarría (sello parcialmente ilegible) Personal / Directivos 1941 1 fotografía B/N 24x30 cm / TIFF 600 dpi Español (es)","fechas":"1941","anio":1941},{"id":"entrevista-a-ex-operario-de-la-usina-electrica","titulo":"Entrevista a ex operario de la usina eléctrica","categoria":"Entrevistas Orales","lead":"<b>Entrevista a ex operario de la usina eléctrica<\/b> (2025). Describe el arranque del grupo electrógeno, la lectura del tablero, los cortes de luz en el barrio y el mantenimiento de los motores.","html":"<h2>Historia<\/h2><p>Ingresó a la usina como ayudante en 1950 y llegó a encargado de turno.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: entrevista realizada por el equipo de relevamiento.<\/p><h2>Características físicas<\/h2><p>Video Full HD grabado in situ en la usina<\/p><h2>Notas<\/h2><p>Durante la entrevista recorre el edificio y señala el uso de cada instrumento.<\/p>","infobox":[["Tipo","Testimonio / Archivo oral"],["Fecha","2025"],["Productor / autor","Laboratorio 3 — CREA"],["Soporte","1 registro de video MP4, 48 min / transcripción de 19 páginas"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["usina-electrica-grupo-electrogeno-y-tablero","libro-de-mantenimiento-de-la-usina-electrica","credencial-de-ingreso-a-planta-de-un-operario-de-usina"],"enlazado_desde":["interior-de-la-usina-electrica-con-el-grupo-electrogeno"],"resumen":"Describe el arranque del grupo electrógeno, la lectura del tablero, los cortes de luz en el barrio y el mantenimiento de los motores.","texto":"Describe el arranque del grupo electrógeno, la lectura del tablero, los cortes de luz en el barrio y el mantenimiento de los motores. Ingresó a la usina como ayudante en 1950 y llegó a encargado de turno. Video Full HD grabado in situ en la usina Durante la entrevista recorre el edificio y señala el uso de cada instrumento. Laboratorio 3 — CREA Testimonio / Archivo oral 2025 1 registro de video MP4, 48 min / transcripción de 19 páginas Español (es)","fechas":"2025","anio":2025},{"id":"entrevista-a-ex-picapedrero-de-cantera","titulo":"Entrevista a ex picapedrero de cantera","categoria":"Entrevistas Orales","lead":"<b>Entrevista a ex picapedrero de cantera<\/b> (2025). Relata el trabajo en el frente de cantera, el uso de explosivos, el arrastre de vagonetas y la organización de las cuadrillas.","html":"<h2>Historia<\/h2><p>Trabajó en la cantera entre 1946 y 1972, primero como peón y luego como picapedrero.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: entrevista realizada por el equipo de relevamiento.<\/p><h2>Características físicas<\/h2><p>Audio con ruido de fondo leve; requiere reproductor de audio<\/p><h2>Notas<\/h2><p>El entrevistado pidió que no se publique su nombre completo.<\/p>","infobox":[["Tipo","Testimonio / Archivo oral"],["Fecha","2025"],["Productor / autor","Laboratorio 3 — CREA"],["Soporte","1 registro de audio WAV, 1 h 12 min / transcripción de 28 páginas"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["libreta-de-jornales-de-la-cuadrilla-de-cantera","vagonetas-volcadoras-de-cantera"],"enlazado_desde":["cuadrilla-de-picapedreros-en-el-frente-de-cantera"],"resumen":"Relata el trabajo en el frente de cantera, el uso de explosivos, el arrastre de vagonetas y la organización de las cuadrillas.","texto":"Relata el trabajo en el frente de cantera, el uso de explosivos, el arrastre de vagonetas y la organización de las cuadrillas. Trabajó en la cantera entre 1946 y 1972, primero como peón y luego como picapedrero. Audio con ruido de fondo leve; requiere reproductor de audio El entrevistado pidió que no se publique su nombre completo. Laboratorio 3 — CREA Testimonio / Archivo oral 2025 1 registro de audio WAV, 1 h 12 min / transcripción de 28 páginas Español (es)","fechas":"2025","anio":2025},{"id":"entrevista-a-vecina-del-barrio-obrero","titulo":"Entrevista a vecina del barrio obrero","categoria":"Entrevistas Orales","lead":"<b>Entrevista a vecina del barrio obrero<\/b> (2026). Vida cotidiana en el barrio: la escuela, el almacén, las fiestas de la compañía, la sirena de los turnos y el polvo de cal.","html":"<h2>Historia<\/h2><p>Hija de un hornero; vivió en el barrio obrero desde su nacimiento hasta 1975.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: entrevista realizada por el equipo de relevamiento.<\/p><h2>Características físicas<\/h2><p>Audio de buena calidad<\/p>","infobox":[["Tipo","Testimonio / Archivo oral"],["Fecha","2026"],["Productor / autor","Laboratorio 3 — CREA"],["Soporte","1 registro de audio WAV, 55 min / transcripción de 22 páginas"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["croquis-de-loteo-del-barrio-obrero","retrato-grupal-de-operarios-de-la-bateria-de-hornos"],"enlazado_desde":["album-de-fotografias-del-barrio-obrero"],"resumen":"Vida cotidiana en el barrio: la escuela, el almacén, las fiestas de la compañía, la sirena de los turnos y el polvo de cal.","texto":"Vida cotidiana en el barrio: la escuela, el almacén, las fiestas de la compañía, la sirena de los turnos y el polvo de cal. Hija de un hornero; vivió en el barrio obrero desde su nacimiento hasta 1975. Audio de buena calidad Laboratorio 3 — CREA Testimonio / Archivo oral 2026 1 registro de audio WAV, 55 min / transcripción de 22 páginas Español (es)","fechas":"2026","anio":2026},{"id":"entrevista-grupal-a-ex-trabajadores-del-taller-mecanico","titulo":"Entrevista grupal a ex trabajadores del taller mecánico","categoria":"Entrevistas Orales","lead":"<b>Entrevista grupal a ex trabajadores del taller mecánico<\/b> (2026). Fabricación de repuestos, uso del torno y la fragua, aprendizaje del oficio y relación con otras secciones de la planta.","html":"<h2>Historia<\/h2><p>Tres ex trabajadores del taller (tornero, herrero y aprendiz) que coincidieron entre 1958 y 1970.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: entrevista realizada por el equipo de relevamiento.<\/p><h2>Organización<\/h2><p>Segmentada por temas en el índice<\/p><h2>Características físicas<\/h2><p>Video con dos cámaras; audio con micrófonos individuales<\/p><h2>Notas<\/h2><p>Se registraron además 40 fotografías del herramental señalado por los entrevistados.<\/p>","infobox":[["Tipo","Testimonio / Archivo oral"],["Fecha","2026"],["Productor / autor","Laboratorio 3 — CREA"],["Soporte","1 registro de video MP4, 1 h 30 min / transcripción de 34 páginas"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["taller-mecanico-torno-paralelo-y-fragua"],"enlazado_desde":[],"resumen":"Fabricación de repuestos, uso del torno y la fragua, aprendizaje del oficio y relación con otras secciones de la planta.","texto":"Fabricación de repuestos, uso del torno y la fragua, aprendizaje del oficio y relación con otras secciones de la planta. Tres ex trabajadores del taller (tornero, herrero y aprendiz) que coincidieron entre 1958 y 1970. Segmentada por temas en el índice Video con dos cámaras; audio con micrófonos individuales Se registraron además 40 fotografías del herramental señalado por los entrevistados. Laboratorio 3 — CREA Testimonio / Archivo oral 2026 1 registro de video MP4, 1 h 30 min / transcripción de 34 páginas Español (es)","fechas":"2026","anio":2026},{"id":"especificacion-tecnica-de-trituradora-de-mandibulas","titulo":"Especificación técnica de trituradora de mandíbulas","categoria":"Documentos Técnicos","lead":"<b>Especificación técnica de trituradora de mandíbulas<\/b> (1928). Folleto comercial con dimensiones, capacidad de trituración por hora, potencia requerida y despiece de la máquina.","html":"<h2>Procedencia<\/h2><p>Acompañaba la documentación de compra de la trituradora principal.<\/p><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Características físicas<\/h2><p>Papel quebradizo con dobleces; ilustraciones litografiadas<\/p><h2>Notas<\/h2><p>Sello de importador en la contratapa, parcialmente ilegible.<\/p>","infobox":[["Tipo","Documento técnico"],["Fecha","1928"],["Productor / autor","Proveedor de maquinaria no identificado"],["Soporte","1 folleto de 12 páginas / papel ilustrado"],["Lengua","Alemán (de), anotaciones en español (es)"]],"coords":null,"medios":[],"relacionados":[],"enlazado_desde":["trituradora-de-mandibulas-principal"],"resumen":"Folleto comercial con dimensiones, capacidad de trituración por hora, potencia requerida y despiece de la máquina.","texto":"Folleto comercial con dimensiones, capacidad de trituración por hora, potencia requerida y despiece de la máquina. Acompañaba la documentación de compra de la trituradora principal. Papel quebradizo con dobleces; ilustraciones litografiadas Sello de importador en la contratapa, parcialmente ilegible. Proveedor de maquinaria no identificado Documento técnico 1928 1 folleto de 12 páginas / papel ilustrado Alemán (de), anotaciones en español (es)","fechas":"1928","anio":1928},{"id":"hornos-de-cal-tipo-botella-en-plena-produccion","titulo":"Hornos de cal tipo botella en plena producción","categoria":"Fotografías","lead":"<b>Hornos de cal tipo botella en plena producción<\/b> (c. 1930). Vista frontal de los cuatro hornos tipo botella con operarios en las bocas de descarga y carretillas cargadas de cal viva.","html":"<h2>Procedencia<\/h2><p>Pegada en una carpeta de presentación comercial de la compañía.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Leve espejado de plata en los bordes; restos de adhesivo en el reverso<\/p><h2>Notas<\/h2><p>En el reverso, a lápiz: «Hornos — temporada 1930».<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1930"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","1 copia fotográfica en gelatina de plata 18x24 cm"],["Lengua","Sin texto (imagen)"]],"coords":null,"medios":[],"relacionados":["bateria-de-hornos-de-cal-tipo-botella","corte-transversal-de-horno-de-cal-tipo-botella","retrato-grupal-de-operarios-de-la-bateria-de-hornos"],"enlazado_desde":["relevamiento-fotografico-actual-de-las-ruinas-de-los-hornos"],"resumen":"Vista frontal de los cuatro hornos tipo botella con operarios en las bocas de descarga y carretillas cargadas de cal viva.","texto":"Vista frontal de los cuatro hornos tipo botella con operarios en las bocas de descarga y carretillas cargadas de cal viva. Pegada en una carpeta de presentación comercial de la compañía. Leve espejado de plata en los bordes; restos de adhesivo en el reverso En el reverso, a lápiz: «Hornos — temporada 1930». Compañía Calera Sierras Bayas Elemento industrial / Maquinaria c. 1930 1 copia fotográfica en gelatina de plata 18x24 cm Sin texto (imagen)","fechas":"c. 1930","anio":1930},{"id":"interior-de-la-usina-electrica-con-el-grupo-electrogeno","titulo":"Interior de la usina eléctrica con el grupo electrógeno","categoria":"Fotografías","lead":"<b>Interior de la usina eléctrica con el grupo electrógeno<\/b> (1952). Sala de máquinas de la usina: el grupo electrógeno, el tablero de mármol con sus instrumentos y un operario anotando lecturas.","html":"<h2>Procedencia<\/h2><p>Incluida en el libro de mantenimiento de la usina, entre las hojas de 1952.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Buen estado general; leve amarillamiento<\/p><h2>Notas<\/h2><p>Fecha tomada de la hoja del libro donde estaba intercalada.<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","1952"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","1 copia fotográfica 13x18 cm"],["Lengua","Sin texto (imagen)"]],"coords":null,"medios":[],"relacionados":["usina-electrica-grupo-electrogeno-y-tablero","libro-de-mantenimiento-de-la-usina-electrica","entrevista-a-ex-operario-de-la-usina-electrica"],"enlazado_desde":[],"resumen":"Sala de máquinas de la usina: el grupo electrógeno, el tablero de mármol con sus instrumentos y un operario anotando lecturas.","texto":"Sala de máquinas de la usina: el grupo electrógeno, el tablero de mármol con sus instrumentos y un operario anotando lecturas. Incluida en el libro de mantenimiento de la usina, entre las hojas de 1952. Buen estado general; leve amarillamiento Fecha tomada de la hoja del libro donde estaba intercalada. Compañía Calera Sierras Bayas Elemento industrial / Maquinaria 1952 1 copia fotográfica 13x18 cm Sin texto (imagen)","fechas":"1952","anio":1952},{"id":"libreta-de-jornales-de-la-cuadrilla-de-cantera","titulo":"Libreta de jornales de la cuadrilla de cantera","categoria":"Personal y Directivos","lead":"<b>Libreta de jornales de la cuadrilla de cantera<\/b> (1948-1949). Registro semanal de jornales, horas extra y adelantos de sueldo de una cuadrilla de entre 8 y 12 picapedreros.","html":"<h2>Procedencia<\/h2><p>Guardada por la familia del capataz junto con otros papeles personales.<\/p><p>Forma de ingreso: comodato.<\/p><h2>Organización<\/h2><p>Cronológica por semana<\/p><h2>Características físicas<\/h2><p>Tapas de cartón deterioradas; tinta y lápiz<\/p>","infobox":[["Tipo","Personal / Directivos"],["Fecha","1948-1949"],["Productor / autor","Capataz de cantera"],["Soporte","1 libreta manuscrita, 64 fojas / papel rayado"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["entrevista-a-ex-picapedrero-de-cantera"],"enlazado_desde":["cuadrilla-de-picapedreros-en-el-frente-de-cantera"],"resumen":"Registro semanal de jornales, horas extra y adelantos de sueldo de una cuadrilla de entre 8 y 12 picapedreros.","texto":"Registro semanal de jornales, horas extra y adelantos de sueldo de una cuadrilla de entre 8 y 12 picapedreros. Guardada por la familia del capataz junto con otros papeles personales. Cronológica por semana Tapas de cartón deterioradas; tinta y lápiz Capataz de cantera Personal / Directivos 1948-1949 1 libreta manuscrita, 64 fojas / papel rayado Español (es)","fechas":"1948-1949","anio":1948},{"id":"libro-de-mantenimiento-de-la-usina-electrica","titulo":"Libro de mantenimiento de la usina eléctrica","categoria":"Documentos Técnicos","lead":"<b>Libro de mantenimiento de la usina eléctrica<\/b> (1941-1958). Asientos de reparaciones, cambios de piezas, horas de marcha de los motores y novedades de cada turno.","html":"<h2>Historia<\/h2><p>La usina abastecía de energía a los hornos, a la trituradora y al alumbrado del barrio obrero.<\/p><h2>Procedencia<\/h2><p>Conservado por un ex electricista de la planta hasta su donación.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Organización<\/h2><p>Cronológica<\/p><h2>Características físicas<\/h2><p>Encuadernación de tela con manchas de aceite; buen estado general<\/p><h2>Bibliografía<\/h2><p>Citado en un trabajo final sobre patrimonio industrial (2025)<\/p>","infobox":[["Tipo","Documento técnico"],["Fecha","1941-1958"],["Productor / autor","Sección Usina, Compañía Calera Sierras Bayas"],["Soporte","1 libro manuscrito, 180 fojas / papel rayado"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["planillas-de-produccion-diaria-de-cal-viva"],"enlazado_desde":["usina-electrica-grupo-electrogeno-y-tablero","directorio-y-personal-jerarquico-en-la-inauguracion-de-la-usina","entrevista-a-ex-operario-de-la-usina-electrica","interior-de-la-usina-electrica-con-el-grupo-electrogeno"],"resumen":"Asientos de reparaciones, cambios de piezas, horas de marcha de los motores y novedades de cada turno.","texto":"Asientos de reparaciones, cambios de piezas, horas de marcha de los motores y novedades de cada turno. La usina abastecía de energía a los hornos, a la trituradora y al alumbrado del barrio obrero. Conservado por un ex electricista de la planta hasta su donación. Cronológica Encuadernación de tela con manchas de aceite; buen estado general Sección Usina, Compañía Calera Sierras Bayas Documento técnico 1941-1958 1 libro manuscrito, 180 fojas / papel rayado Español (es) Citado en un trabajo final sobre patrimonio industrial (2025)","fechas":"1941-1958","anio":1941},{"id":"locomotora-de-trocha-angosta-para-vagonetas","titulo":"Locomotora de trocha angosta para vagonetas","categoria":"Maquinaria e Instalaciones","lead":"<b>Locomotora de trocha angosta para vagonetas<\/b> (c. 1935). Locomotora a nafta de trocha 600 mm utilizada para el arrastre de vagonetas de piedra desde el frente de cantera.","html":"<h2>Procedencia<\/h2><p>Retirada de la cantera en los años 60 y guardada en el galpón de mantenimiento.<\/p><p>Forma de ingreso: comodato.<\/p><h2>Características físicas<\/h2><p>Sin motor; chasis, cabina y ruedas completos<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1935"],["Productor / autor","Fabricante no identificado"],["Soporte","1 objeto / 12 fotografías digitales JPG"]],"coords":null,"medios":[],"relacionados":["vagonetas-volcadoras-de-cantera"],"enlazado_desde":["plano-de-vias-y-desvios-de-trocha-angosta","locomotora-y-tren-de-vagonetas-en-el-desvio-a-la-planta"],"resumen":"Locomotora a nafta de trocha 600 mm utilizada para el arrastre de vagonetas de piedra desde el frente de cantera.","texto":"Locomotora a nafta de trocha 600 mm utilizada para el arrastre de vagonetas de piedra desde el frente de cantera. Retirada de la cantera en los años 60 y guardada en el galpón de mantenimiento. Sin motor; chasis, cabina y ruedas completos Fabricante no identificado Elemento industrial / Maquinaria c. 1935 1 objeto / 12 fotografías digitales JPG","fechas":"c. 1935","anio":1935},{"id":"locomotora-y-tren-de-vagonetas-en-el-desvio-a-la-planta","titulo":"Locomotora y tren de vagonetas en el desvío a la planta","categoria":"Fotografías","lead":"<b>Locomotora y tren de vagonetas en el desvío a la planta<\/b> (c. 1935). La locomotora de trocha angosta arrastra una formación de ocho vagonetas cargadas de piedra en el desvío que conducía a la trituradora.","html":"<h2>Procedencia<\/h2><p>Hallado junto a los planos de vías en la oficina técnica.<\/p><p>Forma de ingreso: transferencia institucional.<\/p><h2>Características físicas<\/h2><p>Negativo con rayas superficiales leves<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1935"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","1 negativo flexible 6x9 cm / copia digital TIFF"],["Lengua","Sin texto (imagen)"]],"coords":null,"medios":[],"relacionados":["locomotora-de-trocha-angosta-para-vagonetas","vagonetas-volcadoras-de-cantera","plano-de-vias-y-desvios-de-trocha-angosta"],"enlazado_desde":[],"resumen":"La locomotora de trocha angosta arrastra una formación de ocho vagonetas cargadas de piedra en el desvío que conducía a la trituradora.","texto":"La locomotora de trocha angosta arrastra una formación de ocho vagonetas cargadas de piedra en el desvío que conducía a la trituradora. Hallado junto a los planos de vías en la oficina técnica. Negativo con rayas superficiales leves Compañía Calera Sierras Bayas Elemento industrial / Maquinaria c. 1935 1 negativo flexible 6x9 cm / copia digital TIFF Sin texto (imagen)","fechas":"c. 1935","anio":1935},{"id":"manual-de-operacion-de-horno-de-calcinacion-vertical","titulo":"Manual de operación de horno de calcinación vertical","categoria":"Documentos Técnicos","lead":"<b>Manual de operación de horno de calcinación vertical<\/b> (c. 1912). Instrucciones de carga del horno, tiempos de cocción según el tipo de piedra y procedimientos de descarga. Incluye tablas de temperatura manuscritas.","html":"<h2>Historia<\/h2><p>Establecimiento calero dedicado a la extracción de piedra caliza y a la producción de cal viva para la construcción.<\/p><h2>Procedencia<\/h2><p>Hallado en el depósito de la oficina técnica durante una limpieza en 1998.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Organización<\/h2><p>Por capítulos numerados<\/p><h2>Características físicas<\/h2><p>Papel acidificado con manchas de óxido en las grapas; lomo deteriorado<\/p><h2>Notas<\/h2><p>Algunas páginas tienen anotaciones a lápiz de un operario.<\/p>","infobox":[["Tipo","Documento técnico"],["Fecha","c. 1912"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","1 cuadernillo encuadernado, 48 fojas / papel"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["planillas-de-produccion-diaria-de-cal-viva"],"enlazado_desde":["bateria-de-hornos-de-cal-tipo-botella","corte-transversal-de-horno-de-cal-tipo-botella"],"resumen":"Instrucciones de carga del horno, tiempos de cocción según el tipo de piedra y procedimientos de descarga. Incluye tablas de temperatura manuscritas.","texto":"Instrucciones de carga del horno, tiempos de cocción según el tipo de piedra y procedimientos de descarga. Incluye tablas de temperatura manuscritas. Establecimiento calero dedicado a la extracción de piedra caliza y a la producción de cal viva para la construcción. Hallado en el depósito de la oficina técnica durante una limpieza en 1998. Por capítulos numerados Papel acidificado con manchas de óxido en las grapas; lomo deteriorado Algunas páginas tienen anotaciones a lápiz de un operario. Compañía Calera Sierras Bayas Documento técnico c. 1912 1 cuadernillo encuadernado, 48 fojas / papel Español (es)","fechas":"c. 1912","anio":1912},{"id":"motor-diesel-estacionario-de-un-cilindro","titulo":"Motor diésel estacionario de un cilindro","categoria":"Maquinaria e Instalaciones","lead":"<b>Motor diésel estacionario de un cilindro<\/b> (c. 1928). Motor horizontal de un cilindro con volante doble, bancada de hierro fundido y sistema de arranque por aire comprimido.","html":"<h2>Historia<\/h2><p>Accionaba la línea de ejes de la sala de molienda antes de la electrificación de la planta.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Características físicas<\/h2><p>Corrosión superficial generalizada; faltan el regulador y la bomba de inyección<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1928"],["Productor / autor","Fabricante europeo no identificado"],["Soporte","1 objeto in situ / 14 fotografías digitales JPG"],["Lengua","Placa de fabricante en alemán (de)"]],"coords":[-36.932,-60.165],"medios":[],"relacionados":["usina-electrica-grupo-electrogeno-y-tablero"],"enlazado_desde":["compresor-de-aire-para-perforadoras-de-cantera"],"resumen":"Motor horizontal de un cilindro con volante doble, bancada de hierro fundido y sistema de arranque por aire comprimido.","texto":"Motor horizontal de un cilindro con volante doble, bancada de hierro fundido y sistema de arranque por aire comprimido. Accionaba la línea de ejes de la sala de molienda antes de la electrificación de la planta. Corrosión superficial generalizada; faltan el regulador y la bomba de inyección Fabricante europeo no identificado Elemento industrial / Maquinaria c. 1928 1 objeto in situ / 14 fotografías digitales JPG Placa de fabricante en alemán (de)","fechas":"c. 1928","anio":1928},{"id":"pase","titulo":"pase","categoria":"Cat 2","lead":"<b>pase<\/b> (2026).","html":"","infobox":[["Tipo","Documento técnico"],["Fecha","2026"],["Productor / autor","tesla"],["Soporte","imagen"]],"coords":null,"medios":[{"src":"archivos/adjuntos/cat_2/boarding-pass-Diego-Arreceygor.jpeg","imagen":true,"ext":"jpeg"}],"relacionados":[],"enlazado_desde":[],"resumen":"Documento técnico","texto":"tesla Documento técnico 2026 imagen","fechas":"2026","anio":2026},{"id":"planillas-de-produccion-diaria-de-cal-viva","titulo":"Planillas de producción diaria de cal viva","categoria":"Documentos Técnicos","lead":"<b>Planillas de producción diaria de cal viva<\/b> (1934-1936). Registro diario de toneladas producidas por horno, consumo de combustible y cantidad de operarios por turno.","html":"<h2>Procedencia<\/h2><p>Formaban parte de un bibliorato de la sección contaduría.<\/p><p>Forma de ingreso: comodato.<\/p><h2>Organización<\/h2><p>Cronológica<\/p><h2>Características físicas<\/h2><p>Tinta ferrogálica con corrosión leve; requiere manipulación con guantes<\/p><h2>Notas<\/h2><p>Faltan las planillas de agosto de 1935.<\/p>","infobox":[["Tipo","Documento técnico"],["Fecha","1934-1936"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","62 planillas sueltas / papel cuadriculado"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["manual-de-operacion-de-horno-de-calcinacion-vertical","libro-de-mantenimiento-de-la-usina-electrica"],"enlazado_desde":[],"resumen":"Registro diario de toneladas producidas por horno, consumo de combustible y cantidad de operarios por turno.","texto":"Registro diario de toneladas producidas por horno, consumo de combustible y cantidad de operarios por turno. Formaban parte de un bibliorato de la sección contaduría. Cronológica Tinta ferrogálica con corrosión leve; requiere manipulación con guantes Faltan las planillas de agosto de 1935. Compañía Calera Sierras Bayas Documento técnico 1934-1936 62 planillas sueltas / papel cuadriculado Español (es)","fechas":"1934-1936","anio":1934},{"id":"plano-de-vias-y-desvios-de-trocha-angosta","titulo":"Plano de vías y desvíos de trocha angosta","categoria":"Planos y Cartografía","lead":"<b>Plano de vías y desvíos de trocha angosta<\/b> (1936). Trazado de las vías de 600 mm entre los frentes de cantera, la trituradora y la playa de acopio, con ubicación de desvíos y cambios.","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Papel vegetal amarillento y quebradizo; requiere visor HD<\/p>","infobox":[["Tipo","Cartografía / Plano"],["Fecha","1936"],["Productor / autor","Oficina técnica de la planta"],["Soporte","1 plano / papel vegetal 120x60 cm"],["Lengua","Español (es)"]],"coords":[-36.931,-60.163],"medios":[],"relacionados":["locomotora-de-trocha-angosta-para-vagonetas","vagonetas-volcadoras-de-cantera"],"enlazado_desde":["plano-general-de-la-planta-calera","locomotora-y-tren-de-vagonetas-en-el-desvio-a-la-planta"],"resumen":"Trazado de las vías de 600 mm entre los frentes de cantera, la trituradora y la playa de acopio, con ubicación de desvíos y cambios.","texto":"Trazado de las vías de 600 mm entre los frentes de cantera, la trituradora y la playa de acopio, con ubicación de desvíos y cambios. Papel vegetal amarillento y quebradizo; requiere visor HD Oficina técnica de la planta Cartografía / Plano 1936 1 plano / papel vegetal 120x60 cm Español (es)","fechas":"1936","anio":1936},{"id":"plano-general-de-la-planta-calera","titulo":"Plano general de la planta calera","categoria":"Planos y Cartografía","lead":"<b>Plano general de la planta calera<\/b> (1930). Planta general con hornos, trituradora, depósitos, vías de trocha angosta, usina proyectada y barrio obrero. Escala 1:1000.","html":"<h2>Procedencia<\/h2><p>Rescatado de la oficina técnica junto con otros planos plegados.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Ferroprusiato con roturas en los pliegues y decoloración por luz<\/p><h2>Notas<\/h2><p>La usina figura como &quot;proyectada&quot;: es anterior a 1941.<\/p>","infobox":[["Tipo","Cartografía / Plano"],["Fecha","1930"],["Productor / autor","Oficina técnica de la planta"],["Soporte","1 plano / papel ferroprusiato 100x70 cm"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["bateria-de-hornos-de-cal-tipo-botella","trituradora-de-mandibulas-principal","plano-de-vias-y-desvios-de-trocha-angosta"],"enlazado_desde":["vista-panoramica-de-la-planta-calera-desde-la-cantera"],"resumen":"Planta general con hornos, trituradora, depósitos, vías de trocha angosta, usina proyectada y barrio obrero. Escala 1:1000.","texto":"Planta general con hornos, trituradora, depósitos, vías de trocha angosta, usina proyectada y barrio obrero. Escala 1:1000. Rescatado de la oficina técnica junto con otros planos plegados. Ferroprusiato con roturas en los pliegues y decoloración por luz La usina figura como \"proyectada\": es anterior a 1941. Oficina técnica de la planta Cartografía / Plano 1930 1 plano / papel ferroprusiato 100x70 cm Español (es)","fechas":"1930","anio":1930},{"id":"relevamiento-fotografico-actual-de-las-ruinas-de-los-hornos","titulo":"Relevamiento fotográfico actual de las ruinas de los hornos","categoria":"Fotografías","lead":"<b>Relevamiento fotográfico actual de las ruinas de los hornos<\/b> (2025). Registro del estado actual de la batería de hornos: muros, bocas de carga y descarga, derrumbes parciales y vegetación sobre las coronas. Sirve de comparación con las fotografías históricas.","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Organización<\/h2><p>Numeradas por horno (H1 a H4) y por orientación<\/p><h2>Características físicas<\/h2><p>Archivos digitales de 24 MP; requieren visor de imágenes<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","2025"],["Productor / autor","Laboratorio 3 — CREA"],["Soporte","24 fotografías digitales JPG"],["Lengua","Sin texto (imagen)"]],"coords":[-36.9312,-60.1625],"medios":[],"relacionados":["bateria-de-hornos-de-cal-tipo-botella","hornos-de-cal-tipo-botella-en-plena-produccion"],"enlazado_desde":[],"resumen":"Registro del estado actual de la batería de hornos: muros, bocas de carga y descarga, derrumbes parciales y vegetación sobre las coronas. Sirve de comparación con las fotografías históricas.","texto":"Registro del estado actual de la batería de hornos: muros, bocas de carga y descarga, derrumbes parciales y vegetación sobre las coronas. Sirve de comparación con las fotografías históricas. Numeradas por horno (H1 a H4) y por orientación Archivos digitales de 24 MP; requieren visor de imágenes Laboratorio 3 — CREA Elemento industrial / Maquinaria 2025 24 fotografías digitales JPG Sin texto (imagen)","fechas":"2025","anio":2025},{"id":"retrato-grupal-de-operarios-de-la-bateria-de-hornos","titulo":"Retrato grupal de operarios de la batería de hornos","categoria":"Personal y Directivos","lead":"<b>Retrato grupal de operarios de la batería de hornos<\/b> (c. 1925). Grupo de 14 operarios posando frente a las bocas de descarga de los hornos, con palas y carretillas. Al fondo se distingue la chimenea principal.","html":"<h2>Procedencia<\/h2><p>Conservada en un álbum familiar de un descendiente de operario.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Copia en gelatina de plata con plateado en los bordes y una esquina faltante<\/p><h2>Notas<\/h2><p>Al dorso, anotación en lápiz: &quot;Cuadrilla de los hornos&quot;.<\/p>","infobox":[["Tipo","Personal / Directivos"],["Fecha","c. 1925"],["Productor / autor","Fotógrafo no identificado"],["Soporte","1 fotografía B/N 18x24 cm / TIFF 600 dpi"],["Lengua","Español (es)"]],"coords":null,"medios":[],"relacionados":["bateria-de-hornos-de-cal-tipo-botella"],"enlazado_desde":["entrevista-a-vecina-del-barrio-obrero","hornos-de-cal-tipo-botella-en-plena-produccion"],"resumen":"Grupo de 14 operarios posando frente a las bocas de descarga de los hornos, con palas y carretillas. Al fondo se distingue la chimenea principal.","texto":"Grupo de 14 operarios posando frente a las bocas de descarga de los hornos, con palas y carretillas. Al fondo se distingue la chimenea principal. Conservada en un álbum familiar de un descendiente de operario. Copia en gelatina de plata con plateado en los bordes y una esquina faltante Al dorso, anotación en lápiz: \"Cuadrilla de los hornos\". Fotógrafo no identificado Personal / Directivos c. 1925 1 fotografía B/N 18x24 cm / TIFF 600 dpi Español (es)","fechas":"c. 1925","anio":1925},{"id":"sin-titulo","titulo":"Sin título","categoria":"Categoría 3","lead":"<b>Sin título<\/b> (2026).","html":"","infobox":[["Tipo","Muestra / Ephemera / Artefacto"],["Fecha","2026"],["Productor / autor","No identificado"],["Soporte","5 mts cuadrados, papel"]],"coords":null,"medios":[{"src":"archivos/adjuntos/categoria_3/QSL_LU9EFF-10.jpg","imagen":true,"ext":"jpg"},{"src":"archivos/adjuntos/categoria_3/boarding-pass-Diego-Arreceygor.jpeg","imagen":true,"ext":"jpeg"},{"src":"archivos/adjuntos/categoria_3/bases_lu1cpf_205aniv_2026.pdf","imagen":false,"ext":"pdf","nombre":"Bases del certificado «205º Aniversario de la Policía Federal Argentina»","descripcion":"Invitación de la Superintendencia de Comunicaciones a la actividad de radioaficionados por el 205º aniversario de la Policía Federal Argentina, del 24 de octubre al 1 de noviembre de 2026. Detalla las bases, horarios, bandas y modos, y las estaciones obligatorias y colaboradoras."}],"relacionados":[],"enlazado_desde":[],"resumen":"Muestra / Ephemera / Artefacto","texto":"No identificado Muestra / Ephemera / Artefacto 2026 5 mts cuadrados, papel Bases del certificado «205º Aniversario de la Policía Federal Argentina» Invitación de la Superintendencia de Comunicaciones a la actividad de radioaficionados por el 205º aniversario de la Policía Federal Argentina, del 24 de octubre al 1 de noviembre de 2026. Detalla las bases, horarios, bandas y modos, y las estaciones obligatorias y colaboradoras.","fechas":"2026","anio":2026},{"id":"taller-mecanico-torno-paralelo-y-fragua","titulo":"Taller mecánico: torno paralelo y fragua","categoria":"Maquinaria e Instalaciones","lead":"<b>Taller mecánico: torno paralelo y fragua<\/b> (1925-1970). Torno paralelo accionado por correa, fragua con fuelle, yunque, banco de trabajo y herramental de mano.","html":"<h2>Historia<\/h2><p>Taller propio donde se fabricaban y reparaban piezas para toda la planta.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Organización<\/h2><p>Por sector: tornería, herrería y depósito<\/p><h2>Características físicas<\/h2><p>Techo con filtraciones; herramental en buen estado<\/p><h2>Notas<\/h2><p>Se recomienda inventario pieza por pieza del herramental.<\/p><h2>Bibliografía<\/h2><p>Citado en un trabajo final sobre patrimonio industrial (2025)<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","1925-1970"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","1 edificio con equipamiento / 24 fotografías digitales JPG"]],"coords":null,"medios":[],"relacionados":[],"enlazado_desde":["entrevista-grupal-a-ex-trabajadores-del-taller-mecanico"],"resumen":"Torno paralelo accionado por correa, fragua con fuelle, yunque, banco de trabajo y herramental de mano.","texto":"Torno paralelo accionado por correa, fragua con fuelle, yunque, banco de trabajo y herramental de mano. Taller propio donde se fabricaban y reparaban piezas para toda la planta. Por sector: tornería, herrería y depósito Techo con filtraciones; herramental en buen estado Se recomienda inventario pieza por pieza del herramental. Compañía Calera Sierras Bayas Elemento industrial / Maquinaria 1925-1970 1 edificio con equipamiento / 24 fotografías digitales JPG Citado en un trabajo final sobre patrimonio industrial (2025)","fechas":"1925-1970","anio":1925},{"id":"trituradora-de-mandibulas-principal","titulo":"Trituradora de mandíbulas principal","categoria":"Maquinaria e Instalaciones","lead":"<b>Trituradora de mandíbulas principal<\/b> (1928). Trituradora primaria de mandíbulas con volante de inercia, accionada por correa desde la línea de ejes.","html":"<h2>Procedencia<\/h2><p>La documentación de compra se conserva en el archivo técnico.<\/p><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Características físicas<\/h2><p>Completa; mandíbula móvil trabada por óxido<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","1928"],["Productor / autor","Proveedor de maquinaria no identificado"],["Soporte","1 objeto in situ / 18 fotografías digitales JPG"]],"coords":null,"medios":[],"relacionados":["especificacion-tecnica-de-trituradora-de-mandibulas"],"enlazado_desde":["plano-general-de-la-planta-calera"],"resumen":"Trituradora primaria de mandíbulas con volante de inercia, accionada por correa desde la línea de ejes.","texto":"Trituradora primaria de mandíbulas con volante de inercia, accionada por correa desde la línea de ejes. La documentación de compra se conserva en el archivo técnico. Completa; mandíbula móvil trabada por óxido Proveedor de maquinaria no identificado Elemento industrial / Maquinaria 1928 1 objeto in situ / 18 fotografías digitales JPG","fechas":"1928","anio":1928},{"id":"trivia-de-la-calera","titulo":"Trivia de la calera","categoria":"Juegos","lead":"<b>Trivia de la calera<\/b>. Juego de preguntas y respuestas para estudiantes de secundaria: diez preguntas de opción múltiple sobre las piezas del archivo (qué son, de qué época, quién las produjo, en qué serie están). Las preguntas se arman solas y al azar con los datos de las fichas, así que cada partida es distinta y el juego crece a medida que se catalogan nuevas piezas.","html":"<h2>De qué se trata<\/h2>\n<p>La calera de Sierras Bayas funcionó durante más de medio siglo y dejó huellas de todo tipo: hornos, máquinas, planos, libretas de jornales, fotografías y los recuerdos de quienes trabajaron allí. Todo eso está catalogado en el archivo, ficha por ficha, con la norma internacional <b>ISAD(G)<\/b>.<\/p>\n<p>La trivia propone <b>diez preguntas de opción múltiple<\/b> que se arman con esas fichas. Para responder hay que leer con atención, relacionar pistas y pensar como un investigador: ¿qué tecnología aparece?, ¿qué tipo de documento es?, ¿quién pudo haberlo producido?<\/p>\n<h2>Tipos de preguntas<\/h2>\n<ul>\n<li><b>¿A qué pieza corresponde esta descripción?<\/b> Se muestra la descripción de una ficha y hay que reconocer de qué pieza se trata.<\/li>\n<li><b>¿En qué serie está catalogada?<\/b> El archivo se organiza en series (Documentos Técnicos, Maquinaria, Personal, Planos, Entrevistas, Fotografías). El soporte de la pieza es la pista.<\/li>\n<li><b>¿De qué década es?<\/b> Hay que ubicar la pieza en el tiempo a partir de su título y su descripción.<\/li>\n<li><b>¿Quién la produjo?<\/b> El productor es la persona o institución que creó o reunió el documento: la compañía, la oficina técnica, un capataz, un fotógrafo o el equipo que hizo las entrevistas.<\/li>\n<li><b>¿Cuál es la más antigua?<\/b> Entre cuatro piezas, elegir la de fecha más temprana.<\/li>\n<\/ul>\n<h2>Cómo se juega<\/h2>\n<ol>\n<li>Leé la pregunta y, si aparece, la descripción o la pista.<\/li>\n<li>Elegí una de las respuestas (A, B, C o D).<\/li>\n<li>La correcta se marca en verde y, si te equivocaste, tu elección se marca en rojo. Debajo aparece una <b>explicación<\/b> y, muchas veces, un dato para aprender algo nuevo (por ejemplo, qué significa «c.» en una fecha).<\/li>\n<li>Tocá <b>Leer<\/b> si querés ver el artículo completo de la pieza.<\/li>\n<li>Seguí con <b>Siguiente<\/b> hasta completar las diez preguntas.<\/li>\n<\/ol>\n<p><b>Comodín 50/50:<\/b> una vez por partida podés descartar dos respuestas incorrectas. ¡Guardalo para la pregunta más difícil!<\/p>\n<h2>Puntaje e insignias<\/h2>\n<p>Cada acierto suma un punto y los aciertos seguidos forman una <b>racha<\/b>. Al terminar recibís una insignia:<\/p>\n<ul>\n<li><b>Visitante curioso<\/b> (0 a 4 aciertos)<\/li>\n<li><b>Explorador<\/b> (5 a 7)<\/li>\n<li><b>Investigador del archivo<\/b> (8 o 9)<\/li>\n<li><b>Experto en patrimonio<\/b> (10 de 10)<\/li>\n<\/ul>\n<p>La pantalla final incluye una lista <b>Para repasar<\/b> con las preguntas falladas, la respuesta correcta y el enlace al artículo. El juego recuerda el mejor puntaje logrado en cada computadora.<\/p>\n<h2>Qué se aprende<\/h2>\n<h2>Ideas para docentes<\/h2>","infobox":[["Público","Estudiantes de nivel secundario (12 a 18 años)"],["Duración","10 a 15 minutos (10 preguntas)"],["Jugadores","1 persona, en parejas o por equipos en el aula"],["Datos que usa","Título, descripción, fecha(s), productor / autor, soporte y serie de cada ficha"]],"coords":null,"medios":[{"src":"archivos/adjuntos/juegos/trivia-1-pregunta.png","imagen":true,"ext":"png"},{"src":"archivos/adjuntos/juegos/trivia-2-respuesta.png","imagen":true,"ext":"png"},{"src":"archivos/adjuntos/juegos/trivia-3-final.png","imagen":true,"ext":"png"}],"relacionados":[],"enlazado_desde":[],"resumen":"Juego de preguntas y respuestas para estudiantes de secundaria: diez preguntas de opción múltiple sobre las piezas del archivo (qué son, de qué época, quién las produjo, en qué serie están). Las preguntas se arman solas y al azar con los datos de las fichas, así que cada partida es distinta y el juego crece a medida que se catalogan nuevas piezas.","texto":"Juego de preguntas y respuestas para estudiantes de secundaria: diez preguntas de opción múltiple sobre las piezas del archivo (qué son, de qué época, quién las produjo, en qué serie están). Las preguntas se arman solas y al azar con los datos de las fichas, así que cada partida es distinta y el juego crece a medida que se catalogan nuevas piezas. De qué se trata La calera de Sierras Bayas funcionó durante más de medio siglo y dejó huellas de todo tipo: hornos, máquinas, planos, libretas de jornales, fotografías y los recuerdos de quienes trabajaron allí. Todo eso está catalogado en el archivo, ficha por ficha, con la norma internacional ISAD(G) . La trivia propone diez preguntas de opción múltiple que se arman con esas fichas. Para responder hay que leer con atención, relacionar pistas y pensar como un investigador: ¿qué tecnología aparece?, ¿qué tipo de documento es?, ¿quién pudo haberlo producido? Tipos de preguntas ¿A qué pieza corresponde esta descripción? Se muestra la descripción de una ficha y hay que reconocer de qué pieza se trata. ¿En qué serie está catalogada? El archivo se organiza en series (Documentos Técnicos, Maquinaria, Personal, Planos, Entrevistas, Fotografías). El soporte de la pieza es la pista. ¿De qué década es? Hay que ubicar la pieza en el tiempo a partir de su título y su descripción. ¿Quién la produjo? El productor es la persona o institución que creó o reunió el documento: la compañía, la oficina técnica, un capataz, un fotógrafo o el equipo que hizo las entrevistas. ¿Cuál es la más antigua? Entre cuatro piezas, elegir la de fecha más temprana. Cómo se juega Leé la pregunta y, si aparece, la descripción o la pista. Elegí una de las respuestas (A, B, C o D). La correcta se marca en verde y, si te equivocaste, tu elección se marca en rojo. Debajo aparece una explicación y, muchas veces, un dato para aprender algo nuevo (por ejemplo, qué significa «c.» en una fecha). Tocá Leer si querés ver el artículo completo de la pieza. Seguí con Siguiente hasta completar las diez preguntas. Comodín 50/50: una vez por partida podés descartar dos respuestas incorrectas. ¡Guardalo para la pregunta más difícil! Puntaje e insignias Cada acierto suma un punto y los aciertos seguidos forman una racha . Al terminar recibís una insignia: Visitante curioso (0 a 4 aciertos) Explorador (5 a 7) Investigador del archivo (8 o 9) Experto en patrimonio (10 de 10) La pantalla final incluye una lista Para repasar con las preguntas falladas, la respuesta correcta y el enlace al artículo. El juego recuerda el mejor puntaje logrado en cada computadora. Qué se aprende Ideas para docentes","fechas":"","anio":null,"juego":"trivia"},{"id":"usina-electrica-grupo-electrogeno-y-tablero","titulo":"Usina eléctrica: grupo electrógeno y tablero","categoria":"Maquinaria e Instalaciones","lead":"<b>Usina eléctrica: grupo electrógeno y tablero<\/b> (1941). Grupo electrógeno diésel-generador, tablero de mármol con instrumental de medición y barras de distribución.","html":"<h2>Historia<\/h2><p>La usina abastecía de energía a la planta y al alumbrado del barrio obrero.<\/p><h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Organización<\/h2><p>Por sector: sala de máquinas y sala de tableros<\/p><h2>Características físicas<\/h2><p>Tablero completo; instrumentos con vidrios rotos<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","1941"],["Productor / autor","Sección Usina, Compañía Calera Sierras Bayas"],["Soporte","1 edificio con equipamiento / 26 fotografías digitales JPG"],["Lengua","Rotulado en español (es) e inglés (en)"]],"coords":null,"medios":[],"relacionados":["libro-de-mantenimiento-de-la-usina-electrica","motor-diesel-estacionario-de-un-cilindro"],"enlazado_desde":["directorio-y-personal-jerarquico-en-la-inauguracion-de-la-usina","credencial-de-ingreso-a-planta-de-un-operario-de-usina","entrevista-a-ex-operario-de-la-usina-electrica","interior-de-la-usina-electrica-con-el-grupo-electrogeno"],"resumen":"Grupo electrógeno diésel-generador, tablero de mármol con instrumental de medición y barras de distribución.","texto":"Grupo electrógeno diésel-generador, tablero de mármol con instrumental de medición y barras de distribución. La usina abastecía de energía a la planta y al alumbrado del barrio obrero. Por sector: sala de máquinas y sala de tableros Tablero completo; instrumentos con vidrios rotos Sección Usina, Compañía Calera Sierras Bayas Elemento industrial / Maquinaria 1941 1 edificio con equipamiento / 26 fotografías digitales JPG Rotulado en español (es) e inglés (en)","fechas":"1941","anio":1941},{"id":"vagonetas-volcadoras-de-cantera","titulo":"Vagonetas volcadoras de cantera","categoria":"Maquinaria e Instalaciones","lead":"<b>Vagonetas volcadoras de cantera<\/b> (1920-1960). Vagonetas de caja basculante en V para trocha 600 mm; dos modelos distintos según el remachado de la caja.","html":"<h2>Procedencia<\/h2><p>Forma de ingreso: relevamiento fotográfico in situ.<\/p><h2>Organización<\/h2><p>Numeradas V01 a V09<\/p><h2>Características físicas<\/h2><p>Estado variable; 4 unidades sin ruedas<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","1920-1960"],["Productor / autor","Compañía Calera Sierras Bayas"],["Soporte","9 objetos / 15 fotografías digitales JPG"]],"coords":null,"medios":[{"src":"archivos/adjuntos/02_Maquinaria_e_Instalaciones/bases_lu7dzv_CRA-2026.pdf","imagen":false,"ext":"pdf","nombre":"Bases del «Certificado Radioaficionado Argentino» (CRA 2026)","descripcion":"Convocatoria del Radio Club General Sarmiento (LU7DZV) para obtener el certificado digital CRA 2026, dedicado a la memoria de su socio LU8EAD. Establece las condiciones de participación, las fechas (16 al 25 de octubre de 2026), las bandas y modos (SSB, FM, CW y FT8) y el intercambio requerido entre estaciones."},{"src":"archivos/adjuntos/02_Maquinaria_e_Instalaciones/bases_GUF_radioaficionado_argentino_2026.pdf","imagen":false,"ext":"pdf","nombre":"Bases del certificado «Día del Radioaficionado Argentino» 2026","descripcion":"Bases del evento conmemorativo organizado por el grupo de radioaficionados Uniendo Fronteras por el Día del Radioaficionado Argentino (21 de octubre). Incluye una reseña de la fecha, la mecánica para formar la frase del certificado con las letras de las señales distintivas contactadas, las fechas (16 de octubre al 7 de noviembre de 2026) y las bandas y modos habilitados."},{"src":"archivos/adjuntos/02_Maquinaria_e_Instalaciones/Comprobante_FC-A-0070-00389347.pdf","imagen":false,"ext":"pdf","nombre":"Factura de servicios de internet","descripcion":"Factura de Telmex Argentina S.A. por servicios de internet, emitida el 6 de octubre de 2026 con vencimiento el 26 de octubre de 2026. Contiene el estado de cuenta, los cargos del período y el detalle de impuestos."}],"relacionados":["locomotora-de-trocha-angosta-para-vagonetas"],"enlazado_desde":["plano-de-vias-y-desvios-de-trocha-angosta","entrevista-a-ex-picapedrero-de-cantera","cuadrilla-de-picapedreros-en-el-frente-de-cantera","locomotora-y-tren-de-vagonetas-en-el-desvio-a-la-planta"],"resumen":"Vagonetas de caja basculante en V para trocha 600 mm; dos modelos distintos según el remachado de la caja.","texto":"Vagonetas de caja basculante en V para trocha 600 mm; dos modelos distintos según el remachado de la caja. Numeradas V01 a V09 Estado variable; 4 unidades sin ruedas Compañía Calera Sierras Bayas Elemento industrial / Maquinaria 1920-1960 9 objetos / 15 fotografías digitales JPG Bases del «Certificado Radioaficionado Argentino» (CRA 2026) Convocatoria del Radio Club General Sarmiento (LU7DZV) para obtener el certificado digital CRA 2026, dedicado a la memoria de su socio LU8EAD. Establece las condiciones de participación, las fechas (16 al 25 de octubre de 2026), las bandas y modos (SSB, FM, CW y FT8) y el intercambio requerido entre estaciones. Bases del certificado «Día del Radioaficionado Argentino» 2026 Bases del evento conmemorativo organizado por el grupo de radioaficionados Uniendo Fronteras por el Día del Radioaficionado Argentino (21 de octubre). Incluye una reseña de la fecha, la mecánica para formar la frase del certificado con las letras de las señales distintivas contactadas, las fechas (16 de octubre al 7 de noviembre de 2026) y las bandas y modos habilitados. Factura de servicios de internet Factura de Telmex Argentina S.A. por servicios de internet, emitida el 6 de octubre de 2026 con vencimiento el 26 de octubre de 2026. Contiene el estado de cuenta, los cargos del período y el detalle de impuestos.","fechas":"1920-1960","anio":1920},{"id":"vista-panoramica-de-la-planta-calera-desde-la-cantera","titulo":"Vista panorámica de la planta calera desde la cantera","categoria":"Fotografías","lead":"<b>Vista panorámica de la planta calera desde la cantera<\/b> (c. 1925). Toma general desde el borde de la cantera: en primer plano el frente de extracción, al centro la batería de hornos con sus chimeneas humeando y al fondo los galpones de acopio y la usina.","html":"<h2>Procedencia<\/h2><p>Formaba parte de un lote de placas guardado en el altillo de la administración.<\/p><p>Forma de ingreso: donación particular.<\/p><h2>Características físicas<\/h2><p>Placa con una fisura en el ángulo inferior izquierdo; emulsión estable<\/p><h2>Notas<\/h2><p>Es la imagen más antigua del conjunto donde se ve la planta completa.<\/p>","infobox":[["Tipo","Elemento industrial / Maquinaria"],["Fecha","c. 1925"],["Productor / autor","Fotógrafo de estudio de Olavarría (sin identificar)"],["Soporte","1 negativo en placa de vidrio 13x18 cm / copia digital TIFF"],["Lengua","Sin texto (imagen)"]],"coords":null,"medios":[],"relacionados":["plano-general-de-la-planta-calera","bateria-de-hornos-de-cal-tipo-botella"],"enlazado_desde":[],"resumen":"Toma general desde el borde de la cantera: en primer plano el frente de extracción, al centro la batería de hornos con sus chimeneas humeando y al fondo los galpones de acopio y la usina.","texto":"Toma general desde el borde de la cantera: en primer plano el frente de extracción, al centro la batería de hornos con sus chimeneas humeando y al fondo los galpones de acopio y la usina. Formaba parte de un lote de placas guardado en el altillo de la administración. Placa con una fisura en el ángulo inferior izquierdo; emulsión estable Es la imagen más antigua del conjunto donde se ve la planta completa. Fotógrafo de estudio de Olavarría (sin identificar) Elemento industrial / Maquinaria c. 1925 1 negativo en placa de vidrio 13x18 cm / copia digital TIFF Sin texto (imagen)","fechas":"c. 1925","anio":1925}]};
+const A = DATA.articulos;
+const BY = Object.fromEntries(A.map(a => [a.id, a]));
+const norm = s => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catSlug = c => encodeURIComponent(c);
+/* Los artículos de juegos/ forman la sección Juegos: no son una categoría del archivo */
+const ES_JUEGO = a => a.categoria === 'Juegos';
+const cats = {};
+A.forEach(a => { if (!ES_JUEGO(a)) (cats[a.categoria] ||= []).push(a); a._t = norm(a.titulo); a._x = norm(a.texto); });
+const catNames = Object.keys(cats).sort((x, y) => norm(x).localeCompare(norm(y)));
+const ARCHIVO = A.filter(a => !ES_JUEGO(a));      // fichas del archivo (sin juegos)
+const SEC_JUEGOS = A.filter(ES_JUEGO);            // todos los artículos de la sección Juegos
+const JUEGOS = SEC_JUEGOS.filter(a => a.juego);   // los que se pueden jugar
+
+/* ---------- íconos (SVG en línea: funcionan sin internet) ---------- */
+const ICONOS = {
+  portada: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  recursos: '<path d="M2 5.5C4.5 4 8 4 12 6c4-2 7.5-2 10-.5V19c-2.5-1.5-6-1.5-10 .5-4-2-7.5-2-10-.5z"/><path d="M12 6v13.5"/>',
+  juego: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="14" r="1"/>',
+  categorias: '<path d="M4 9a2 2 0 0 1 2-2h3l2 2h7a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 4h3l2 2h6a2 2 0 0 1 2 2v7"/>',
+  lista: '<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+  azar: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="16" cy="16" r="1.2"/>',
+  documento: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+  maquina: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  personas: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/>',
+  mapa: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  microfono: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+  camara: '<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+  carpeta: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+};
+const icono = n => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONOS[n] || ICONOS.carpeta}</svg>`;
+/* Ícono según el nombre de la categoría */
+function icoCategoria(c) {
+  const n = norm(c);
+  if (/document/.test(n)) return icono('documento');
+  if (/maquin|instalac/.test(n)) return icono('maquina');
+  if (/personal|directiv/.test(n)) return icono('personas');
+  if (/plano|cartograf/.test(n)) return icono('mapa');
+  if (/entrevista|testimonio|oral/.test(n)) return icono('microfono');
+  if (/foto/.test(n)) return icono('camara');
+  return icono('carpeta');
+}
+document.querySelectorAll('[data-ico]').forEach(el => { el.outerHTML = icono(el.dataset.ico); });
+const $ = s => document.querySelector(s);
+const page = $('#page');
+
+$('#side-cats').innerHTML = catNames.map(c => `<li><a href="#/categoria/${catSlug(c)}">${icoCategoria(c)}${esc(c)}</a></li>`).join('');
+if (SEC_JUEGOS.length) $('#side-juegos').hidden = false;
+
+/* ---------- búsqueda ---------- */
+function buscar(q) {
+  const terms = norm(q).split(/\s+/).filter(Boolean);
+  if (!terms.length) return [];
+  return A.map(a => {
+    let score = 0;
+    for (const t of terms) {
+      const inT = a._t.includes(t), inX = a._x.includes(t);
+      if (!inT && !inX) return null;
+      score += (inT ? 10 : 0) + (a._t.startsWith(t) ? 5 : 0) + (a._x.split(t).length - 1);
+    }
+    if (a._t === norm(q).trim()) score += 100;
+    return { a, score };
+  }).filter(Boolean).sort((x, y) => y.score - x.score).map(r => r.a);
+}
+function resaltar(texto, q) {
+  const terms = norm(q).split(/\s+/).filter(t => t.length > 1);
+  if (!terms.length) return esc(texto);
+  const n = norm(texto); const marks = new Array(texto.length).fill(false);
+  for (const t of terms) { let i = n.indexOf(t); while (i >= 0) { for (let k = i; k < i + t.length; k++) marks[k] = true; i = n.indexOf(t, i + 1); } }
+  let out = '', on = false;
+  for (let i = 0; i < texto.length; i++) {
+    if (marks[i] && !on) { out += '<mark>'; on = true; }
+    if (!marks[i] && on) { out += '</mark>'; on = false; }
+    out += esc(texto[i]);
+  }
+  return out + (on ? '</mark>' : '');
+}
+function fragmento(a, q) {
+  const terms = norm(q).split(/\s+/).filter(Boolean);
+  const n = a._x; let pos = -1;
+  for (const t of terms) { const i = n.indexOf(t); if (i >= 0 && (pos < 0 || i < pos)) pos = i; }
+  if (pos < 0) return a.resumen;
+  const start = Math.max(0, pos - 80);
+  return (start ? '… ' : '') + a.texto.slice(start, start + 220) + (start + 220 < a.texto.length ? ' …' : '');
+}
+
+const q = $('#q'), sug = $('#sug');
+let sel = -1;
+q.addEventListener('input', () => {
+  const r = buscar(q.value).slice(0, 8); sel = -1;
+  if (!q.value.trim()) { sug.style.display = 'none'; return; }
+  sug.innerHTML = r.map(a => `<a href="#/a/${a.id}">${resaltar(a.titulo, q.value)}<small>${esc(a.categoria)}</small></a>`).join('')
+    + `<a href="#/buscar/${encodeURIComponent(q.value)}"><small>Buscar páginas que contengan «${esc(q.value)}»</small></a>`;
+  sug.style.display = 'block';
+});
+q.addEventListener('keydown', e => {
+  const items = [...sug.querySelectorAll('a')];
+  if (!items.length || sug.style.display !== 'block') return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+    items.forEach((x, i) => x.classList.toggle('on', i === sel));
+  } else if (e.key === 'Enter' && sel >= 0) { e.preventDefault(); location.hash = items[sel].getAttribute('href'); cerrarSug(); }
+  else if (e.key === 'Escape') cerrarSug();
+});
+document.addEventListener('click', e => { if (!e.target.closest('.search')) cerrarSug(); });
+sug.addEventListener('click', () => cerrarSug());
+function cerrarSug() { sug.style.display = 'none'; sel = -1; }
+$('#sform').addEventListener('submit', e => {
+  e.preventDefault(); const v = q.value.trim(); if (!v) return;
+  const exact = A.find(a => a._t === norm(v));
+  location.hash = exact ? `#/a/${exact.id}` : `#/buscar/${encodeURIComponent(v)}`; cerrarSug();
+});
+$('#menu-btn').addEventListener('click', () => $('#side').classList.toggle('open'));
+
+/* ---------- vistas ---------- */
+const link = id => BY[id] ? `<a href="#/a/${id}">${esc(BY[id].titulo)}</a>` : '';
+const pie = `<div class="footer">${esc(DATA.sitio)} · ${ARCHIVO.length} artículos${DATA.actualizado ? ` · Actualizado el ${esc(DATA.actualizado)}` : ''}</div>`;
+
+function vistaArticulo(a) {
+  const filas = a.infobox.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')
+    + (a.coords ? `<tr><th>Ubicación</th><td><a href="https://www.openstreetmap.org/?mlat=${a.coords[0]}&mlon=${a.coords[1]}#map=17/${a.coords[0]}/${a.coords[1]}" target="_blank" rel="noopener">${a.coords[0]}, ${a.coords[1]}</a></td></tr>` : '')
+    + (ES_JUEGO(a)
+      ? `<tr><th>Sección</th><td><a href="#/juegos">Juegos</a></td></tr>`
+      : `<tr><th>Categoría</th><td><a href="#/categoria/${catSlug(a.categoria)}">${esc(a.categoria)}</a></td></tr>`);
+  const infobox = `<div class="infobox"><div class="ib-title">${esc(a.titulo)}</div>
+    <table>${filas}</table></div>`;
+
+  let cuerpo = a.html;
+  const imgs = a.medios.filter(m => m.imagen);
+  const docs = a.medios.filter(m => !m.imagen);
+  if (a.relacionados.length) cuerpo += `<h2>Véase también</h2><ul>${a.relacionados.map(id => `<li>${link(id)}</li>`).join('')}</ul>`;
+  if (a.enlazado_desde.length) cuerpo += `<h2>Páginas que enlazan aquí</h2><ul>${a.enlazado_desde.map(id => `<li>${link(id)}</li>`).join('')}</ul>`;
+  /* imágenes al final, antes del anexo */
+  if (imgs.length) cuerpo += `<h2 class="fin">Imágenes de «${esc(a.titulo)}»</h2><div class="gallery">${imgs.map((m, i) =>
+    `<figure><img src="${esc(m.src)}" alt="Imagen ${i + 1} de ${esc(a.titulo)}" loading="lazy" data-zoom><figcaption>Figura ${i + 1}. Imagen guardada en «${esc(a.titulo)}».</figcaption></figure>`).join('')}</div>`;
+  /* anexo: documentos adjuntos (PDF, Word, etc.) con su explicación */
+  if (docs.length) cuerpo += `<h2 class="fin">Anexo</h2><ol class="anexo">${docs.map(m =>
+    `<li><span class="ext">${esc(m.ext)}</span><a href="${esc(m.src)}" target="_blank" rel="noopener">${esc(m.nombre)}</a><p>${esc(m.descripcion)}</p></li>`).join('')}</ol>`;
+
+  page.innerHTML = `<div class="tabs"><span>Artículo</span></div>
+    <h1>${esc(a.titulo)}</h1>
+    <div class="sub">De ${esc(DATA.sitio)}</div>
+    <div class="content">${infobox}<p>${a.lead}</p>${a.juego ? `<p><a class="jugar-btn" href="#/jugar/${encodeURIComponent(a.juego)}">▶ Jugar ahora</a></p>` : ''}<div id="toc-slot"></div>${cuerpo}</div>
+    <div class="catlinks">${ES_JUEGO(a)
+      ? `Sección: <a href="#/juegos">Juegos</a>`
+      : `Categoría: <a href="#/categoria/${catSlug(a.categoria)}">${esc(a.categoria)}</a>`}</div>${pie}`;
+
+  const hs = [...page.querySelectorAll('.content h2')];
+  if (hs.length >= 3) {
+    hs.forEach((h, i) => h.id = 's' + i);
+    $('#toc-slot').innerHTML = `<div class="toc"><b>Contenido</b><ol>${hs.map((h, i) =>
+      `<li><a href="#" data-sec="s${i}">${esc(h.textContent)}</a></li>`).join('')}</ol></div>`;
+  }
+  document.title = `${a.titulo} — ${DATA.sitio}`;
+}
+
+function lista(arts, q) {
+  return `<ul class="results">${arts.map(a => `<li><div class="t"><a href="#/a/${a.id}">${q ? resaltar(a.titulo, q) : esc(a.titulo)}</a></div>
+    <div class="s">${q ? resaltar(fragmento(a, q), q) : esc(a.resumen)}</div>
+    <div class="m">${esc(a.categoria)}</div></li>`).join('')}</ul>`;
+}
+
+function vistaBuscar(texto, cat) {
+  q.value = texto;
+  let r = buscar(texto);
+  const porCat = {}; r.forEach(a => porCat[a.categoria] = (porCat[a.categoria] || 0) + 1);
+  const base = `#/buscar/${encodeURIComponent(texto)}`;
+  const chips = Object.keys(porCat).length > 1 ? `<div class="chips"><a href="${base}" class="${cat ? '' : 'on'}">Todas (${r.length})</a>${
+    Object.keys(porCat).sort().map(c => `<a href="${base}/${catSlug(c)}" class="${c === cat ? 'on' : ''}">${esc(c)} (${porCat[c]})</a>`).join('')}</div>` : '';
+  if (cat) r = r.filter(a => a.categoria === cat);
+  page.innerHTML = `<h1>Resultados de la búsqueda</h1>
+    <div class="sub">${r.length ? `${r.length} resultado${r.length > 1 ? 's' : ''} para «${esc(texto)}»` : `No se encontraron resultados para «${esc(texto)}».`}</div>
+    ${chips}${lista(r, texto)}${pie}`;
+  document.title = `Búsqueda: ${texto} — ${DATA.sitio}`;
+}
+
+function vistaCategoria(c) {
+  const arts = cats[c];
+  if (!arts) return vistaNoExiste();
+  page.innerHTML = `<div class="tabs"><span>Categoría</span></div><h1>Categoría: ${esc(c)}</h1>
+    <div class="sub">Esta categoría contiene ${arts.length} página${arts.length > 1 ? 's' : ''}.</div>${lista(arts)}${pie}`;
+  document.title = `Categoría: ${c} — ${DATA.sitio}`;
+}
+
+function vistaCategorias() {
+  page.innerHTML = `<h1>Categorías</h1><div class="sub">${catNames.length} categorías</div>
+    <ul class="cat-lista">${catNames.map(c => `<li><a href="#/categoria/${catSlug(c)}">${icoCategoria(c)}${esc(c)}</a> <span style="color:var(--faint)">(${cats[c].length})</span></li>`).join('')}</ul>${pie}`;
+  document.title = `Categorías — ${DATA.sitio}`;
+}
+
+function vistaTodas() {
+  const grupos = {};
+  A.forEach(a => { const l = norm(a.titulo)[0]?.toUpperCase() || '#'; (grupos[/[A-Z]/.test(l) ? l : '#'] ||= []).push(a); });
+  page.innerHTML = `<h1>Todas las páginas</h1><div class="sub">${A.length} artículos en orden alfabético</div>
+    ${Object.keys(grupos).sort().map(l => `<div class="letter">${l}</div><ul class="cols">${grupos[l].map(a => `<li>${link(a.id)}</li>`).join('')}</ul>`).join('')}${pie}`;
+  document.title = `Todas las páginas — ${DATA.sitio}`;
+}
+
+function vistaPortada() {
+  const conTexto = ARCHIVO.filter(a => a.resumen && a.resumen.length > 60);
+  const dest = conTexto[Math.floor(Math.random() * conTexto.length)] || ARCHIVO[0];
+  page.innerHTML = `<div class="welcome"><h1>Bienvenidos a ${esc(DATA.sitio)}</h1>
+    <p>La enciclopedia del patrimonio industrial de la calera: documentos, maquinaria, personas, planos y testimonios.</p>
+    <p><b>${ARCHIVO.length}</b> artículos en <b>${catNames.length}</b> categorías</p></div>
+    <div class="grid2">
+      <div class="panel"><h2>Artículo destacado</h2><div class="in">${dest ? `<p><b>${link(dest.id)}</b></p><p>${esc(dest.resumen)}</p>
+        <p style="font-size:13px"><a href="#/a/${dest.id}">Leer más…</a></p>` : '<p>Todavía no hay artículos publicados.</p>'}</div></div>
+      <div class="panel"><h2>Explorar por categoría</h2><div class="in"><ul class="cat-lista">${catNames.map(c =>
+        `<li><a href="#/categoria/${catSlug(c)}">${icoCategoria(c)}${esc(c)}</a> (${cats[c].length})</li>`).join('')}</ul></div></div>
+    </div>${JUEGOS.length ? `<div class="panel jugar-panel"><h2>${icono('juego')}Jugá y aprendé</h2><div class="in">
+      <p>Poné a prueba lo que sabés sobre la calera con juegos armados a partir de las fichas del archivo.</p>
+      <div class="jugar-lista">${JUEGOS.map(j => `<a class="jugar-btn" href="#/jugar/${encodeURIComponent(j.juego)}">▶ ${esc(j.titulo)}</a>
+        <a href="#/a/${j.id}" style="font-size:13px">Cómo se juega</a>`).join('')}</div></div></div>` : ''}${pie}`;
+  document.title = DATA.sitio;
+}
+
+/* ---------- juegos ---------- */
+function vistaJugar(id) {
+  const ficha = JUEGOS.find(j => j.juego === id);
+  const titulo = ficha ? ficha.titulo : 'Juego';
+  page.innerHTML = `<div class="tabs"><span>Juego</span></div>
+    <h1>${esc(titulo)}</h1>
+    <div class="sub">${ficha ? `<a href="#/a/${ficha.id}">Cómo se juega</a> · ` : ''}<a href="#/juegos">Todos los juegos</a></div>
+    <div id="zona-juego"></div>${pie}`;
+  const zona = $('#zona-juego');
+  if (!window.NiniveJuegos) { zona.innerHTML = '<p>Los juegos no están disponibles en esta versión de la página.</p>'; return; }
+  window.NiniveJuegos.montar(id, zona, A, { enlaceArticulo: art => { location.hash = '#/a/' + art; } });
+  document.title = `${titulo} — ${DATA.sitio}`;
+}
+
+/* Sección Juegos: una tarjeta por juego */
+function vistaJuegos() {
+  page.innerHTML = `<div class="tabs"><span>Sección</span></div>
+    <h1>${icono('juego')}Juegos</h1>
+    <div class="sub">Juegos armados con las fichas del archivo: cada partida es distinta.</div>
+    ${SEC_JUEGOS.length ? `<div class="juegos-grid">${SEC_JUEGOS.map(j => `<div class="panel"><h2>${esc(j.titulo)}</h2><div class="in">
+      <p>${esc(j.resumen)}</p>
+      <div class="jugar-lista">${j.juego ? `<a class="jugar-btn" href="#/jugar/${encodeURIComponent(j.juego)}">▶ Jugar ahora</a>` : '<span style="color:var(--faint)">Próximamente</span>'}
+        <a href="#/a/${j.id}" style="font-size:13px">Cómo se juega</a></div></div></div>`).join('')}</div>`
+      : '<p>Todavía no hay juegos publicados.</p>'}${pie}`;
+  document.title = `Juegos — ${DATA.sitio}`;
+}
+
+/* Sección Recursos: por ahora, en construcción */
+function vistaRecursos() {
+  page.innerHTML = `<div class="tabs"><span>Sección</span></div>
+    <h1>${icono('recursos')}Recursos</h1>
+    <div class="sub">Materiales para docentes, estudiantes y visitantes.</div>
+    <div class="panel"><div class="in" style="text-align:center;padding:36px 20px">
+      <div style="font-size:44px;line-height:1">🚧</div>
+      <div style="margin:12px 0 6px;color:var(--amber);font-size:22px;font-weight:800;letter-spacing:.06em">EN CONSTRUCCIÓN</div>
+      <p style="margin:0;color:var(--muted)">Muy pronto vas a encontrar acá recursos sobre la historia de la calera.</p>
+    </div></div>${pie}`;
+  document.title = `Recursos — ${DATA.sitio}`;
+}
+
+function vistaNoExiste() {
+  page.innerHTML = `<h1>Página no encontrada</h1><p>La página solicitada no existe. Probá con la <a href="#/">portada</a> o usá el buscador.</p>`;
+}
+
+function router() {
+  const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+  $('#side').classList.remove('open');
+  window.scrollTo(0, 0);
+  switch (parts[0]) {
+    case 'a': return BY[parts[1]] ? vistaArticulo(BY[parts[1]]) : vistaNoExiste();
+    case 'buscar': return vistaBuscar(parts[1] || '', parts[2]);
+    case 'categoria': if (parts[1] === 'Juegos') { location.replace('#/juegos'); return; } return vistaCategoria(parts[1]);
+    case 'juegos': return vistaJuegos();
+    case 'recursos': return vistaRecursos();
+    case 'categorias': return vistaCategorias();
+    case 'todas': return vistaTodas();
+    case 'jugar': return vistaJugar(parts[1] || '');
+    case 'azar': if (ARCHIVO.length) { location.replace('#/a/' + ARCHIVO[Math.floor(Math.random() * ARCHIVO.length)].id); return; } return vistaPortada();
+    default: q.value = ''; return vistaPortada();
+  }
+}
+window.addEventListener('hashchange', router);
+router();
+
+/* índice y visor de imágenes */
+page.addEventListener('click', e => {
+  const s = e.target.closest('[data-sec]');
+  if (s) { e.preventDefault(); document.getElementById(s.dataset.sec)?.scrollIntoView({ behavior: 'smooth' }); }
+  const z = e.target.closest('[data-zoom]');
+  if (z) { const lb = $('#lb'); lb.querySelector('img').src = z.src; lb.style.display = 'flex'; }
+});
+$('#lb').addEventListener('click', () => $('#lb').style.display = 'none');
+</script>
+</body>
+</html>
