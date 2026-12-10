@@ -139,6 +139,7 @@ mark{background:var(--mark);color:var(--strong);padding:0 1px;border-radius:2px}
 .panel .in{padding:10px 16px}
 .panel ul{margin:0;padding-left:18px}
 .footer{clear:both;margin-top:40px;padding-top:10px;border-top:1px solid var(--border);font-size:12px;color:var(--faint)}
+.footer .licencia{margin-top:4px}
 /* juegos */
 .jugar-btn{display:inline-block;font-weight:700;font-size:14px;padding:8px 16px;border-radius:8px;border:1px solid #2563eb;background:rgba(37,99,235,.85);color:#fff}
 .jugar-btn:hover{background:#2563eb;color:#fff;text-decoration:none}
@@ -321,7 +322,7 @@ $('#menu-btn').addEventListener('click', () => $('#side').classList.toggle('open
 
 /* ---------- vistas ---------- */
 const link = id => BY[id] ? `<a href="#/a/${id}">${esc(BY[id].titulo)}</a>` : '';
-const pie = `<div class="footer">${esc(DATA.sitio)} · ${ARCHIVO.length} artículos${DATA.actualizado ? ` · Actualizado el ${esc(DATA.actualizado)}` : ''}</div>`;
+const pie = `<div class="footer">${esc(DATA.sitio)} · ${ARCHIVO.length} artículos${DATA.actualizado ? ` · Actualizado el ${esc(DATA.actualizado)}` : ''}<div class="licencia">Salvo indicación en contrario, el contenido de ${esc(DATA.sitio)} se publica bajo la licencia <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="license noopener">Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a>.</div></div>`;
 
 function vistaArticulo(a) {
   const filas = a.infobox.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')

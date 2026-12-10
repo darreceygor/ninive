@@ -8,7 +8,7 @@
 
 La aplicación permite crear bibliotecas, organizarlas por categorías, cargar fichas mediante un formulario guiado, adjuntar archivos, generar una **wiki pública** navegable y jugar **juegos educativos** construidos con los datos del propio catálogo.
 
-Versión actual: **0.1.0** · [Ver release en GitHub](https://github.com/darreceygor/ninive/releases/tag/v0.1.0).
+Versión actual: **0.1.0** · [Ver release en GitHub](https://github.com/darreceygor/ninive/releases/tag/v0.1.0) · Licencia [MIT](LICENSE).
 
 ---
 ### Wiki pública
@@ -311,3 +311,31 @@ ninive/
 | [`docs/06-sesion-2026-11-23.md`](docs/06-sesion-2026-11-23.md) | Registro de una sesión de trabajo |
 | [`docs/07-pendientes.md`](docs/07-pendientes.md) | Pendientes, ideas y mejoras |
 | [`docs/bitacora.md`](docs/bitacora.md) | Bitácora de tareas |
+
+---
+
+## Licencia
+
+NÍNIVE se distribuye bajo la **Licencia MIT**. El texto completo está en el archivo [`LICENSE`](LICENSE).
+
+En términos simples, la licencia MIT permite:
+
+- **Usar** la aplicación libremente, con fines personales, institucionales o comerciales.
+- **Copiar, modificar y adaptar** el código fuente a las necesidades de cada archivo, museo o centro de documentación.
+- **Distribuir** copias, originales o modificadas, e incluso integrarlas en otros proyectos (abiertos o cerrados).
+
+Con una única condición:
+
+- Toda copia o parte sustancial del software debe **conservar el aviso de copyright y el texto de la licencia**.
+
+Y una aclaración importante:
+
+- El software se entrega **"tal cual"**, sin garantías de ningún tipo. Los autores no son responsables por daños o problemas derivados de su uso.
+
+> Nota: la licencia MIT cubre **solo el código de la aplicación**. Las fichas, documentos y adjuntos que cada usuario cargue en sus bibliotecas siguen perteneciendo a sus respectivos titulares y no quedan alcanzados por esta licencia.
+
+### Licencia del contenido de la wiki
+
+El contenido de la wiki pública (textos, fichas e imágenes publicados en [`docs/wiki`](docs/wiki)) se distribuye, salvo indicación en contrario, bajo la licencia **[Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)**. Esto significa que se puede compartir y adaptar el contenido siempre que se **cite la fuente**, **no se use con fines comerciales** y las obras derivadas se publiquen **bajo la misma licencia**.
+
+© 2026 Diego Arreceygor
