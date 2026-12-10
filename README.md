@@ -11,8 +11,11 @@ La aplicación permite crear bibliotecas, organizarlas por categorías, cargar f
 Versión actual: **0.1.0** · [Ver release en GitHub](https://github.com/darreceygor/ninive/releases/tag/v0.1.0) · Licencia [MIT](LICENSE).
 
 ---
+
 ### Wiki pública
+
 <https://darreceygor.github.io/ninive/>
+
 ---
 
 ## Descargas
